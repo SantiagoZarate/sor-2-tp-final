@@ -1,0 +1,4 @@
+3da3f6a1f5ceb4eb69ff889ed1f2b43a30c6337203cb494ae5a44b441a0e8091  /home/santiago/.local/share/nikto-2.6.1/program/nikto.pl
+f55da52c2f0c6a16aeaaf9bd13ba0e58ad85628976cf0df61692ec70eb02784f  /home/santiago/.local/share/nikto-2.6.1/program/plugins/nikto_core.plugin
+8af6ef95718e736acd076695f50ad2bf044f2031529b5330e8cb733ffa75bbd6  /home/santiago/.local/share/nikto-2.6.1/program/databases/db_headers_suggested
+155a7d7b584dd0e42c46c6b7f2c6bb123a91366850d790dbb8fd7b00ae9d8739  /home/santiago/sor2-lab-20261121.R8TQgt/adquisicion.wfFhpK/nikto_sor2_cabeceras.plugin

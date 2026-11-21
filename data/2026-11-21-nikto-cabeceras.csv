@@ -1,0 +1,16 @@
+escenario,puerto,metodo,ruta,id_nikto,cabecera,etiqueta,rol,aplicabilidad,motivo
+S01,18081,GET,/,013587,permissions-policy,SUSTENTADO,fondo,no_evaluada,Ausente en curl 200 y en la configuración de Nginx.
+S01,18081,GET,/,013587,strict-transport-security,SUSTENTADO,fondo,no_aplica_http_ip,Ausente en curl 200 y en la configuración de Nginx.
+S01,18081,GET,/,013587,x-content-type-options,SUSTENTADO,contraste,no_evaluada,Ausente en curl 200 y en la configuración de Nginx.
+S02,18082,GET,/,013587,permissions-policy,SUSTENTADO,fondo,no_evaluada,Ausente en curl 200 y en la configuración de Nginx.
+S02,18082,GET,/,013587,strict-transport-security,SUSTENTADO,fondo,no_aplica_http_ip,Ausente en curl 200 y en la configuración de Nginx.
+S03,18083,GET,/,013587,permissions-policy,SUSTENTADO,fondo,no_evaluada,Ausente en curl 200 y en la configuración de Nginx.
+S03,18083,GET,/,013587,referrer-policy,SUSTENTADO,contraste,no_evaluada,Ausente en curl 200 y en la configuración de Nginx.
+S03,18083,GET,/,013587,strict-transport-security,SUSTENTADO,fondo,no_aplica_http_ip,Ausente en curl 200 y en la configuración de Nginx.
+S04,18084,GET,/,013587,permissions-policy,SUSTENTADO,fondo,no_evaluada,Ausente en curl 200 y en la configuración de Nginx.
+S04,18084,GET,/,013587,strict-transport-security,SUSTENTADO,fondo,no_aplica_http_ip,Ausente en curl 200 y en la configuración de Nginx.
+S05,18085,GET,/,013587,content-security-policy,SUSTENTADO,contraste,no_evaluada,Ausente en curl 200 y en la configuración de Nginx.
+S05,18085,GET,/,013587,permissions-policy,SUSTENTADO,fondo,no_evaluada,Ausente en curl 200 y en la configuración de Nginx.
+S05,18085,GET,/,013587,strict-transport-security,SUSTENTADO,fondo,no_aplica_http_ip,Ausente en curl 200 y en la configuración de Nginx.
+S06,18086,GET,/,013587,permissions-policy,SUSTENTADO,fondo,no_evaluada,Ausente en curl 200 y en la configuración de Nginx.
+S06,18086,GET,/,013587,strict-transport-security,SUSTENTADO,fondo,no_aplica_http_ip,Ausente en curl 200 y en la configuración de Nginx.

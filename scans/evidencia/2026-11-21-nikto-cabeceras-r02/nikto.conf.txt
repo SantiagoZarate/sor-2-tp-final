@@ -1,0 +1,6 @@
+EXECDIR=/home/santiago/.local/share/nikto-2.6.1/program
+PLUGINDIR=/tmp/tmp.IPC3MMmiUu/plugins
+DBDIR=/home/santiago/.local/share/nikto-2.6.1/program/databases
+TEMPLATEDIR=/home/santiago/.local/share/nikto-2.6.1/program/templates
+CHECKMETHODS=GET
+@@DEFAULT=sor2_cabeceras;report_json

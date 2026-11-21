@@ -1,0 +1,3 @@
+utc=2026-11-21T03:25:22Z
+cwd=/home/santiago/sor2-lab-20261121.R8TQgt/nginx-escenarios
+comando: perl /home/santiago/.local/share/nikto-2.6.1/program/nikto.pl -config /tmp/tmp.IPC3MMmiUu/nikto.conf -nocheck -Version

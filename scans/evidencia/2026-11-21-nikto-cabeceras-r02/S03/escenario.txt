@@ -1,0 +1,2 @@
+servicio=s03-referrer-ausente
+origen=http://127.0.0.1:18083/

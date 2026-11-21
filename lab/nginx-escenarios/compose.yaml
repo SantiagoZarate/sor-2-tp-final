@@ -1,0 +1,100 @@
+name: sor2
+
+x-nginx: &nginx
+  image: nginx:1.30.7-alpine
+
+x-montajes:
+  configuracion: &configuracion
+    type: bind
+    source: ./nginx/nginx.conf
+    target: /etc/nginx/nginx.conf
+    read_only: true
+    bind:
+      create_host_path: false
+  cabeceras: &cabeceras
+    type: bind
+    source: ./nginx/cabeceras
+    target: /etc/nginx/cabeceras
+    read_only: true
+    bind:
+      create_host_path: false
+  sitio: &sitio
+    type: bind
+    source: ./sitio
+    target: /usr/share/nginx/html
+    read_only: true
+    bind:
+      create_host_path: false
+  escenario: &escenario
+    type: bind
+    target: /etc/nginx/escenario.conf
+    read_only: true
+    bind:
+      create_host_path: false
+
+services:
+  s01-xcto-ausente:
+    <<: *nginx
+    ports:
+      - "127.0.0.1:18081:80"
+    volumes:
+      - *configuracion
+      - *cabeceras
+      - *sitio
+      - <<: *escenario
+        source: ./nginx/escenarios/xcto-ausente.conf
+
+  s02-xcto-presente:
+    <<: *nginx
+    ports:
+      - "127.0.0.1:18082:80"
+    volumes:
+      - *configuracion
+      - *cabeceras
+      - *sitio
+      - <<: *escenario
+        source: ./nginx/escenarios/xcto-presente.conf
+
+  s03-referrer-ausente:
+    <<: *nginx
+    ports:
+      - "127.0.0.1:18083:80"
+    volumes:
+      - *configuracion
+      - *cabeceras
+      - *sitio
+      - <<: *escenario
+        source: ./nginx/escenarios/referrer-ausente.conf
+
+  s04-referrer-presente:
+    <<: *nginx
+    ports:
+      - "127.0.0.1:18084:80"
+    volumes:
+      - *configuracion
+      - *cabeceras
+      - *sitio
+      - <<: *escenario
+        source: ./nginx/escenarios/referrer-presente.conf
+
+  s05-csp-ausente:
+    <<: *nginx
+    ports:
+      - "127.0.0.1:18085:80"
+    volumes:
+      - *configuracion
+      - *cabeceras
+      - *sitio
+      - <<: *escenario
+        source: ./nginx/escenarios/csp-ausente.conf
+
+  s06-csp-presente:
+    <<: *nginx
+    ports:
+      - "127.0.0.1:18086:80"
+    volumes:
+      - *configuracion
+      - *cabeceras
+      - *sitio
+      - <<: *escenario
+        source: ./nginx/escenarios/csp-presente.conf

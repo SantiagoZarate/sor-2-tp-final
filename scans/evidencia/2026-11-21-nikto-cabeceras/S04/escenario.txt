@@ -1,0 +1,2 @@
+servicio=s04-referrer-presente
+origen=http://127.0.0.1:18084/

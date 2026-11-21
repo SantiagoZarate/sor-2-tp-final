@@ -1,0 +1,3 @@
+utc=2026-11-21T03:24:54Z
+cwd=/home/santiago/sor2-lab-20261121.R8TQgt/nginx-escenarios
+comando: docker compose exec -T s06-csp-presente nginx -T

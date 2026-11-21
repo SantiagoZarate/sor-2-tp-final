@@ -1,0 +1,2 @@
+servicio=s05-csp-ausente
+origen=http://127.0.0.1:18085/

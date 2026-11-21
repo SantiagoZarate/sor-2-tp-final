@@ -1,0 +1,3 @@
+utc=2026-11-21T03:25:54Z
+cwd=/home/santiago/sor2-lab-20261121.R8TQgt/nginx-escenarios
+comando: perl /home/santiago/.local/share/nikto-2.6.1/program/nikto.pl -config /tmp/tmp.gbCxt4Uspd/nikto.conf -host http://127.0.0.1:18085/ -nocheck -nointeractive -nolookup -nossl -Platform nix -Plugins sor2_cabeceras\;report_json -timeout 5 -Format json -output /home/santiago/sor2-lab-20261121.R8TQgt/2026-11-21-nikto-cabeceras-r03/S05/nikto.json

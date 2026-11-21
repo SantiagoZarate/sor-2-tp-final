@@ -10,7 +10,9 @@ Las etiquetas de referencia son **SUSTENTADO**, **DESCARTADO** e **INDETERMINADO
 
 ## Estado
 
-Organización inicial del repositorio para la Fase 1. El laboratorio y el pipeline todavía no están implementados.
+La Fase 1 cuenta con un [catálogo de seis escenarios Nginx](docs/escenarios-nginx.md) reproducibles con Docker Compose, una [primera auditoría HTTP propia](results/2026-11-21-cabeceras.md) y una [corrida de Nikto limitada a la comprobación de cabeceras en `GET /`](results/2026-11-21-nikto-cabeceras.md). El pipeline completo de adquisición, normalización y ML todavía no está implementado.
+
+Las pruebas manuales y los conceptos que vamos aprendiendo están en las [notas de laboratorio](docs/apuntes/00-index.md).
 
 ## Estructura
 

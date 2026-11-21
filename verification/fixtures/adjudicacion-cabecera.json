@@ -1,0 +1,98 @@
+{
+  "procedencia": "sintetica",
+  "alcance": "Ejemplos didácticos; las alertas, respuestas HTTP y revisiones de configuración son hipotéticas.",
+  "cabecera_evaluada": "X-Content-Type-Options",
+  "casos": [
+    {
+      "id": "cabecera-01",
+      "alerta_hipotetica": {
+        "afirmacion": "Falta X-Content-Type-Options en GET /.",
+        "origen_http": "http://nginx.ejemplo.invalid:8080",
+        "metodo": "GET",
+        "ruta": "/",
+        "instancia": "instancia-a",
+        "revision_configuracion": "rev-a"
+      },
+      "observacion_http": {
+        "origen_http": "http://nginx.ejemplo.invalid:8080",
+        "metodo": "GET",
+        "ruta": "/",
+        "instancia": "instancia-a",
+        "revision_configuracion": "rev-a",
+        "estado_http": 200,
+        "cabeceras": {
+          "Content-Type": "text/html"
+        }
+      },
+      "control_configuracion": {
+        "estado": "completo",
+        "instancia": "instancia-a",
+        "revision_efectiva": "rev-a",
+        "detalle": "La configuración efectiva del servidor y de la ubicación que responde GET / no agrega X-Content-Type-Options, tampoco por herencia."
+      },
+      "etiqueta_referencia": "SUSTENTADO",
+      "razon": "El GET / comparable devuelve 200 sin X-Content-Type-Options. El control independiente de la misma instancia y revisión concuerda con esa ausencia."
+    },
+    {
+      "id": "cabecera-02",
+      "alerta_hipotetica": {
+        "afirmacion": "Falta X-Content-Type-Options en GET /.",
+        "origen_http": "http://nginx.ejemplo.invalid:8080",
+        "metodo": "GET",
+        "ruta": "/",
+        "instancia": "instancia-a",
+        "revision_configuracion": "rev-b"
+      },
+      "observacion_http": {
+        "origen_http": "http://nginx.ejemplo.invalid:8080",
+        "metodo": "GET",
+        "ruta": "/",
+        "instancia": "instancia-a",
+        "revision_configuracion": "rev-b",
+        "estado_http": 200,
+        "cabeceras": {
+          "Content-Type": "text/html",
+          "X-Content-Type-Options": "nosniff"
+        }
+      },
+      "control_configuracion": {
+        "estado": "completo",
+        "instancia": "instancia-a",
+        "revision_efectiva": "rev-b",
+        "detalle": "La configuración efectiva agrega X-Content-Type-Options: nosniff en la respuesta 200 de GET /."
+      },
+      "etiqueta_referencia": "DESCARTADO",
+      "razon": "La respuesta comparable incluye X-Content-Type-Options: nosniff y el control efectivo para la misma instancia y revisión lo corrobora. Eso refuta la alerta de ausencia."
+    },
+    {
+      "id": "cabecera-03",
+      "alerta_hipotetica": {
+        "afirmacion": "Falta X-Content-Type-Options en GET /.",
+        "origen_http": "http://nginx.ejemplo.invalid:8080",
+        "metodo": "GET",
+        "ruta": "/",
+        "instancia": "instancia-a",
+        "revision_configuracion": "rev-c"
+      },
+      "observacion_http": {
+        "origen_http": "http://nginx.ejemplo.invalid:8080",
+        "metodo": "GET",
+        "ruta": "/",
+        "instancia": "instancia-a",
+        "revision_configuracion": null,
+        "estado_http": 200,
+        "cabeceras": {
+          "Content-Type": "text/html"
+        }
+      },
+      "control_configuracion": {
+        "estado": "incompleto",
+        "instancia": "instancia-a",
+        "revision_efectiva": null,
+        "detalle": "Solo se conoce la revisión prevista; no se pudo confirmar qué revisión estaba cargada al tomar la observación HTTP."
+      },
+      "etiqueta_referencia": "INDETERMINADO",
+      "razon": "Aunque el GET / observado no trae la cabecera, no se verificó que usara la misma revisión que la alerta. La respuesta no basta para sustentar ni refutar la alerta."
+    }
+  ]
+}

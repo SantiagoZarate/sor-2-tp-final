@@ -1,0 +1,323 @@
+{
+  "fuente": "SOR2-auditoria-cabeceras/1",
+  "casos": [
+    {
+      "escenario": "S01",
+      "url": "http://127.0.0.1:18081/",
+      "metodo": "GET",
+      "fecha_utc": "2026-11-21T03:05:10+00:00",
+      "avisos": [
+        "Falta X-Content-Type-Options en GET /."
+      ],
+      "estado_http": 200,
+      "cabeceras_http": [
+        [
+          "Server",
+          "nginx"
+        ],
+        [
+          "Date",
+          "Sat, 21 Nov 2026 03:05:10 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html"
+        ],
+        [
+          "Content-Length",
+          "357"
+        ],
+        [
+          "Last-Modified",
+          "Sat, 21 Nov 2026 02:50:59 GMT"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "ETag",
+          "\"6b010713-165\""
+        ],
+        [
+          "Referrer-Policy",
+          "no-referrer"
+        ],
+        [
+          "Content-Security-Policy",
+          "default-src 'self'"
+        ],
+        [
+          "Accept-Ranges",
+          "bytes"
+        ]
+      ]
+    },
+    {
+      "escenario": "S02",
+      "url": "http://127.0.0.1:18082/",
+      "metodo": "GET",
+      "fecha_utc": "2026-11-21T03:05:10+00:00",
+      "avisos": [],
+      "estado_http": 200,
+      "cabeceras_http": [
+        [
+          "Server",
+          "nginx"
+        ],
+        [
+          "Date",
+          "Sat, 21 Nov 2026 03:05:10 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html"
+        ],
+        [
+          "Content-Length",
+          "357"
+        ],
+        [
+          "Last-Modified",
+          "Sat, 21 Nov 2026 02:50:59 GMT"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "ETag",
+          "\"6b010713-165\""
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Referrer-Policy",
+          "no-referrer"
+        ],
+        [
+          "Content-Security-Policy",
+          "default-src 'self'"
+        ],
+        [
+          "Accept-Ranges",
+          "bytes"
+        ]
+      ]
+    },
+    {
+      "escenario": "S03",
+      "url": "http://127.0.0.1:18083/",
+      "metodo": "GET",
+      "fecha_utc": "2026-11-21T03:05:10+00:00",
+      "avisos": [
+        "Falta Referrer-Policy en GET /."
+      ],
+      "estado_http": 200,
+      "cabeceras_http": [
+        [
+          "Server",
+          "nginx"
+        ],
+        [
+          "Date",
+          "Sat, 21 Nov 2026 03:05:10 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html"
+        ],
+        [
+          "Content-Length",
+          "357"
+        ],
+        [
+          "Last-Modified",
+          "Sat, 21 Nov 2026 02:50:59 GMT"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "ETag",
+          "\"6b010713-165\""
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "default-src 'none'"
+        ],
+        [
+          "Accept-Ranges",
+          "bytes"
+        ]
+      ]
+    },
+    {
+      "escenario": "S04",
+      "url": "http://127.0.0.1:18084/",
+      "metodo": "GET",
+      "fecha_utc": "2026-11-21T03:05:10+00:00",
+      "avisos": [],
+      "estado_http": 200,
+      "cabeceras_http": [
+        [
+          "Server",
+          "nginx"
+        ],
+        [
+          "Date",
+          "Sat, 21 Nov 2026 03:05:10 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html"
+        ],
+        [
+          "Content-Length",
+          "357"
+        ],
+        [
+          "Last-Modified",
+          "Sat, 21 Nov 2026 02:50:59 GMT"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "ETag",
+          "\"6b010713-165\""
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Referrer-Policy",
+          "no-referrer"
+        ],
+        [
+          "Content-Security-Policy",
+          "default-src 'none'"
+        ],
+        [
+          "Accept-Ranges",
+          "bytes"
+        ]
+      ]
+    },
+    {
+      "escenario": "S05",
+      "url": "http://127.0.0.1:18085/",
+      "metodo": "GET",
+      "fecha_utc": "2026-11-21T03:05:10+00:00",
+      "avisos": [
+        "Falta Content-Security-Policy en GET /."
+      ],
+      "estado_http": 200,
+      "cabeceras_http": [
+        [
+          "Server",
+          "nginx"
+        ],
+        [
+          "Date",
+          "Sat, 21 Nov 2026 03:05:10 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html"
+        ],
+        [
+          "Content-Length",
+          "357"
+        ],
+        [
+          "Last-Modified",
+          "Sat, 21 Nov 2026 02:50:59 GMT"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "ETag",
+          "\"6b010713-165\""
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Referrer-Policy",
+          "same-origin"
+        ],
+        [
+          "Accept-Ranges",
+          "bytes"
+        ]
+      ]
+    },
+    {
+      "escenario": "S06",
+      "url": "http://127.0.0.1:18086/",
+      "metodo": "GET",
+      "fecha_utc": "2026-11-21T03:05:10+00:00",
+      "avisos": [],
+      "estado_http": 200,
+      "cabeceras_http": [
+        [
+          "Server",
+          "nginx"
+        ],
+        [
+          "Date",
+          "Sat, 21 Nov 2026 03:05:10 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html"
+        ],
+        [
+          "Content-Length",
+          "357"
+        ],
+        [
+          "Last-Modified",
+          "Sat, 21 Nov 2026 02:50:59 GMT"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "ETag",
+          "\"6b010713-165\""
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Referrer-Policy",
+          "same-origin"
+        ],
+        [
+          "Content-Security-Policy",
+          "default-src 'self'"
+        ],
+        [
+          "Accept-Ranges",
+          "bytes"
+        ]
+      ]
+    }
+  ]
+}

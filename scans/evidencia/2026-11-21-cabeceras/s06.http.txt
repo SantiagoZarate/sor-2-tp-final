@@ -1,0 +1,13 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sat, 21 Nov 2026 03:04:27 GMT
+Content-Type: text/html
+Content-Length: 357
+Last-Modified: Sat, 21 Nov 2026 02:50:59 GMT
+Connection: keep-alive
+ETag: "6b010713-165"
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Content-Security-Policy: default-src 'self'
+Accept-Ranges: bytes
+

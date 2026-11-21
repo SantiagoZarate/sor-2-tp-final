@@ -1,0 +1,7 @@
+NAME                           IMAGE                 COMMAND                  SERVICE                 CREATED          STATUS          PORTS
+sor2-s01-xcto-ausente-1        nginx:1.30.7-alpine   "/docker-entrypoint.…"   s01-xcto-ausente        21 minutes ago   Up 21 minutes   127.0.0.1:18081->80/tcp
+sor2-s02-xcto-presente-1       nginx:1.30.7-alpine   "/docker-entrypoint.…"   s02-xcto-presente       21 minutes ago   Up 21 minutes   127.0.0.1:18082->80/tcp
+sor2-s03-referrer-ausente-1    nginx:1.30.7-alpine   "/docker-entrypoint.…"   s03-referrer-ausente    21 minutes ago   Up 21 minutes   127.0.0.1:18083->80/tcp
+sor2-s04-referrer-presente-1   nginx:1.30.7-alpine   "/docker-entrypoint.…"   s04-referrer-presente   21 minutes ago   Up 21 minutes   127.0.0.1:18084->80/tcp
+sor2-s05-csp-ausente-1         nginx:1.30.7-alpine   "/docker-entrypoint.…"   s05-csp-ausente         21 minutes ago   Up 21 minutes   127.0.0.1:18085->80/tcp
+sor2-s06-csp-presente-1        nginx:1.30.7-alpine   "/docker-entrypoint.…"   s06-csp-presente        21 minutes ago   Up 21 minutes   127.0.0.1:18086->80/tcp

@@ -1,0 +1,2 @@
+servicio=s01-xcto-ausente
+origen=http://127.0.0.1:18081/

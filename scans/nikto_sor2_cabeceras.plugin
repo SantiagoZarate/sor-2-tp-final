@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scoped adaptation of check 013587 from Nikto 2.6.1 (Chris Sullo).
+use strict;
+use warnings;
+use vars qw/$VARIABLES/;
+
+sub nikto_sor2_cabeceras_init {
+    return {
+        name        => 'sor2_cabeceras',
+        full_name   => 'SOR2: suggested HTTP response headers at GET /',
+        author      => 'SOR2, based on Nikto by Chris Sullo',
+        description => 'Read-only lab check: one GET / and no other scan probes.',
+        hooks       => { scan => { method => \&nikto_sor2_cabeceras } },
+    };
+}
+
+sub nikto_sor2_cabeceras {
+    my ($mark) = @_;
+    return if $mark->{'terminate'};
+    my ($code, undef, undef, $request, $response) =
+      nfetch($mark, '/', 'GET', '', {}, { force_close => 1 }, '013587', '1.1');
+    die "SOR2: no se evaluaron cabeceras (se esperaba HTTP 200)\n"
+      if !defined($code) || $code ne '200' || ref($response) ne 'HASH';
+
+    my $headers = $VARIABLES->{'SUGGESTED_HEADERS'};
+    die "SOR2: falta la base de cabeceras sugeridas\n"
+      if ref($headers) ne 'HASH' || !keys %$headers;
+    for my $header (sort keys %$headers) {
+        next if exists $response->{$header};
+        add_vulnerability($mark, "/: Suggested security header missing: $header",
+                          '013587', $headers->{$header}, 'GET', '/', $request, $response);
+    }
+}
+
+1;
