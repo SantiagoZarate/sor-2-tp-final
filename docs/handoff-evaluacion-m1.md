@@ -30,7 +30,7 @@ Hay que verificar los avisos de Nmap y Nikto con evidencia independiente, etique
 
   - **Errores de B1:** `S41·banner` y `S46·banner` (banner Apache falso) y `S45` (ETag con tamaño y mtime reales). En los tres, la evidencia externa coincide con el escáner.
   - **Abstenciones:** `S36` y `S38` (reserva con token) y `S43` (servicio mudo en 3306).
-  - **Por qué importan:** esos seis casos son donde M1 tiene que mostrar si aporta algo.
+  - **Por qué importan:** esos seis casos son donde M1 tiene que mostrar si aporta algo. M1 no corrige ninguno de los tres errores (ver [M1: estado](#m1-estado)).
 - **M1 (primera versión):** hecho; ver [M1: estado](#m1-estado). `reports/` e `informe/` siguen vacíos. La comparación vieja de S01–S27 ([`comparacion-b0-b1.md`](../results/comparacion-b0-b1.md), generada por `verification/comparar.py`) todavía no está integrada con `comparar_familias.py`.
 
 ## Reproducir
@@ -94,15 +94,55 @@ Resultado sobre las 25 unidades de prueba:
 - **Agrega FN:** S38 y S39 `archivo-real` y S42·banner, por el sesgo de los pocos ejemplos de cada familia en entrenamiento.
 - **Sin B1 empeora:** el aporte de M1 viene sobre todo de copiar la regla.
 
-## Siguiente paso
+## Siguiente paso: Actividad 8 (plan aprobado por el usuario)
 
-1. Revisar `comparacion-m1.md` con el usuario y decidir si entra así al informe como evaluación preliminar.
-2. **Opcional:** M1 con S01–S27 como positivos, solo en entrenamiento, reportado aparte.
-3. **Opcional:** una tanda chica con `INDETERMINADO` que surja de una regla ya escrita (R7), sobre la familia de métodos:
-   - **S47:** WebDAV con autenticación básica. Nikto anuncia PUT y DELETE y el control sin credenciales recibe `401`, así que queda `INDETERMINADO`.
-   - **S48:** el par sin WebDAV, que recibe `405` y queda `DESCARTADO`.
-   - **Requiere:** una adquisición r03 en la VM (evidencia según `AGENTS.md`), referencias nuevas y mostrar los `INDETERMINADO` aparte en `comparar_familias`.
-4. El generador de informes de la Actividad 8 (`reports/`, con un escenario reservado) y el informe académico (`informe/`).
+La consigna (página 5) pide:
+
+- un generador de reportes con hallazgo, servicio, procedencia, comprobaciones, decisión, explicación técnica y acciones recomendadas;
+- distinguir la confianza estimada del modelo de una confirmación empírica;
+- al menos un reporte reproducible sobre un **escenario reservado**.
+
+Ninguno de S28–S46 sirve como reservado: todos se usaron para diseñar los rasgos y para entrenar o probar M1. El usuario eligió **adquirir escenarios nuevos (r03) con M1 ya congelado**. Hay que avanzar en este orden y mostrarle al usuario el resultado de cada paso antes de seguir:
+
+1. **Congelar M1:**
+   - Entrenarlo con las 30 unidades y guardar columnas, coeficientes e intercepto en `ml/modelo-m1.json`. Se usa JSON y no `pickle` para que sea legible.
+   - Hacer el commit **antes** de levantar r03: su fecha prueba que el modelo no vio el escenario.
+   - Un test comprueba que el JSON reproduce las probabilidades de `LogisticRegression`.
+2. **Laboratorio S47/S48** en `lab/metodos-http/` (probarlo primero en el Mac con OrbStack):
+
+   | ID | Servidor | Configuración | Anuncio | Control sin credenciales | Etiqueta esperada |
+   | --- | --- | --- | --- | --- | --- |
+   | S47 | Apache | Como S30, más `<LimitExcept GET HEAD OPTIONS POST>` con `AuthType Basic` y `Require valid-user` | Mismo `Allow` WebDAV | `401` | `INDETERMINADO` (R7: un 401 no alcanza para descartar) |
+   | S48 | Nginx | `dav_methods PUT DELETE` más `limit_except GET { deny all; }` | `Allow` con PUT y DELETE | `403` | `DESCARTADO` (mecanismo nuevo: en S29 falta el módulo; acá lo bloquea una regla de acceso) |
+
+   - **Credenciales:** el `htpasswd` de S47 se genera al arrancar el contenedor con una contraseña aleatoria que no se guarda. Los controles nunca se autentican.
+   - **Puertos:** seguir la convención (18147, 18148).
+3. **Adquisición r03:**
+   - Parametrizar `scans/adquirir-metodos-http.sh` para que acepte la lista de escenarios, sin cambiar r01 ni r02.
+   - Correrlo en la VM como corrida `2026-11-27-metodos-http-r03` (o con la fecha del día). Traer la evidencia a `scans/evidencia/` y agregar los reportes a `parser/reportes.csv`.
+4. **Integración:**
+   - En `verification/familias/metodos_http.py`, agregar la corrida, S47 y S48 a `CORRIDAS` y `GRUPOS` (grupos nuevos, p. ej. `apache-auth` y `nginx-limit`) y un CSV en `REFERENCIAS`.
+   - Comprobar que `adjudicar()` y `verificar_operacion()` den `INDETERMINADO` ante un `401` (R7) y escribir las referencias.
+   - En `ml/dataset.py`, excluir las corridas reservadas, con un test que lo verifique.
+   - En `comparar_familias`, mostrar los `INDETERMINADO` aparte: B0 confirma, B1 debería abstenerse y M1 decide igual.
+5. **Generador `reports/generar.py`:**
+   - Se invoca con `uv run python -B -m reports.generar <corrida> <escenario>` y escribe `reports/<corrida>-<escenario>.md`, de forma determinista.
+   - Cubre cada observación del escenario, incluidas las excluidas (marcadas con su motivo), con:
+     - **Hallazgo:** texto literal y afirmación adjudicable.
+     - **Servicio:** activo, puerto y producto.
+     - **Procedencia:** herramienta, reporte nativo, ubicación y comando.
+     - **Comprobaciones:** controles externos de B1 y controles internos de la referencia, con enlaces a la evidencia.
+     - **Decisión:** B0, B1, M1 congelado y referencia.
+     - **Explicación técnica:** el motivo de la referencia.
+     - **Acciones recomendadas:** una tabla familia × etiqueta (p. ej., para `INDETERMINADO`, repetir el control con credenciales autorizadas).
+   - La **confianza de M1** ("P(SUSTENTADO)=0,xx: estimación estadística, no prueba") y la **confirmación empírica** ("control X → resultado Y") van en secciones separadas.
+   - Ejemplo completo: los reportes de S47 y S48.
+
+**Después:**
+
+- el informe académico (`informe/`) y el `README.md` con instalación y reproducción (entregables de la Fase 1, página 5);
+- integrar S01–S27 (`comparar.py`) con `comparar_familias.py`;
+- como opcional, M1 con S01–S27 como positivos solo en entrenamiento.
 
 ## Laboratorio y VM
 
