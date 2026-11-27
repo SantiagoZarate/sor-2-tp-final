@@ -1,13 +1,42 @@
 #!/usr/bin/env bash
-# Tanda de métodos HTTP anunciados frente a efectivos: S28–S31.
+# Tanda de métodos HTTP anunciados frente a efectivos.
+# Sin lista de escenarios corre S28–S31, como r01 y r02; r03 pasa S47 S48 (reservados).
 # Compatible con Bash 3.2 (macOS) y con Bash 5 (Debian).
 set -euo pipefail
 umask 077
 
-if [[ $# -ne 2 ]]; then
-    printf 'Uso: bash %s <raíz-del-repo> <directorio-nuevo-de-evidencia>\n' "$0" >&2
+if [[ $# -lt 2 ]]; then
+    printf 'Uso: bash %s <raíz-del-repo> <directorio-nuevo-de-evidencia> [escenario...]\n' "$0" >&2
+    printf 'Escenarios: S28 S29 S30 S31 (por defecto) S47 S48\n' >&2
     exit 2
 fi
+
+# Deja en service, grupo, variante, servidor y port los datos del escenario $1.
+# El grupo es el de la validación; el servidor decide qué configuración interna se captura.
+escenario() {
+    case $1 in
+        S28) service=s28-nginx-escritura grupo=nginx variante=escritura servidor=nginx port=18128 ;;
+        S29) service=s29-nginx-solo-anuncio grupo=nginx variante=solo-anuncio servidor=nginx port=18129 ;;
+        S30) service=s30-apache-escritura grupo=apache variante=escritura servidor=apache port=18130 ;;
+        S31) service=s31-apache-solo-anuncio grupo=apache variante=solo-anuncio servidor=apache port=18131 ;;
+        S47) service=s47-apache-autenticacion grupo=apache-auth variante=autenticacion servidor=apache port=18147 ;;
+        S48) service=s48-nginx-acceso-denegado grupo=nginx-limit variante=acceso-denegado servidor=nginx port=18148 ;;
+        *) return 1 ;;
+    esac
+}
+if [[ $# -gt 2 ]]; then
+    ids=("${@:3}")
+else
+    ids=(S28 S29 S30 S31)
+fi
+services=()
+for id in "${ids[@]}"; do
+    if ! escenario "$id"; then
+        printf 'Escenario desconocido: %s\n' "$id" >&2
+        exit 2
+    fi
+    services+=("$service")
+done
 
 script_dir=$(cd -- "$(dirname -- "$0")" && pwd)
 source "$script_dir/lib/evidencia.bash"
@@ -93,8 +122,8 @@ cp -- "$runtime/nikto.conf" "$out/nikto.conf.txt"
 plugins='httpoptions;put_del_test;report_json'
 
 if [[ -n $nmap_bin ]]; then nmap_modo="local $nmap_bin"; else nmap_modo="contenedor $nmap_image"; fi
-printf 'sistema=%s\nbash=%s\nlimite=%s\nhash=%s\nnikto_bin=%s\nnikto_execdir=%s\nnikto_plugins=%s\nnikto_db=%s\nnmap=%s\n' \
-    "$(uname -srm)" "$BASH_VERSION" "$limite_tipo" "${hash_cmd[*]}" "$nikto_bin" "$nikto_prefix" \
+printf 'escenarios=%s\nsistema=%s\nbash=%s\nlimite=%s\nhash=%s\nnikto_bin=%s\nnikto_execdir=%s\nnikto_plugins=%s\nnikto_db=%s\nnmap=%s\n' \
+    "${ids[*]}" "$(uname -srm)" "$BASH_VERSION" "$limite_tipo" "${hash_cmd[*]}" "$nikto_bin" "$nikto_prefix" \
     "$nikto_plugins" "$nikto_db" "$nmap_modo" > "$out/entorno.txt"
 capture "$out" sistema uname -a
 if [[ -r /etc/os-release ]]; then
@@ -117,9 +146,9 @@ capture "$out" lab-insumos "${hash_cmd[@]}" lab/metodos-http/compose.yaml lab/me
 capture "$out" compose-config "${compose[@]}" config
 trap 'capture "$out" compose-down "${compose[@]}" down || true; limpiar_runtime' EXIT
 limite 180
-capture "$out" compose-up "${limite_cmd[@]}" "${compose[@]}" up -d --wait --wait-timeout 60
+capture "$out" compose-up "${limite_cmd[@]}" "${compose[@]}" up -d --wait --wait-timeout 60 "${services[@]}"
 capture "$out" compose-ps "${compose[@]}" ps --all
-capture "$out" imagenes "${compose[@]}" config --images
+capture "$out" imagenes "${compose[@]}" config --images "${services[@]}"
 imagenes=()
 while IFS= read -r imagen; do
     [[ -n $imagen ]] && imagenes+=("$imagen")
@@ -136,21 +165,16 @@ else
     capture "$out" nmap-version docker run --rm "$nmap_image" --version
 fi
 
-services=(s28-nginx-escritura s29-nginx-solo-anuncio s30-apache-escritura s31-apache-solo-anuncio)
-variantes=(escritura solo-anuncio escritura solo-anuncio)
 failed=0
 
-for i in 0 1 2 3; do
-    service=${services[$i]}
-    id="S$((28 + i))"
-    port=$((18128 + i))
+for id in "${ids[@]}"; do
+    escenario "$id"
     host="127.0.0.1:$port"
     scope="http://$host"
     dir="$out/$id"
     mkdir -- "$dir"
-    if (( i < 2 )); then grupo=nginx; else grupo=apache; fi
     printf 'servicio=%s\ngrupo=%s\nvariante=%s\nalcance=%s/\nplugins_nikto=%s\nnmap=http-methods sobre %s\n' \
-        "$service" "$grupo" "${variantes[$i]}" "$scope" "$plugins" "$host" > "$dir/escenario.txt"
+        "$service" "$grupo" "$variante" "$scope" "$plugins" "$host" > "$dir/escenario.txt"
 
     if ! capture "$dir" puerto "${compose[@]}" port "$service" 80 ||
        [[ $(< "$dir/puerto.stdout.txt") != "$host" ]]; then
@@ -159,7 +183,7 @@ for i in 0 1 2 3; do
         continue
     fi
     exec_service=("${compose[@]}" exec -T "$service")
-    if [[ $grupo == nginx ]]; then
+    if [[ $servidor == nginx ]]; then
         capture "$dir" nginx-config "${exec_service[@]}" nginx -T || failed=1
         root=/usr/share/nginx/html
     else
