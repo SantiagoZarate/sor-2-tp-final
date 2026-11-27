@@ -51,6 +51,7 @@ M1 necesita scikit-learn, instalado con uv (`pyproject.toml`, `uv.lock`, Python 
 uv run python -B -m unittest discover -s ml
 uv run python -B -m ml.dataset                               # escribe data/m1-dataset.csv
 uv run python -B -m ml.m1 > results/comparacion-m1.md
+uv run python -B -m ml.congelado                             # reescribe ml/modelo-m1.json (no cambia si el dataset no cambia)
 ```
 
 Lo único que cambia entre corridas son las columnas de tiempo de `comparacion-familias.md` y `comparacion-m1.md`.
@@ -104,7 +105,7 @@ La consigna (página 5) pide:
 
 Ninguno de S28–S46 sirve como reservado: todos se usaron para diseñar los rasgos y para entrenar o probar M1. El usuario eligió **adquirir escenarios nuevos (r03) con M1 ya congelado**. Hay que avanzar en este orden y mostrarle al usuario el resultado de cada paso antes de seguir:
 
-1. **Congelar M1:**
+1. **Congelar M1 (hecho):** [`ml/congelado.py`](../ml/congelado.py) escribe [`ml/modelo-m1.json`](../ml/modelo-m1.json); [`ml/test_congelado.py`](../ml/test_congelado.py) comprueba que reproduce `predict_proba` y que el archivo coincide con reentrenar sobre el dataset actual.
    - Entrenarlo con las 30 unidades y guardar columnas, coeficientes e intercepto en `ml/modelo-m1.json`. Se usa JSON y no `pickle` para que sea legible.
    - Hacer el commit **antes** de levantar r03: su fecha prueba que el modelo no vio el escenario.
    - Un test comprueba que el JSON reproduce las probabilidades de `LogisticRegression`.
