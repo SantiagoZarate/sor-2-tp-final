@@ -73,6 +73,10 @@ Primera versión en [`results/comparacion-m1.md`](../results/comparacion-m1.md).
 - **Validación:** se deja afuera un grupo por vez, con la clave **familia × grupo** (`grupo` se repite entre familias). Hay 6 pliegues de prueba con 25 unidades; ETag Apache, soft-404 Nginx y MariaDB solo entrenan.
 - **Modelo:** `LogisticRegression(class_weight="balanced", C=1.0)` con umbral 0,5 y sin abstención, más la ablación `M1-sin-B1`.
 - **No se agregaron rasgos para el banner falso:** S41 y S46 están en el mismo pliegue, así que al probarlo el entrenamiento no tiene ningún banner falso. Agregar rasgos después de ver los fallos sería ajustar sobre la prueba. Queda como trabajo futuro, y requiere otro grupo independiente de banner falso.
+- **`INDETERMINADO` no entra al entrenamiento:** M1 es binario y un caso `INDETERMINADO` no tiene verdad conocida. Cargarlo como DESCARTADO viola la Actividad 5, y un modelo de tres clases con tan pocos casos aprendería a reconocer escenarios raros. `ml/dataset.py` y `comparar_familias.metricas()` ya lo excluyen.
+  - **No es obligatorio tener casos:** la consigna pide asignar una de las tres etiquetas a cada caso, no que haya de las tres. La "fracción indeterminada" de la Actividad 7 es la abstención de los métodos (`REVISAR` de B1), que ya se mide.
+  - **Estado actual:** S28–S46 no produjo ninguno. El único del proyecto es la atribución del frontal en S13 (`data/2026-11-21-s13-atribucion-revision.csv`), que no entra a la comparación. Si no se agregan casos, documentarlo en las limitaciones del informe.
+  - **Para qué servirían:** solo para la evaluación. B0 los confirmaría, B1 debería abstenerse y M1 decidiría igual porque no tiene abstención. Si se agrega una zona de abstención a M1 (por ejemplo, P entre 0,4 y 0,6), mostrarían si la usa bien.
 
 Resultado sobre las 25 unidades de prueba:
 
@@ -94,7 +98,11 @@ Resultado sobre las 25 unidades de prueba:
 
 1. Revisar `comparacion-m1.md` con el usuario y decidir si entra así al informe como evaluación preliminar.
 2. **Opcional:** M1 con S01–S27 como positivos, solo en entrenamiento, reportado aparte.
-3. El generador de informes de la Actividad 8 (`reports/`, con un escenario reservado) y el informe académico (`informe/`).
+3. **Opcional:** una tanda chica con `INDETERMINADO` que surja de una regla ya escrita (R7), sobre la familia de métodos:
+   - **S47:** WebDAV con autenticación básica. Nikto anuncia PUT y DELETE y el control sin credenciales recibe `401`, así que queda `INDETERMINADO`.
+   - **S48:** el par sin WebDAV, que recibe `405` y queda `DESCARTADO`.
+   - **Requiere:** una adquisición r03 en la VM (evidencia según `AGENTS.md`), referencias nuevas y mostrar los `INDETERMINADO` aparte en `comparar_familias`.
+4. El generador de informes de la Actividad 8 (`reports/`, con un escenario reservado) y el informe académico (`informe/`).
 
 ## Laboratorio y VM
 
