@@ -52,6 +52,8 @@ uv run python -B -m unittest discover -s ml
 uv run python -B -m ml.dataset                               # escribe data/m1-dataset.csv
 uv run python -B -m ml.m1 > results/comparacion-m1.md
 uv run python -B -m ml.congelado                             # reescribe ml/modelo-m1.json (no cambia si el dataset no cambia)
+uv run python -B -m unittest discover -s reports
+uv run python -B -m reports.generar 2026-11-27-metodos-http-r03 S47   # y S48: reports/<corrida>-<escenario>.md
 ```
 
 Lo único que cambia entre corridas son las columnas de tiempo de `comparacion-familias.md` y `comparacion-m1.md`.
@@ -126,7 +128,7 @@ Ninguno de S28–S46 sirve como reservado: todos se usaron para diseñar los ras
    - Comprobar que `adjudicar()` y `verificar_operacion()` den `INDETERMINADO` ante un `401` (R7) y escribir las referencias.
    - En `ml/dataset.py`, excluir las corridas reservadas, con un test que lo verifique.
    - En `comparar_familias`, mostrar los `INDETERMINADO` aparte: B0 confirma, B1 debería abstenerse y M1 decide igual.
-5. **Generador `reports/generar.py`:**
+5. **Generador `reports/generar.py` (hecho):** genera [`S47`](../reports/2026-11-27-metodos-http-r03-S47.md) y [`S48`](../reports/2026-11-27-metodos-http-r03-S48.md). Funciona con las cuatro familias y también con `python3` sin scikit-learn. Limitación: la lista «control → resultado» de la confirmación empírica se arma con el patrón de métodos HTTP; en las otras familias remite a la explicación técnica. Plan original:
    - Se invoca con `uv run python -B -m reports.generar <corrida> <escenario>` y escribe `reports/<corrida>-<escenario>.md`, de forma determinista.
    - Cubre cada observación del escenario, incluidas las excluidas (marcadas con su motivo), con:
      - **Hallazgo:** texto literal y afirmación adjudicable.
