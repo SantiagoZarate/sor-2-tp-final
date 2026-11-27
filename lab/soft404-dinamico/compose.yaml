@@ -1,0 +1,82 @@
+name: sor2-soft404-dinamico
+
+x-nginx: &nginx
+  image: nginx:1.30.7-alpine
+  read_only: true
+  tmpfs:
+    - /var/cache/nginx
+    - /var/run
+
+x-python: &python
+  image: python:3.14-alpine
+  read_only: true
+  user: "65534:65534"
+  command: ["python", "-I", "-u", "/opt/sor2/app.py"]
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/index.html')"]
+    interval: 2s
+    retries: 10
+
+x-montajes:
+  nginx-config: &nginx-config
+    type: bind
+    source: ./nginx/default.conf
+    target: /etc/nginx/conf.d/default.conf
+    read_only: true
+    bind:
+      create_host_path: false
+  nginx-portada: &nginx-portada
+    type: bind
+    target: /usr/share/nginx/html/index.html
+    read_only: true
+    bind:
+      create_host_path: false
+  python-app: &python-app
+    type: bind
+    source: ./python/app.py
+    target: /opt/sor2/app.py
+    read_only: true
+    bind:
+      create_host_path: false
+  python-sitio: &python-sitio
+    type: bind
+    source: ./python/sitio
+    target: /srv/sitio
+    read_only: true
+    bind:
+      create_host_path: false
+
+services:
+  s36-nginx-token:
+    <<: *nginx
+    ports: ["127.0.0.1:18136:80"]
+    volumes:
+      - *nginx-config
+      - <<: *nginx-portada
+        source: ./nginx/index-token.html
+
+  s37-nginx-estatica:
+    <<: *nginx
+    ports: ["127.0.0.1:18137:80"]
+    volumes:
+      - *nginx-config
+      - <<: *nginx-portada
+        source: ./nginx/index-estatica.html
+
+  s38-python-catchall:
+    <<: *python
+    ports: ["127.0.0.1:18138:8080"]
+    environment:
+      SOR2_MODO: catchall
+    volumes:
+      - *python-app
+      - *python-sitio
+
+  s39-python-404:
+    <<: *python
+    ports: ["127.0.0.1:18139:8080"]
+    environment:
+      SOR2_MODO: estricto
+    volumes:
+      - *python-app
+      - *python-sitio

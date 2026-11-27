@@ -1,0 +1,7 @@
+c4890f5334b29023a9e173f49c512c8f878d41a6cb9f16425af01c58965aa43c  /opt/homebrew/bin/nikto
+4133e5fbe2e6473514589db5f6f37fa1179fd238131f7da17ed967855a0898e6  /opt/homebrew/etc/nikto.conf
+0e16e68c84337f2204aa05eda81328f245501bff47bc9d470f96675fb43fdcac  /opt/homebrew/var/nikto/databases/db_outdated
+f55da52c2f0c6a16aeaaf9bd13ba0e58ad85628976cf0df61692ec70eb02784f  /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_core.plugin
+128dccd8cbb458628fd1931b26a79cb995f645b0d886bde1cf31f279f571af88  /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_outdated.plugin
+6f978efed2ac39ffc75c2fb07148928fd1050cd8d0ce12d4fac36e12c418417e  /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_report_json.plugin
+d3aa4ae90cad887dc14dd0c18ec2e5881c9ce2939b5881a3fed46db8b6eced20  /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/LW2.pm

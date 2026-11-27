@@ -1,0 +1,3 @@
+s30-apache-escritura-1  | 2026-11-27T03:05:01.936291453Z 192.168.117.1 "OPTIONS / HTTP/1.1" 200 0 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s30-apache-escritura-1  | 2026-11-27T03:05:01.943982583Z 192.168.117.1 "PUT /nikto-test-fO58ADcK.html HTTP/1.1" 201 238 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/nikto-test-fO58ADcK.html"
+s30-apache-escritura-1  | 2026-11-27T03:05:18.332079797Z 192.168.117.1 "OPTIONS / HTTP/1.1" 200 0 host="127.0.0.1:18130" agente="SOR2-Nmap-metodos" archivo="/usr/local/apache2/htdocs/"

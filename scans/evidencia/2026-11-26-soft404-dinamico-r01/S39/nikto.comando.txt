@@ -1,0 +1,3 @@
+utc=2026-11-27T03:04:18Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: con_limite 900 /opt/homebrew/bin/nikto -config /var/folders/d5/1xk84xdd5ys7_30gx594trz40000gn/T/tmp.ASbUksE4Y2/nikto.conf -host http://127.0.0.1:18139/ -Add-header Host:\ 127.0.0.1:18139 -nocheck -nointeractive -nolookup -nossl -Platform nix -Plugins tests\;report_json -Tuning 2 -useragent SOR2-Nikto-soft404 -timeout 5 -Format json -output /Users/santiago/dev/tp-final-sor2/scans/evidencia/2026-11-26-soft404-dinamico-r01/S39/nikto.json

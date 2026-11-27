@@ -1,0 +1,7 @@
+solicitudes_nikto=1639
+estado 404 1595
+estado 200 44
+archivo PLANTILLA 1595
+archivo /srv/sitio/data/readme.txt 1
+archivo /srv/sitio/index.html 42
+archivo /srv/sitio/uploads/readme.txt 1

@@ -1,0 +1,8 @@
+== procesos (pid, ejecutable, línea de comandos)
+1	?	mariadbd 
+322	/usr/bin/dash	sh -s 
+== sockets TCP en LISTEN (/proc/net/tcp y tcp6; puerto local en hex, inodo)
+/proc/net/tcp 0B00007F:9747 inodo=240750
+/proc/net/tcp 00000000:0CEA inodo=243151
+/proc/net/tcp6 00000000000000000000000000000000:0CEA inodo=243152
+== inodos de socket por proceso

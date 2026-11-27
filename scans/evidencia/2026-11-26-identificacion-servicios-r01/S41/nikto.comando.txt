@@ -1,0 +1,3 @@
+utc=2026-11-27T03:03:15Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: /opt/homebrew/bin/nikto -h http://127.0.0.1:18141/ -Plugins outdated\;report_json -nointeractive -nolookup -nossl -nocheck -useragent SOR2-Nikto-identificacion -timeout 5 -maxtime 120s -Format json -output /Users/santiago/dev/tp-final-sor2/scans/evidencia/2026-11-26-identificacion-servicios-r01/S41/nikto.json

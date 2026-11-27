@@ -1,0 +1,6 @@
+servicio=s28-nginx-escritura
+grupo=nginx
+variante=escritura
+alcance=http://127.0.0.1:18128/
+plugins_nikto=httpoptions;put_del_test;report_json
+nmap=http-methods sobre 127.0.0.1:18128

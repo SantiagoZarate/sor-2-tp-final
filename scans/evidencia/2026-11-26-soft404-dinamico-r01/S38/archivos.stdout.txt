@@ -1,0 +1,3 @@
+65c180a7963c97f53fdbde88f0c671808ad585fa70945e2ec9cafabd6de3da60  /srv/sitio/index.html
+18d33102b9d5c276045b9a4c6610446d2cf13ba027856432f6b817ee2e5ddaf4  /srv/sitio/uploads/readme.txt
+049e72885b4dffba4c122c9ab6e677f50053b65651708dfccb58e2892ee2387d  /srv/sitio/data/readme.txt

@@ -1,0 +1,1 @@
+mac /srv/sitio/index.html virtiofs ro,relatime 0 0

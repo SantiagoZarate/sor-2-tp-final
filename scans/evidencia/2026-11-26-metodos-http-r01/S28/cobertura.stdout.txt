@@ -1,0 +1,3 @@
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.399472833Z 192.168.117.1 "OPTIONS / HTTP/1.1" 204 0 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/"
+s28-nginx-escritura-1  | 2026-11-27T03:04:26.420770865Z 192.168.117.1 "PUT /nikto-test-ftEm3XNZ.html HTTP/1.1" 201 0 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/nikto-test-ftEm3XNZ.html"
+s28-nginx-escritura-1  | 2026-11-27T03:04:42.683260991Z 192.168.117.1 "OPTIONS / HTTP/1.1" 204 0 host="127.0.0.1:18128" agente="SOR2-Nmap-metodos" archivo="/usr/share/nginx/html/"

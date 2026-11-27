@@ -1,0 +1,3 @@
+utc=2026-11-27T03:04:21Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: docker compose -p sor2-2026-11-26-metodos-http-r01 -f lab/metodos-http/compose.yaml exec -T s28-nginx-escritura nginx -T

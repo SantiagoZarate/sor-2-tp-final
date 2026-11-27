@@ -1,0 +1,3 @@
+utc=2026-11-27T03:02:37Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: sha256sum /opt/homebrew/bin/nikto /opt/homebrew/var/nikto/databases/db_tests /opt/homebrew/var/nikto/databases/db_404_strings /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_core.plugin /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_tests.plugin /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_report_json.plugin /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/LW2.pm /Users/santiago/dev/tp-final-sor2/scans/lib/control-soft404.py

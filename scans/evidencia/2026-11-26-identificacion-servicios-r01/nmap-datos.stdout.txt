@@ -1,0 +1,4 @@
+182b09ba5682d408469c8f254659e480c5d1d5b1a4e1774b1f084bb8ca3f8be2  /usr/share/nmap/nmap-services
+ca9181e124afcb2e823e41bbcaba69d76d9c8df3b8386f69e4c7e0fcd53981dd  /usr/share/nmap/nmap-service-probes
+http	80/tcp	0.484143	# World Wide Web HTTP
+mysql	3306/tcp	0.045390

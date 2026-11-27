@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 8, in <module>
+    print("\t".join([esc, v["id"], v["method"], v["url"], v["msg"]]))
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 1: expected str instance, int found

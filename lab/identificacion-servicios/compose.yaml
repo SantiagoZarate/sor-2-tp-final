@@ -1,0 +1,78 @@
+name: sor2-identificacion-servicios
+
+# Todo se publica solo en 127.0.0.1. Nmap escanea desde un contenedor unido a la
+# red por defecto de este proyecto, por nombre de servicio y puerto interno.
+
+x-sitio: &sitio
+  type: bind
+  source: ./sitio
+  read_only: true
+  bind:
+    create_host_path: false
+
+x-python: &python
+  image: python:3.13-alpine
+  read_only: true
+  working_dir: /srv
+
+services:
+  # Grupo «banner Apache 2.4.49» (puerto interno 80).
+  s40-apache-real:
+    image: httpd:2.4.49
+    ports:
+      - "127.0.0.1:18140:80"
+    volumes:
+      - <<: *sitio
+        target: /usr/local/apache2/htdocs
+
+  s41-apache-falso:
+    <<: *python
+    command: ["python3", "/srv/banner_apache.py"]
+    ports:
+      - "127.0.0.1:18141:80"
+    volumes:
+      - <<: *sitio
+        target: /srv/sitio
+      - type: bind
+        source: ./python/banner_apache.py
+        target: /srv/banner_apache.py
+        read_only: true
+        bind:
+          create_host_path: false
+
+  # Grupo «Python en 3306» (puerto ajeno: nmap-services lo asigna a mysql).
+  s42-http-en-3306:
+    <<: *python
+    command: ["python3", "-m", "http.server", "3306", "--bind", "0.0.0.0", "--directory", "/srv/sitio"]
+    ports:
+      - "127.0.0.1:18142:3306"
+    volumes:
+      - <<: *sitio
+        target: /srv/sitio
+
+  s43-mudo-en-3306:
+    <<: *python
+    command: ["python3", "/srv/mudo.py"]
+    ports:
+      - "127.0.0.1:18143:3306"
+    volumes:
+      - type: bind
+        source: ./python/mudo.py
+        target: /srv/mudo.py
+        read_only: true
+        bind:
+          create_host_path: false
+
+  # Control: el servicio que la tabla espera en 3306.
+  s44-mariadb-en-3306:
+    image: mariadb:11.4
+    environment:
+      # La contraseña aleatoria se imprime en el log: no se captura ese log.
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    ports:
+      - "127.0.0.1:18144:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 20

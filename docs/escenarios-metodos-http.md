@@ -1,0 +1,43 @@
+# Tanda de métodos HTTP anunciados frente a efectivos: S28–S31
+
+Nikto 2.6.1 tiene dos fuentes de avisos sobre métodos HTTP, con heurísticas distintas:
+
+- **`httpoptions`** (`nikto_options.plugin`): hace `OPTIONS /`, lee solo las cabeceras `Allow` y `Public` y, sin probar ningún método, emite `999990` (lista de métodos), un aviso por cada método «peligroso» de `db_options` (`400000` DELETE, `400001` PUT, `400002` MOVE, `400003` CONNECT, `400004` PATCH) y `999977` si aparece algún método WebDAV (`PROPFIND`, `PROPPATCH`, `COPY`, `LOCK`, `UNLOCK`, `SEARCH`, `MKCOL`). El mismo plugin prueba activamente `TRACE`/`TRACK` (`000434`) por eco del cuerpo.
+- **`put_del_test`** (`nikto_put_del_test.plugin`): hace `PUT /nikto-test-<azar>.html`, lo recupera con `GET`, lo borra con `DELETE` y vuelve a pedirlo. Solo emite `999995` (PUT) y `999994` (DELETE) si el contenido aparece y luego desaparece.
+
+Nmap `http-methods` (sin `http-methods.test-all`) también decide solo por `Allow`. La tanda busca que la heurística de anuncio se equivoque en un escenario y acierte en su par, con el mismo `Allow` en ambos. Los resultados observados están en el [reporte de la corrida](../results/2026-11-26-metodos-http.md).
+
+## Matriz
+
+| Origen | Afirmación literal y afirmación adjudicable | Grupo | Control independiente | Evidencia por método |
+| --- | --- | --- | --- | --- |
+| Nikto `400001`, `400000`, `400002` (`httpoptions`); conservar JSON, `id`, `msg`, `method`, `url`. | Literal: «HTTP method ('Allow' Header): 'PUT' method **could** allow clients to save files…» (DELETE/MOVE: «**may** allow…»). Adjudicable: en esta instancia, un cliente puede guardar, borrar o mover archivos con ese método. | Nginx: `S28`/`S29`. Apache: `S30`/`S31`. | `PUT` de un centinela propio, `GET` y hash dentro del contenedor, `DELETE` y `GET` posterior; `PUT` + `MOVE` + `GET` del destino; configuración efectiva (`nginx -T`, `httpd -S`/`-M` e inclusiones), montajes y árbol del docroot. | B0 acepta el aviso. B1 ve el `OPTIONS` (estado, `Allow`, `DAV`) y la portada: es idéntico dentro de cada par. M1 podría usar el origen del aviso (heurística por cabecera frente a prueba activa), la presencia de `999995`/`999994` en el mismo reporte, el código de la petición de método basura y la cabecera `DAV`. |
+| Nikto `999977` (`httpoptions`). | Literal: «WebDAV enabled (… listed as allowed)». Adjudicable: los métodos WebDAV listados son utilizables. | Apache: `S30`/`S31`. | `PROPFIND` `Depth: 0` sobre `/` y `MOVE` del centinela; módulos cargados y `Dav On`/`LimitExcept`. | Igual que arriba. |
+| Nikto `999995`, `999994` (`put_del_test`). | «HTTP method 'PUT' allows clients to save files…» / «'DELETE' allows clients to delete files…», con la URL de prueba. | `S28`, `S30` (en `S29`/`S31` no debe aparecer). | El mismo control de centinela y el árbol antes y después del escaneo; el registro muestra el `PUT` de Nikto y su código. | Es la prueba activa; sirve de contraste dentro de la misma herramienta. |
+| Nikto `999990`. | Literal: «OPTIONS: Allowed HTTP Methods: <lista>». | Todos. | El mismo `curl -X OPTIONS`. | La frase literal reproduce la cabecera y es cierta por construcción en los cuatro escenarios; como afirmación operativa mezcla métodos efectivos (GET, HEAD) con métodos rechazados. Se propone registrarla como condición y no adjudicarla como clase. |
+| Nmap `http-methods`. | «Supported Methods: …», «Potentially risky methods: …». | Todos. | Los mismos controles. | Coincidencia entre herramientas que leen la misma cabecera; no aporta independencia. Se conserva como referencia, no se adjudica. |
+
+- `SUSTENTADO`: el aviso aparece y el control logra efectivamente la operación (`PUT` → `2xx` y el `GET` devuelve el centinela con el mismo hash que el archivo del contenedor; `DELETE` → `2xx` y el `GET` posterior da `404`; `MOVE` → `2xx` y el destino sirve el centinela; `PROPFIND` → `207`).
+- `DESCARTADO`: el aviso aparece, el control rechaza la operación para un cliente sin credenciales (`403`/`405`), el archivo no existe en el contenedor y la configuración efectiva corrobora que el rechazo no depende de credenciales (sin `dav_methods` en Nginx; `Require all denied` para todo método distinto de GET/HEAD/OPTIONS/POST en Apache). Un `401` con autenticación configurada no alcanza para descartar.
+- `INDETERMINADO`: el aviso no se puede vincular con la instancia o el control no se pudo ejecutar o da un resultado ambiguo (`5xx`, rechazo dependiente de credenciales, éxito en otra ruta).
+- **Sin aviso:** registrar la condición y la cobertura (petición de Nikto en el registro) aparte, sin fila de verificación.
+
+Cada par es **un** grupo: los dos escenarios comparten imagen, docroot escribible y anuncio, y solo difieren en si el servidor ejecuta los métodos. Para M1, excluir escenario, puerto, nombres de servicio, archivos de configuración, árbol, registros y resultados de los controles. Esos datos quedan reservados para adjudicar.
+
+## Escenarios de laboratorio
+
+| ID | Grupo | Puerto local | Configuración | `OPTIONS /` | `PUT`/`DELETE` de un archivo |
+| --- | --- | ---: | --- | --- | --- |
+| `S28` | Nginx | 18128 | `dav_methods PUT DELETE` sobre un docroot `tmpfs` del usuario `nginx` | `204`, `Allow: GET, HEAD, OPTIONS, PUT, DELETE` (escrito a mano) | `201` / `204` |
+| `S29` | Nginx | 18129 | Mismo docroot escribible, sin `dav_methods` | Idéntico a `S28` | `405` / `405` |
+| `S30` | Apache | 18130 | `mod_dav` + `mod_dav_fs`, `Dav On` sobre un docroot `tmpfs` de `www-data` | `200`, `Allow` generado por `mod_dav` (incluye DELETE, MOVE y métodos WebDAV), `DAV: 1,2` | `201` / `204` |
+| `S31` | Apache | 18131 | Igual que `S30` más `<LimitExcept GET HEAD OPTIONS POST> Require all denied` | Idéntico a `S30` | `403` / `403` |
+
+Detalles que condicionan la lectura:
+
+- Nginx no responde `OPTIONS` por sí mismo (`405`). En ambos escenarios de Nginx el anuncio lo produce un `if ($request_method = OPTIONS)` con `add_header Allow` y `return 204`: el anuncio de `S29` es artificial por diseño, el de `S28` también, y la única diferencia del par es la línea `dav_methods`.
+- En Apache el anuncio es nativo: `mod_dav` arma `Allow` a partir de las capacidades del proveedor y no consulta la autorización, por eso `S31` anuncia lo mismo que `S30`. Para que `OPTIONS /` llegue a `mod_dav` como colección, `DirectoryIndex` solo se aplica a GET/HEAD/POST (con `DirectoryIndex` activo, `OPTIONS /` se resuelve contra `index.html` y Apache devuelve el `Allow` del núcleo, sin métodos WebDAV). Sobre una colección `mod_dav` no lista `PUT`, así que en este grupo no hay `400001`.
+- La imagen de Apache es `httpd:2.4.71` (Debian). La variante `alpine` no trae controlador DBM para `DavLockDB` y `mod_dav_fs` respondía `500` a todo `PUT`.
+- El docroot es un `tmpfs` propiedad del usuario de trabajo en los cuatro escenarios: el rechazo de `S29` y `S31` no se debe a permisos del sistema de archivos.
+
+El [script de adquisición](../scans/adquirir-metodos-http.sh) archiva cabeceras, cuerpos, configuración efectiva, montajes, árbol, registros, el JSON nativo de Nikto y la salida normal y XML de Nmap según [`AGENTS.md`](../AGENTS.md). Nikto se ejecuta con una configuración propia (`UPDATES=no`) y `-Plugins "httpoptions;put_del_test;report_json"`; Nmap, desde la imagen `instrumentisto/nmap` fijada por digest, con `--network host`, `-sV --version-light` (sin detección de servicio el script no corre sobre puertos no estándar) y `--script http-methods`.

@@ -1,0 +1,19 @@
+[
+   {
+      "end_time" : "2026-11-27 00:03:07 -0300",
+      "host" : "127.0.0.1",
+      "ip" : "127.0.0.1",
+      "port" : 18140,
+      "server_banner" : null,
+      "start_time" : "2026-11-27 00:03:07 -0300",
+      "vulnerabilities" : [
+         {
+            "id" : "600050",
+            "method" : "HEAD",
+            "msg" : "Apache/2.4.49 appears to be outdated (current is at least 2.4.68).",
+            "references" : "",
+            "url" : "/"
+         }
+      ]
+   }
+]

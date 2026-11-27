@@ -1,0 +1,18 @@
+- Nikto v2.6.1
+---------------------------------------------------------------------------
++ Target IP:          127.0.0.1
++ Target Hostname:    127.0.0.1
++ Target Port:        18133
++ Platform:           Linux/Unix
++ Start Time:         2026-11-27 00:01:43 (GMT-3)
+---------------------------------------------------------------------------
++ Server: Apache/2.4.71 (Unix)
++ [013587] /: Suggested security header missing: permissions-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy
++ [013587] /: Suggested security header missing: content-security-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP
++ [013587] /: Suggested security header missing: referrer-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy
++ [013587] /: Suggested security header missing: x-content-type-options. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options
++ [013587] /: Suggested security header missing: strict-transport-security. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security
++ 30 requests: 0 errors and 5 items reported on the remote host
++ End Time:           2026-11-27 00:01:43 (GMT-3) (0 seconds)
+---------------------------------------------------------------------------
++ 1 host(s) tested

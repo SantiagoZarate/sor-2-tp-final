@@ -1,0 +1,1 @@
+archivo=/srv/sitio/index.html inodo=417 tamano=258 mtime=1795748431 mtime_legible=2026-11-27 03:00:31.145184607 +0000 dispositivo=37

@@ -1,0 +1,7 @@
+# S31: mod_dav sigue activo (y anuncia sus métodos), pero la autorización
+# rechaza todo método distinto de GET, HEAD, OPTIONS y POST.
+<Directory "/usr/local/apache2/htdocs">
+    <LimitExcept GET HEAD OPTIONS POST>
+        Require all denied
+    </LimitExcept>
+</Directory>

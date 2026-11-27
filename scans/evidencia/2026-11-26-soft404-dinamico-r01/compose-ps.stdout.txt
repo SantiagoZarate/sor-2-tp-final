@@ -1,0 +1,5 @@
+NAME                                                         IMAGE                 COMMAND                  SERVICE               CREATED         STATUS                   PORTS
+sor2-2026-11-26-soft404-dinamico-r01-s36-nginx-token-1       nginx:1.30.7-alpine   "/docker-entrypoint.…"   s36-nginx-token       3 seconds ago   Up 2 seconds             127.0.0.1:18136->80/tcp
+sor2-2026-11-26-soft404-dinamico-r01-s37-nginx-estatica-1    nginx:1.30.7-alpine   "/docker-entrypoint.…"   s37-nginx-estatica    3 seconds ago   Up 2 seconds             127.0.0.1:18137->80/tcp
+sor2-2026-11-26-soft404-dinamico-r01-s38-python-catchall-1   python:3.14-alpine    "python -I -u /opt/s…"   s38-python-catchall   3 seconds ago   Up 2 seconds (healthy)   127.0.0.1:18138->8080/tcp
+sor2-2026-11-26-soft404-dinamico-r01-s39-python-404-1        python:3.14-alpine    "python -I -u /opt/s…"   s39-python-404        3 seconds ago   Up 2 seconds (healthy)   127.0.0.1:18139->8080/tcp

@@ -1,0 +1,8 @@
+== procesos (pid, ejecutable, línea de comandos)
+1	/usr/local/bin/python3.13	python3 /srv/banner_apache.py 
+6	/bin/busybox	sh -s 
+== sockets TCP en LISTEN (/proc/net/tcp y tcp6; puerto local en hex, inodo)
+/proc/net/tcp 00000000:0050 inodo=240871
+/proc/net/tcp 0B00007F:A313 inodo=240740
+== inodos de socket por proceso
+1	socket:[240871]

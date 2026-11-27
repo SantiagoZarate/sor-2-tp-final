@@ -1,0 +1,89 @@
+name: sor2-etag-inodos
+
+x-apache: &apache
+  image: httpd:2.4.71-alpine
+  command:
+    - httpd-foreground
+    - -c
+    - Include conf/extra/sor2-registro.conf
+    - -c
+    - Include conf/extra/sor2-etag.conf
+
+x-app: &app
+  image: python:3.14-alpine
+  read_only: true
+  command: ["python", "-I", "-u", "/opt/app/servidor.py"]
+
+x-montajes:
+  apache-registro: &apache-registro
+    type: bind
+    source: ./apache/registro.conf
+    target: /usr/local/apache2/conf/extra/sor2-registro.conf
+    read_only: true
+    bind:
+      create_host_path: false
+  apache-portada: &apache-portada
+    type: bind
+    source: ./apache/index.html
+    target: /usr/local/apache2/htdocs/index.html
+    read_only: true
+    bind:
+      create_host_path: false
+  apache-variante: &apache-variante
+    type: bind
+    target: /usr/local/apache2/conf/extra/sor2-etag.conf
+    read_only: true
+    bind:
+      create_host_path: false
+  app-codigo: &app-codigo
+    type: bind
+    source: ./app/servidor.py
+    target: /opt/app/servidor.py
+    read_only: true
+    bind:
+      create_host_path: false
+  app-portada: &app-portada
+    type: bind
+    source: ./app/index.html
+    target: /srv/sitio/index.html
+    read_only: true
+    bind:
+      create_host_path: false
+
+services:
+  s32-apache-inodo:
+    <<: *apache
+    ports: ["127.0.0.1:18132:80"]
+    volumes:
+      - *apache-registro
+      - *apache-portada
+      - <<: *apache-variante
+        source: ./apache/etag-inodo.conf
+
+  s33-apache-predeterminado:
+    <<: *apache
+    ports: ["127.0.0.1:18133:80"]
+    volumes:
+      - *apache-registro
+      - *apache-portada
+      - <<: *apache-variante
+        source: ./apache/etag-predeterminado.conf
+
+  s34-app-compilacion:
+    <<: *app
+    ports: ["127.0.0.1:18134:8080"]
+    environment:
+      ETAG_ESQUEMA: compilacion
+      APP_COMPILACION: "2611"
+    volumes:
+      - *app-codigo
+      - *app-portada
+
+  s35-app-inodo:
+    <<: *app
+    ports: ["127.0.0.1:18135:8080"]
+    environment:
+      ETAG_ESQUEMA: inodo
+    volumes:
+      - *app-codigo
+      - *app-portada

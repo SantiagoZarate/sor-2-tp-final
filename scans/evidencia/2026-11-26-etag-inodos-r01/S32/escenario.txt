@@ -1,0 +1,5 @@
+servicio=s32-apache-inodo
+alcance=http://127.0.0.1:18132/
+archivo_servido=/usr/local/apache2/htdocs/index.html
+plugins_nikto=headers;report_json
+regla_nikto=999984

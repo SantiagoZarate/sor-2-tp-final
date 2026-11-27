@@ -1,0 +1,3 @@
+utc=2026-11-27T03:02:37Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: /opt/homebrew/bin/nikto -config /var/folders/d5/1xk84xdd5ys7_30gx594trz40000gn/T/tmp.ASbUksE4Y2/nikto.conf -nocheck -Version

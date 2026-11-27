@@ -1,0 +1,6 @@
+c4890f5334b29023a9e173f49c512c8f878d41a6cb9f16425af01c58965aa43c  /opt/homebrew/bin/nikto
+aafed7d51a90cba3e9da450ff7ba9d2d27ee5736a1d348c4e2669ee531539946  /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_options.plugin
+207f75f9049f03fe80176031760f5f4c3468e2dcc755137370ca73ccca0eff6a  /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_put_del_test.plugin
+f55da52c2f0c6a16aeaaf9bd13ba0e58ad85628976cf0df61692ec70eb02784f  /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_core.plugin
+6f978efed2ac39ffc75c2fb07148928fd1050cd8d0ce12d4fac36e12c418417e  /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_report_json.plugin
+4673276fee48046e1c60aa4db9859498b49870b49901a8d133b108af449ddd4c  /opt/homebrew/var/nikto/databases/db_options

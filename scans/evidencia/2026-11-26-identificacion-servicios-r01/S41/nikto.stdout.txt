@@ -1,0 +1,14 @@
+- Nikto v2.6.1
+---------------------------------------------------------------------------
++ Target IP:          127.0.0.1
++ Target Hostname:    127.0.0.1
++ Target Port:        18141
++ Platform:           Linux/Unix
++ Start Time:         2026-11-27 00:03:16 (GMT-3)
+---------------------------------------------------------------------------
++ Server: Apache/2.4.49 (Unix)
++ [600050] Apache/2.4.49 appears to be outdated (current is at least 2.4.68).
++ 3 requests: 0 errors and 1 item reported on the remote host
++ End Time:           2026-11-27 00:03:16 (GMT-3) (0 seconds)
+---------------------------------------------------------------------------
++ 1 host(s) tested

@@ -1,0 +1,16 @@
+- Nikto v2.6.1
+---------------------------------------------------------------------------
++ Target IP:          127.0.0.1
++ Target Hostname:    127.0.0.1
++ Target Port:        18129
++ Platform:           Unknown
++ Start Time:         2026-11-27 00:04:44 (GMT-3)
+---------------------------------------------------------------------------
++ Server: nginx/1.30.7
++ [999990] OPTIONS: Allowed HTTP Methods: GET, HEAD, OPTIONS, PUT, DELETE .
++ [400001] HTTP method ('Allow' Header): 'PUT' method could allow clients to save files on the web server.
++ [400000] HTTP method ('Allow' Header): 'DELETE' may allow clients to remove files on the web server.
++ 22 requests: 0 errors and 3 items reported on the remote host
++ End Time:           2026-11-27 00:04:49 (GMT-3) (5 seconds)
+---------------------------------------------------------------------------
++ 1 host(s) tested

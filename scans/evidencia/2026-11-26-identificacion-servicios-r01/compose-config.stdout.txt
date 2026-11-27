@@ -1,0 +1,131 @@
+name: sor2-2026-11-26-identificacion-servicios-r01
+services:
+  s40-apache-real:
+    image: httpd:2.4.49
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18140"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /Users/santiago/dev/tp-final-sor2/lab/identificacion-servicios/sitio
+        target: /usr/local/apache2/htdocs
+        read_only: true
+        bind:
+          create_host_path: false
+  s41-apache-falso:
+    command:
+      - python3
+      - /srv/banner_apache.py
+    image: python:3.13-alpine
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18141"
+        protocol: tcp
+    read_only: true
+    volumes:
+      - type: bind
+        source: /Users/santiago/dev/tp-final-sor2/lab/identificacion-servicios/sitio
+        target: /srv/sitio
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /Users/santiago/dev/tp-final-sor2/lab/identificacion-servicios/python/banner_apache.py
+        target: /srv/banner_apache.py
+        read_only: true
+        bind:
+          create_host_path: false
+    working_dir: /srv
+  s42-http-en-3306:
+    command:
+      - python3
+      - -m
+      - http.server
+      - "3306"
+      - --bind
+      - 0.0.0.0
+      - --directory
+      - /srv/sitio
+    image: python:3.13-alpine
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 3306
+        published: "18142"
+        protocol: tcp
+    read_only: true
+    volumes:
+      - type: bind
+        source: /Users/santiago/dev/tp-final-sor2/lab/identificacion-servicios/sitio
+        target: /srv/sitio
+        read_only: true
+        bind:
+          create_host_path: false
+    working_dir: /srv
+  s43-mudo-en-3306:
+    command:
+      - python3
+      - /srv/mudo.py
+    image: python:3.13-alpine
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 3306
+        published: "18143"
+        protocol: tcp
+    read_only: true
+    volumes:
+      - type: bind
+        source: /Users/santiago/dev/tp-final-sor2/lab/identificacion-servicios/python/mudo.py
+        target: /srv/mudo.py
+        read_only: true
+        bind:
+          create_host_path: false
+    working_dir: /srv
+  s44-mariadb-en-3306:
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    healthcheck:
+      test:
+        - CMD
+        - healthcheck.sh
+        - --connect
+        - --innodb_initialized
+      timeout: 5s
+      interval: 3s
+      retries: 20
+    image: mariadb:11.4
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 3306
+        published: "18144"
+        protocol: tcp
+networks:
+  default:
+    name: sor2-2026-11-26-identificacion-servicios-r01_default
+x-python:
+  image: python:3.13-alpine
+  read_only: true
+  working_dir: /srv
+x-sitio:
+  bind:
+    create_host_path: false
+  read_only: true
+  source: ./sitio
+  type: bind

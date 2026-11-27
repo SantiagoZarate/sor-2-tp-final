@@ -1,0 +1,58 @@
+s42-http-en-3306-1  | 2026-11-27T03:03:16.547583963Z 192.168.148.1 - - [27/Nov/2026 03:03:16] "GET / HTTP/1.1" 200 -
+s42-http-en-3306-1  | 2026-11-27T03:03:23.287376234Z ----------------------------------------
+s42-http-en-3306-1  | 2026-11-27T03:03:23.287413109Z Exception occurred during processing of request from ('192.168.148.7', 41972)
+s42-http-en-3306-1  | 2026-11-27T03:03:23.306181897Z Traceback (most recent call last):
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316616714Z   File "/usr/local/lib/python3.13/socketserver.py", line 697, in process_request_thread
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316676131Z     self.finish_request(request, client_address)
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316840674Z     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316843215Z   File "/usr/local/lib/python3.13/http/server.py", line 1346, in finish_request
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316844340Z     self.RequestHandlerClass(request, client_address, self,
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316845257Z     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316846090Z                              directory=args.directory)
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316846965Z                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316847799Z   File "/usr/local/lib/python3.13/http/server.py", line 687, in __init__
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316848632Z     super().__init__(*args, **kwargs)
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316849465Z     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316850257Z   File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316851132Z     self.handle()
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316851924Z     ~~~~~~~~~~~^^
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316852716Z   File "/usr/local/lib/python3.13/http/server.py", line 451, in handle
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316853549Z     self.handle_one_request()
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316854341Z     ~~~~~~~~~~~~~~~~~~~~~~~^^
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316855132Z   File "/usr/local/lib/python3.13/http/server.py", line 419, in handle_one_request
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316856007Z     self.raw_requestline = self.rfile.readline(65537)
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316856882Z                            ~~~~~~~~~~~~~~~~~~~^^^^^^^
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316857716Z   File "/usr/local/lib/python3.13/socket.py", line 723, in readinto
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316858591Z     return self._sock.recv_into(b)
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316859382Z            ~~~~~~~~~~~~~~~~~~~~^^^
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316860174Z ConnectionResetError: [Errno 104] Connection reset by peer
+s42-http-en-3306-1  | 2026-11-27T03:03:23.316860966Z ----------------------------------------
+s42-http-en-3306-1  | 2026-11-27T03:03:24.100111472Z ----------------------------------------
+s42-http-en-3306-1  | 2026-11-27T03:03:24.100205472Z Exception occurred during processing of request from ('192.168.148.7', 41980)
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101261188Z Traceback (most recent call last):
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101638273Z   File "/usr/local/lib/python3.13/socketserver.py", line 697, in process_request_thread
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101659065Z     self.finish_request(request, client_address)
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101673815Z     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101844816Z   File "/usr/local/lib/python3.13/http/server.py", line 1346, in finish_request
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101852566Z     self.RequestHandlerClass(request, client_address, self,
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101854108Z     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101855108Z                              directory=args.directory)
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101856025Z                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101856900Z   File "/usr/local/lib/python3.13/http/server.py", line 687, in __init__
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101858191Z     super().__init__(*args, **kwargs)
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101859066Z     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101859858Z   File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101860775Z     self.handle()
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101861608Z     ~~~~~~~~~~~^^
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101862400Z   File "/usr/local/lib/python3.13/http/server.py", line 451, in handle
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101863525Z     self.handle_one_request()
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101864358Z     ~~~~~~~~~~~~~~~~~~~~~~~^^
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101865567Z   File "/usr/local/lib/python3.13/http/server.py", line 419, in handle_one_request
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101871942Z     self.raw_requestline = self.rfile.readline(65537)
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101873233Z                            ~~~~~~~~~~~~~~~~~~~^^^^^^^
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101874108Z   File "/usr/local/lib/python3.13/socket.py", line 723, in readinto
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101874983Z     return self._sock.recv_into(b)
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101875775Z            ~~~~~~~~~~~~~~~~~~~~^^^
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101876692Z ConnectionResetError: [Errno 104] Connection reset by peer
+s42-http-en-3306-1  | 2026-11-27T03:03:24.101877692Z ----------------------------------------
+s42-http-en-3306-1  | 2026-11-27T03:03:30.171890020Z 192.168.148.7 - - [27/Nov/2026 03:03:30] "GET / HTTP/1.0" 200 -

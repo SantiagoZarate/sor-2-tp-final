@@ -1,0 +1,283 @@
+23	000003	request cart32.exe/cart32clientlist.
+23	000004	Check Phrack 55 for info by RFP.
+23	000005	Check info in Phrack 55 by RFP.
+23	000006	Check Phrack 55 for info by RFP; allows to append info to writable files.
+23	000007	Check Phrack 55 for info by RFP; allows to append info to writable files.
+23	000008	Check Phrack 55 for info by RFP.
+23	000009	Check Phrack 55 for info by RFP.
+23	000010	Check Phrack 55 for info by RFP.
+23	000011	Check Phrack 55 for info by RFP.
+23	000012	v3.1 by ARPAnet.com; check info in Phrack 55 by RFP.
+1	000016	KBoard Forum 0.3.0 and prior have a security problem in forum_edit_post.php, forum_post.php and forum_reply.php.
+1	000017	PHPList pre 2.6.4 contains a number of vulnerabilities including remote administrative access, harvesting user info and more. Default login to admin interface is admin/phplist.
+1	000019	Siteseed pre 1.4.2 has 'major' security problems.
+1	000020	Siteseed pre 1.4.2 has 'major' security problems.
+1	000021	Tiki 1.7.2 and previous allowed restricted Wiki pages to be viewed via a 'URL trick'. Default login/pass could be admin/admin.
+1	000022	Tiki 1.7.2 and previous allowed restricted Wiki pages to be viewed via a 'URL trick'. Default login/pass could be admin/admin.
+1	000023	NT ODBC Remote Compromise.
+23	000026	finger other users, may be other commands?.
+23	000027	finger other users, may be other commands?.
+1	000038	Allowed to browse root's home directory.
+1	000054	PHP-Survey's include file should not be available via the web. Configure the web server to ignore .inc files or change this to global.inc.php.
+23	000083	The DCShop installation allows credit card numbers to be viewed remotely.
+1	000109	Vignette CMS admin/maintenance script available.
+1	000110	Vignette CMS admin/maintenance script available.
+1	000111	Vignette CMS admin/maintenance script available.
+1	000112	Vignette CMS admin/maintenance script available.
+1	000113	Vignette CMS admin/maintenance script available.
+1	000114	Vignette CMS admin/maintenance script available.
+1	000115	Vignette CMS admin/maintenance script available.
+1	000116	Vignette CMS admin/maintenance script available.
+1	000117	Vignette CMS admin/maintenance script available.
+1	000118	Vignette CMS admin/maintenance script available.
+1	000119	Vignette CMS admin/maintenance script available.
+1	000120	Vignette CMS admin/maintenance script available.
+1	000121	This default script shows host info, may allow file browsing and buffer a overrun in the Chunked Encoding data transfer mechanism, request /scripts/iisadmin/bdir.htr??c:\<dir>.
+1	000122	Allows you to mount a brute force attack on passwords.
+1	000123	This CGI allows remote users to view and modify SQL DB contents, server paths, docroot and more.
+1	000161	This file should not be accessible, as it contains database connectivity information. Upgrade to version 1.2.5 or higher.
+1	000162	Access to /iisadmin should be restricted to localhost or allowed hosts only.
+23	000237	May allow remote admin of CGI scripts.
+1	000239	Web Wiz Forums password database found.
+1	000240	MetaCart2 is an ASP shopping cart. The database of customers is available via the web.
+1	000241	Ocean12 ASP Guestbook Manager allows download of SQL database which contains admin password.
+1	000242	MIDICART database is available for browsing. This should not be allowed via the web server.
+1	000243	MIDICART database is available for browsing. This should not be allowed via the web server.
+1	000244	MPCSoftWeb Guest Book passwords retrieved.
+1	000245	Web Wiz Site News release v3.06 admin password database is available and unencrypted.
+1	000248	VP-ASP shopping cart application allows .mdb files (which may include customer data) to be downloaded via the web. These should not be available.
+1	000249	VP-ASP shopping cart application allows .mdb files (which may include customer data) to be downloaded via the web. These should not be available.
+1	000250	MIDICART database is available for browsing. This should not be allowed via the web server.
+1	000252	Max Web Portal database is available remotely. It should be moved from the default location to a directory outside the web root.
+23	000253	Sambar may allow anonymous email to be sent from any host via this CGI.
+1	000400	WASD Server can allow directory listings by requesting /upd/directory/. Upgrade to a later version and secure according to the documents on the WASD web site.
+23	000476	The DCShop installation allows credit card numbers to be viewed remotely.
+23	000957	Movable Type weblog installation CGI found. May be able to reconfigure or reload.
+23	000959	Movable Type weblog installation CGI found. May be able to reconfigure or reload.
+1	000962	This check (A) sets up the next BadBlue test (B) for possible exploit.
+1	000963	upb PB allows the user database to be retrieved remotely.
+23	000968	The DCShop installation allows credit card numbers to be viewed remotely.
+1	000969	The DCShop installation allows credit card numbers to be viewed remotely.
+1	000970	The DCShop installation allows credit card numbers to be viewed remotely.
+23	000971	The DCShop installation allows credit card numbers to be viewed remotely.
+1	001188	FrontPage file found. This may contain useful information.
+1	001189	FrontPage file found. This may contain useful information.
+1	001190	FrontPage file found. This may contain useful information.
+1	001198	Contains HTTP server-specific access control information. Remove or ACL if FrontPage is not being used.
+1	001201	Contains meta-information about the web server Remove or ACL if FrontPage is not being used.
+1	001202	Contains the list of subwebs. Remove or ACL if FrontPage is not being used. May reveal server version if Admin has changed it.
+1	001203	File used to store whether subwebs have unique permissions settings and any IP address restrictions. Can be used to discover information about subwebs, remove or ACL if FrontPage is not being used.
+1	001204	Contains information about form handler result files. Remove or ACL if FrontPage is not being used.
+1	001353	WS_FTP.LOG file was found. It may contain sensitive information.
+1	001356	Novell web server shows the server environment and is vulnerable to cross-site scripting.
+1	001357	Novell web server shows the server environment.
+1	001358	Novell web server allows directory listing.
+1	001359	Novell web server allows directory listing.
+1	001360	Novell web server allows directory listing.
+1	001455	The wwwboard password file is browsable. Change wwwboard to store this file elsewhere, or upgrade to the latest version.
+1	002076	Contains SQL username/password.
+1	002104	Database SQL?.
+1	002105	Databases directy found.
+1	002106	Database SQL found.
+1	002107	Database SQL found.
+1	002112	Ahh...log information...fun!.
+1	002113	May be a web server or site manager.
+1	002114	Web server manual found.
+1	002727	Database directory found.
+23	002729	Contains authorization information.
+23	002730	Backup/Old copy of .htaccess - Contains authorization information.
+23	002731	Backup/Old copy of .htaccess - Contains authorization information.
+23	002732	Backup/Old copy of .htaccess - Contains authorization information.
+23	002733	Contains authorization information.
+23	002734	Contains authorization information.
+1	002766	Default Apache JServ docs should be removed.
+1	002785	Default Apache Tomcat documentation found.
+23	002786	This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser.
+1	002787	Akopia is installed.
+1	002796	Monkey Http Daemon default PHP file found.
+1	002812	Default FrontPage CGI found.
+1	002813	Default FrontPage CGI found.
+1	002814	Default FrontPage file found.
+1	002815	Default FrontPage CGI found.
+1	002816	Default FrontPage CGI found.
+1	002817	Default FrontPage CGI found.
+1	002818	Default FrontPage CGI found.
+1	002819	Default FrontPage CGI found.
+1	002820	Default FrontPage CGI found.
+1	002821	Default FrontPage CGI found.
+1	002822	Default FrontPage CGI found.
+1	002823	Default FrontPage CGI found.
+1	002824	Default FrontPage CGI found.
+1	002825	Default FrontPage CGI found.
+1	002826	Default FrontPage CGI found.
+1	002827	Default FrontPage CGI found.
+1	002828	Default FrontPage CGI found.
+1	002829	Default FrontPage CGI found.
+1	002830	Default FrontPage CGI found.
+1	002831	Default FrontPage CGI found.
+1	002832	Default FrontPage CGI found.
+1	002833	Default FrontPage CGI found.
+1	002834	Default FrontPage CGI found.
+1	002835	Default FrontPage CGI found.
+1	002836	Default FrontPage CGI found.
+1	002837	FrontPage directory found.
+1	002838	Default FrontPage file found.
+1	002839	Default FrontPage file found.
+1	002840	Default FrontPage file found.
+1	002841	Default FrontPage file found.
+1	002843	Default FrontPage file found.
+1	002844	FrontPage directory found.
+1	002845	FrontPage directory found.
+1	002846	Default FrontPage CGI found.
+1	002847	Default FrontPage CGI found.
+1	002848	Default FrontPage CGI found.
+1	002849	Default FrontPage CGI found.
+1	002850	Default FrontPage CGI found.
+1	002851	Default FrontPage CGI found.
+1	002852	Default FrontPage CGI found.
+1	002853	FrontPage directory found.
+1	002854	FrontPage directory found.
+1	002856	FrontPage directory found.
+1	002857	Default FrontPage file found, may be a password file.
+1	002858	Default FrontPage file found, may be a password file.
+1	002859	Default FrontPage file found, may be a password file.
+1	002860	Default FrontPage file found, may be a password file.
+1	002871	Default Netscape manual found. All default pages should be removed.
+1	002872	Default Netscape manual found. All default pages should be removed.
+1	002873	Default Netscape manual found. All default pages should be removed.
+1	002874	Netscape Enterprise Server default doc/manual directory. Reveals server path at bottom of page.
+1	002875	Netware gateway monitor access documentation found. All default documentation should be removed from web servers.
+1	002876	Netware web access documentation found. All default documentation should be removed from web servers.
+1	002877	Netware web publisher documentation found. All default documentation should be removed from web servers.
+1	002878	Netware Web Search Server (adminservlet) found. All default code should be removed from web servers.
+1	002879	Netware Gateway monitor found. All default code should be removed from web servers.
+1	002880	Novell Netware default servlet found. All default code should be removed from the system.
+1	002881	Novell Netware default servlet found. All default code should be removed from the system.
+1	002883	Novell Netware default servlet found. All default code should be removed from the system.
+1	002885	Netware Enterprise and/or GroupWise web access found. All default code should be removed from Internet servers.
+1	002886	Netware Web Publisher found. All default code should be removed from web servers.
+1	002887	Netware Webshere sample applications found. All default code should be removed from web servers.
+23	002888	Default CGI found.
+1	002943	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002944	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002945	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002946	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002947	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002948	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002949	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002950	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002951	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002952	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002953	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002954	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002955	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002956	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002957	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002958	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002959	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002960	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002961	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002962	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002963	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002964	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002965	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002966	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002967	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002968	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002969	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002970	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002971	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002972	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002973	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002974	Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information.
+1	002979	This is a default IIS script/file that should be removed.
+1	002980	This is a default IIS script/file that should be removed.
+1	002981	This is a default IIS script/file that should be removed. CVE-1999-0738. MS99-013.
+1	003135	Oracle iSQL*Plus is installed. This may be vulnerable to a buffer overflow in the user ID field.
+1	003136	Teekai's forum full 1.2 member's log can be retrieved remotely.
+1	003137	Teekai's Tracking Online 1.0 log can be retrieved remotely.
+1	003138	Teekai's Tracking Online 1.0 log can be retrieved remotely.
+1	003143	MetaCart2 is an ASP shopping cart. The database of customers is available via the web.
+1	003144	MetaCart2 is an ASP shopping cart. The database of customers is available via the web.
+1	003145	MetaCart2 is an ASP shopping cart. The database of customers is available via the web.
+1	003146	MetaCart2 is an ASP shopping cart. The database of customers is available via the web.
+1	003147	MetaCart2 is an ASP shopping cart. The database of customers is available via the web.
+1	003148	MetaCart2 is an ASP shopping cart. The database of customers is available via the web.
+1	003149	MetaCart2 is an ASP shopping cart. The database of customers is available via the web.
+1	003160	Bannermatic versions 1-3 reveal sensitive information from unprotected files. These files should be protected.
+1	003161	Bannermatic versions 1-3 reveal sensitive information from unprotected files. These files should be protected.
+1	003162	Bannermatic versions 1-3 reveal sensitive information from unprotected files. These files should be protected.
+1	003163	Bannermatic versions 1-3 reveal sensitive information from unprotected files. These files should be protected.
+1	003164	Xpede administration page may be available. The /admin directory should be protected.
+1	003165	Xpede page reveals SQL account name. The /admin directory should be protected.
+1	003200	Alan Ward A-Cart 2.0 allows remote user to read customer database file which may contain usernames, passwords, credit cards and more.
+1	003201	Alan Ward A-Cart 2.0 is vulnerable to a SQL inject attack.
+1	003314	The DCShop installation allows credit card numbers to be viewed remotely.
+1	003315	The DCShop installation allows credit card numbers to be viewed remotely.
+1	003544	Instant Capacity on Demand (iCOD) UserÃ­s Guide.
+1	003545	Planning HP SuperDome Configurations.
+1	003546	VERITAS FlashSnapTM Point-In-Time Copy Solutions documentation.
+1	003547	HP Judy documentation found.
+1	003548	Veritas Volume Manager documentation.
+1	003549	Veritas Volume Manager documentation.
+1	003550	Veritas Volume Manager documentation.
+1	003551	Veritas Volume Manager documentation.
+1	003552	Veritas Volume Manager documentation.
+1	003553	Veritas Volume Manager documentation.
+1	003554	Veritas Volume Manager documentation.
+1	006197	Configuration file found.
+1	006205	Readme file found.
+1	006206	Readme file found.
+1	006207	Readme file found.
+1	006208	Readme file found.
+1	006209	Readme file found.
+23	006441	AWStats redirection file.
+1	006528	Subversion Entries file may contain directory listing information.
+1	006530	Git Index file may contain directory listing information.
+1	006531	Mercurial DirState file may contain directory listing information.
+1	006599	RoveIT Mobile Admin internal database is available for download.
+1	006662	PHP Exceptions File.
+1	006676	Active Directory Federation Services page found.
+1	006677	Active Directory Federation Services page found.
+1	006678	Active Directory Federation Services page found.
+1	006679	Active Directory Federation Services page found.
+1	006680	Active Directory Federation Services page found.
+1	006681	Active Directory Federation Services page found.
+1	006683	Active Directory Federation Services page found.
+1	006684	Active Directory Federation Services page found.
+1	006685	Active Directory Federation Services page found.
+1	006686	Active Directory Federation Services page found.
+1	006687	Active Directory Federation Services page found.
+1	006688	Active Directory Federation Services page found.
+1	006689	Active Directory Federation Services page found.
+1	006690	Active Directory Federation Services page found.
+1	006691	Active Directory Federation Services page found.
+1	006692	Active Directory Federation Services page found.
+1	006693	Active Directory Federation Services page found.
+1	006694	Active Directory Federation Services page found.
+1	006695	Active Directory Federation Services page found.
+1	006696	Active Directory Federation Services page found.
+1	006697	Active Directory Federation Services page found.
+1	006698	Active Directory Federation Services page found.
+1	006699	Active Directory Federation Services page found.
+1	006700	Active Directory Federation Services page found.
+1	006701	Active Directory Federation Services page found.
+1	006702	Active Directory Federation Services page found.
+1	006756	Encryption key exposed.
+1	006757	Encryption key exposed.
+1	006758	Encryption key exposed.
+1	006759	Encryption key exposed.
+1	006760	Encryption key exposed.
+1	006761	Encryption key exposed.
+1	006762	Encryption key exposed.
+1	006763	Encryption key exposed.
+1	006764	Encryption key exposed.
+1	006765	Encryption key exposed.
+1	006766	Encryption key exposed.
+1	006832	Allowed to browse ftp user's home directory.
+1	007224	.gitignore file found. It is possible to grasp the directory structure.
+1	007225	.hgignore file found. It is possible to grasp the directory structure.
+1	007226	.env file found. The .env file may contain credentials.
+1	007279	.dockerignore file found. It may be possible to grasp the directory structure and learn more about the site.
+1	007342	X-Frame-Options header is deprecated and was replaced with the Content-Security-Policy HTTP header with the frame-ancestors directive.
+1	007352	The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type.

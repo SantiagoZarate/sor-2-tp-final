@@ -1,0 +1,7 @@
+HTTP/1.1 201 Created
+Server: nginx/1.30.7
+Date: Fri, 27 Nov 2026 03:04:43 GMT
+Content-Length: 0
+Location: http://127.0.0.1/sor2-mover-S28.txt
+Connection: keep-alive
+

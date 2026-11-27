@@ -1,0 +1,67 @@
+s30-apache-escritura-1  | 2026-11-27T03:04:19.997901291Z [Fri Nov 27 03:04:19.997767 2026] [mpm_event:notice] [pid 1:tid 1] AH00489: Apache/2.4.71 (Unix) configured -- resuming normal operations
+s30-apache-escritura-1  | 2026-11-27T03:04:19.998272293Z [Fri Nov 27 03:04:19.998256 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'httpd -D FOREGROUND -c Include conf/extra/sor2-registro.conf -c Include conf/extra/sor2-metodos.conf'
+s30-apache-escritura-1  | 2026-11-27T03:05:01.781651274Z 192.168.117.1 - - [27/Nov/2026:03:05:01 +0000] "OPTIONS / HTTP/1.1" 200 -
+s30-apache-escritura-1  | 2026-11-27T03:05:01.781951734Z 192.168.117.1 "OPTIONS / HTTP/1.1" 200 0 host="127.0.0.1:18130" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/"
+s30-apache-escritura-1  | 2026-11-27T03:05:01.933882314Z 192.168.117.1 - - [27/Nov/2026:03:05:01 +0000] "GET / HTTP/1.1" 200 173
+s30-apache-escritura-1  | 2026-11-27T03:05:01.933894980Z 192.168.117.1 "GET / HTTP/1.1" 200 173 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/index.html"
+s30-apache-escritura-1  | 2026-11-27T03:05:01.934974820Z 192.168.117.1 - - [27/Nov/2026:03:05:01 +0000] "GET / HTTP/1.1" 200 173
+s30-apache-escritura-1  | 2026-11-27T03:05:01.934984820Z 192.168.117.1 "GET / HTTP/1.1" 200 173 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/index.html"
+s30-apache-escritura-1  | 2026-11-27T03:05:01.935414573Z 192.168.117.1 - - [27/Nov/2026:03:05:01 +0000] "GET / HTTP/1.1" 200 173
+s30-apache-escritura-1  | 2026-11-27T03:05:01.935422031Z 192.168.117.1 "GET / HTTP/1.1" 200 173 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/index.html"
+s30-apache-escritura-1  | 2026-11-27T03:05:01.936287286Z 192.168.117.1 - - [27/Nov/2026:03:05:01 +0000] "OPTIONS / HTTP/1.1" 200 -
+s30-apache-escritura-1  | 2026-11-27T03:05:01.936291453Z 192.168.117.1 "OPTIONS / HTTP/1.1" 200 0 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s30-apache-escritura-1  | 2026-11-27T03:05:01.936880165Z 192.168.117.1 - - [27/Nov/2026:03:05:01 +0000] "VDXWYMXT / HTTP/1.1" 501 247
+s30-apache-escritura-1  | 2026-11-27T03:05:01.936885082Z 192.168.117.1 "VDXWYMXT / HTTP/1.1" 501 247 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s30-apache-escritura-1  | 2026-11-27T03:05:01.936983582Z [Fri Nov 27 03:05:01.936746 2026] [core:error] [pid 55:tid 72] [client 192.168.117.1:48212] AH00135: Invalid method in request VDXWYMXT / HTTP/1.1
+s30-apache-escritura-1  | 2026-11-27T03:05:01.937340001Z [Fri Nov 27 03:05:01.937252 2026] [core:error] [pid 55:tid 74] [client 192.168.117.1:48224] AH00135: Invalid method in request DEBUG / HTTP/1.1
+s30-apache-escritura-1  | 2026-11-27T03:05:01.937385793Z 192.168.117.1 - - [27/Nov/2026:03:05:01 +0000] "DEBUG / HTTP/1.1" 501 244
+s30-apache-escritura-1  | 2026-11-27T03:05:01.937388085Z 192.168.117.1 "DEBUG / HTTP/1.1" 501 244 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s30-apache-escritura-1  | 2026-11-27T03:05:01.938045339Z 192.168.117.1 - - [27/Nov/2026:03:05:01 +0000] "PROPFIND / HTTP/1.1" 400 266
+s30-apache-escritura-1  | 2026-11-27T03:05:01.938172339Z 192.168.117.1 "PROPFIND / HTTP/1.1" 400 266 host="" agente="SOR2-Nikto-metodos" archivo="-"
+s30-apache-escritura-1  | 2026-11-27T03:05:01.938504008Z 192.168.117.1 - - [27/Nov/2026:03:05:01 +0000] "TRACE /" 400 266
+s30-apache-escritura-1  | 2026-11-27T03:05:01.938510091Z 192.168.117.1 "TRACE /" 400 266 host="-" agente="-" archivo="-"
+s30-apache-escritura-1  | 2026-11-27T03:05:01.939092928Z 192.168.117.1 - - [27/Nov/2026:03:05:01 +0000] "TRACE / HTTP/1.0" 200 351
+s30-apache-escritura-1  | 2026-11-27T03:05:01.939105595Z 192.168.117.1 "TRACE / HTTP/1.0" 200 351 host="-" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s30-apache-escritura-1  | 2026-11-27T03:05:01.939718390Z 192.168.117.1 - - [27/Nov/2026:03:05:01 +0000] "TRACK /" 400 266
+s30-apache-escritura-1  | 2026-11-27T03:05:01.939722890Z 192.168.117.1 "TRACK /" 400 266 host="-" agente="-" archivo="-"
+s30-apache-escritura-1  | 2026-11-27T03:05:01.940275977Z [Fri Nov 27 03:05:01.940207 2026] [core:error] [pid 9:tid 19] [client 192.168.117.1:48252] AH00135: Invalid method in request TRACK / HTTP/1.0
+s30-apache-escritura-1  | 2026-11-27T03:05:01.940381186Z 192.168.117.1 - - [27/Nov/2026:03:05:01 +0000] "TRACK / HTTP/1.0" 501 244
+s30-apache-escritura-1  | 2026-11-27T03:05:01.940386269Z 192.168.117.1 "TRACK / HTTP/1.0" 501 244 host="-" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s30-apache-escritura-1  | 2026-11-27T03:05:01.941033648Z [Fri Nov 27 03:05:01.940979 2026] [core:error] [pid 10:tid 28] [client 192.168.117.1:48260] AH00135: Invalid method in request TRACK / HTTP/1.1
+s30-apache-escritura-1  | 2026-11-27T03:05:01.941134982Z 192.168.117.1 - - [27/Nov/2026:03:05:01 +0000] "TRACK / HTTP/1.1" 501 244
+s30-apache-escritura-1  | 2026-11-27T03:05:01.941137232Z 192.168.117.1 "TRACK / HTTP/1.1" 501 244 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s30-apache-escritura-1  | 2026-11-27T03:05:01.943973749Z 192.168.117.1 - - [27/Nov/2026:03:05:01 +0000] "PUT /nikto-test-fO58ADcK.html HTTP/1.1" 201 238
+s30-apache-escritura-1  | 2026-11-27T03:05:01.943982583Z 192.168.117.1 "PUT /nikto-test-fO58ADcK.html HTTP/1.1" 201 238 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/nikto-test-fO58ADcK.html"
+s30-apache-escritura-1  | 2026-11-27T03:05:01.944614545Z 192.168.117.1 - - [27/Nov/2026:03:05:01 +0000] "GET /nikto-test-fO58ADcK.html HTTP/1.1" 200 22
+s30-apache-escritura-1  | 2026-11-27T03:05:01.944624003Z 192.168.117.1 "GET /nikto-test-fO58ADcK.html HTTP/1.1" 200 22 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/nikto-test-fO58ADcK.html"
+s30-apache-escritura-1  | 2026-11-27T03:05:01.945331341Z 192.168.117.1 - - [27/Nov/2026:03:05:01 +0000] "DELETE /nikto-test-fO58ADcK.html HTTP/1.1" 204 -
+s30-apache-escritura-1  | 2026-11-27T03:05:01.945340341Z 192.168.117.1 "DELETE /nikto-test-fO58ADcK.html HTTP/1.1" 204 0 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/nikto-test-fO58ADcK.html"
+s30-apache-escritura-1  | 2026-11-27T03:05:06.952858248Z 192.168.117.1 - - [27/Nov/2026:03:05:06 +0000] "GET /nikto-test-fO58ADcK.html HTTP/1.1" 404 236
+s30-apache-escritura-1  | 2026-11-27T03:05:06.954606758Z 192.168.117.1 "GET /nikto-test-fO58ADcK.html HTTP/1.1" 404 236 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/nikto-test-fO58ADcK.html"
+s30-apache-escritura-1  | 2026-11-27T03:05:18.296060539Z 192.168.117.1 - - [27/Nov/2026:03:05:18 +0000] "GET / HTTP/1.0" 200 173
+s30-apache-escritura-1  | 2026-11-27T03:05:18.296138664Z 192.168.117.1 "GET / HTTP/1.0" 200 173 host="-" agente="-" archivo="/usr/local/apache2/htdocs/index.html"
+s30-apache-escritura-1  | 2026-11-27T03:05:18.331818628Z 192.168.117.1 - - [27/Nov/2026:03:05:18 +0000] "OPTIONS / HTTP/1.1" 200 -
+s30-apache-escritura-1  | 2026-11-27T03:05:18.332079797Z 192.168.117.1 "OPTIONS / HTTP/1.1" 200 0 host="127.0.0.1:18130" agente="SOR2-Nmap-metodos" archivo="/usr/local/apache2/htdocs/"
+s30-apache-escritura-1  | 2026-11-27T03:05:18.334554395Z [Fri Nov 27 03:05:18.334393 2026] [core:error] [pid 124:tid 126] [client 192.168.117.1:47706] AH00135: Invalid method in request PCLN / HTTP/1.1
+s30-apache-escritura-1  | 2026-11-27T03:05:18.335455150Z 192.168.117.1 - - [27/Nov/2026:03:05:18 +0000] "PCLN / HTTP/1.1" 501 243
+s30-apache-escritura-1  | 2026-11-27T03:05:18.335628318Z 192.168.117.1 "PCLN / HTTP/1.1" 501 243 host="127.0.0.1:18130" agente="SOR2-Nmap-metodos" archivo="/usr/local/apache2/htdocs/"
+s30-apache-escritura-1  | 2026-11-27T03:05:18.755356797Z 192.168.117.1 - - [27/Nov/2026:03:05:18 +0000] "PUT /sor2-centinela-S30.txt HTTP/1.1" 201 236
+s30-apache-escritura-1  | 2026-11-27T03:05:18.755378131Z 192.168.117.1 "PUT /sor2-centinela-S30.txt HTTP/1.1" 201 236 host="127.0.0.1:18130" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-centinela-S30.txt"
+s30-apache-escritura-1  | 2026-11-27T03:05:18.763832515Z 192.168.117.1 - - [27/Nov/2026:03:05:18 +0000] "GET /sor2-centinela-S30.txt HTTP/1.1" 200 70
+s30-apache-escritura-1  | 2026-11-27T03:05:18.763852640Z 192.168.117.1 "GET /sor2-centinela-S30.txt HTTP/1.1" 200 70 host="127.0.0.1:18130" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-centinela-S30.txt"
+s30-apache-escritura-1  | 2026-11-27T03:05:18.844813959Z 192.168.117.1 - - [27/Nov/2026:03:05:18 +0000] "DELETE /sor2-centinela-S30.txt HTTP/1.1" 204 -
+s30-apache-escritura-1  | 2026-11-27T03:05:18.844845043Z 192.168.117.1 "DELETE /sor2-centinela-S30.txt HTTP/1.1" 204 0 host="127.0.0.1:18130" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-centinela-S30.txt"
+s30-apache-escritura-1  | 2026-11-27T03:05:18.853686471Z 192.168.117.1 - - [27/Nov/2026:03:05:18 +0000] "GET /sor2-centinela-S30.txt HTTP/1.1" 404 236
+s30-apache-escritura-1  | 2026-11-27T03:05:18.853703679Z 192.168.117.1 "GET /sor2-centinela-S30.txt HTTP/1.1" 404 236 host="127.0.0.1:18130" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-centinela-S30.txt"
+s30-apache-escritura-1  | 2026-11-27T03:05:18.863207903Z 192.168.117.1 - - [27/Nov/2026:03:05:18 +0000] "PROPFIND / HTTP/1.1" 207 820
+s30-apache-escritura-1  | 2026-11-27T03:05:18.863230570Z 192.168.117.1 "PROPFIND / HTTP/1.1" 207 820 host="127.0.0.1:18130" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/"
+s30-apache-escritura-1  | 2026-11-27T03:05:18.872178457Z 192.168.117.1 - - [27/Nov/2026:03:05:18 +0000] "PUT /sor2-mover-S30.txt HTTP/1.1" 201 232
+s30-apache-escritura-1  | 2026-11-27T03:05:18.872200291Z 192.168.117.1 "PUT /sor2-mover-S30.txt HTTP/1.1" 201 232 host="127.0.0.1:18130" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-mover-S30.txt"
+s30-apache-escritura-1  | 2026-11-27T03:05:18.880729842Z 192.168.117.1 - - [27/Nov/2026:03:05:18 +0000] "MOVE /sor2-mover-S30.txt HTTP/1.1" 201 236
+s30-apache-escritura-1  | 2026-11-27T03:05:18.880749467Z 192.168.117.1 "MOVE /sor2-mover-S30.txt HTTP/1.1" 201 236 host="127.0.0.1:18130" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-mover-S30.txt"
+s30-apache-escritura-1  | 2026-11-27T03:05:18.888984391Z 192.168.117.1 - - [27/Nov/2026:03:05:18 +0000] "GET /sor2-movido-S30.txt HTTP/1.1" 200 70
+s30-apache-escritura-1  | 2026-11-27T03:05:18.889005266Z 192.168.117.1 "GET /sor2-movido-S30.txt HTTP/1.1" 200 70 host="127.0.0.1:18130" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-movido-S30.txt"
+s30-apache-escritura-1  | 2026-11-27T03:05:18.896833272Z 192.168.117.1 - - [27/Nov/2026:03:05:18 +0000] "DELETE /sor2-mover-S30.txt HTTP/1.1" 404 236
+s30-apache-escritura-1  | 2026-11-27T03:05:18.896856064Z 192.168.117.1 "DELETE /sor2-mover-S30.txt HTTP/1.1" 404 236 host="127.0.0.1:18130" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-mover-S30.txt"
+s30-apache-escritura-1  | 2026-11-27T03:05:18.904545443Z 192.168.117.1 - - [27/Nov/2026:03:05:18 +0000] "DELETE /sor2-movido-S30.txt HTTP/1.1" 204 -
+s30-apache-escritura-1  | 2026-11-27T03:05:18.904570985Z 192.168.117.1 "DELETE /sor2-movido-S30.txt HTTP/1.1" 204 0 host="127.0.0.1:18130" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-movido-S30.txt"

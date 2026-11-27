@@ -1,0 +1,8 @@
+nikto=/opt/homebrew/bin/nikto
+nikto_exec=/opt/homebrew/Cellar/nikto/2.6.1_1
+nikto_db=/opt/homebrew/var/nikto/databases
+tuning=2
+plugins=tests;report_json
+platform=nix
+agente_nikto=SOR2-Nikto-soft404
+agente_control=SOR2-Control-soft404

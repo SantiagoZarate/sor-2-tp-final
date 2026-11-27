@@ -1,0 +1,106 @@
+name: sor2-metodos-http
+
+x-nginx: &nginx
+  image: nginx:1.30.7-alpine
+  read_only: true
+  tmpfs:
+    - /var/cache/nginx
+    - /var/run
+    - /usr/share/nginx/html:uid=101,gid=101,mode=0755
+  # La raíz es un tmpfs escribible por el usuario de trabajo; se siembra la portada y se arranca Nginx.
+  command:
+    - sh
+    - -euc
+    - cp /sor2/index.html /usr/share/nginx/html/index.html && chown nginx:nginx /usr/share/nginx/html/index.html && exec nginx -g 'daemon off;'
+
+x-apache: &apache
+  image: httpd:2.4.71
+  tmpfs:
+    - /usr/local/apache2/htdocs:uid=33,gid=33,mode=0755
+    - /usr/local/apache2/var:uid=33,gid=33,mode=0755
+  command:
+    - sh
+    - -euc
+    - >-
+      cp /sor2/index.html /usr/local/apache2/htdocs/index.html &&
+      chown www-data:www-data /usr/local/apache2/htdocs/index.html &&
+      exec httpd-foreground -c 'Include conf/extra/sor2-registro.conf' -c 'Include conf/extra/sor2-metodos.conf'
+
+x-montajes:
+  nginx-config: &nginx-config
+    type: bind
+    source: ./nginx/default.conf
+    target: /etc/nginx/conf.d/default.conf
+    read_only: true
+    bind:
+      create_host_path: false
+  nginx-portada: &nginx-portada
+    type: bind
+    source: ./nginx/index.html
+    target: /sor2/index.html
+    read_only: true
+    bind:
+      create_host_path: false
+  nginx-variante: &nginx-variante
+    type: bind
+    target: /etc/nginx/sor2-metodos.conf
+    read_only: true
+    bind:
+      create_host_path: false
+  apache-registro: &apache-registro
+    type: bind
+    source: ./apache/registro.conf
+    target: /usr/local/apache2/conf/extra/sor2-registro.conf
+    read_only: true
+    bind:
+      create_host_path: false
+  apache-portada: &apache-portada
+    type: bind
+    source: ./apache/index.html
+    target: /sor2/index.html
+    read_only: true
+    bind:
+      create_host_path: false
+  apache-variante: &apache-variante
+    type: bind
+    target: /usr/local/apache2/conf/extra/sor2-metodos.conf
+    read_only: true
+    bind:
+      create_host_path: false
+
+services:
+  s28-nginx-escritura:
+    <<: *nginx
+    ports: ["127.0.0.1:18128:80"]
+    volumes:
+      - *nginx-config
+      - *nginx-portada
+      - <<: *nginx-variante
+        source: ./nginx/escritura.conf
+
+  s29-nginx-solo-anuncio:
+    <<: *nginx
+    ports: ["127.0.0.1:18129:80"]
+    volumes:
+      - *nginx-config
+      - *nginx-portada
+      - <<: *nginx-variante
+        source: ./nginx/solo-anuncio.conf
+
+  s30-apache-escritura:
+    <<: *apache
+    ports: ["127.0.0.1:18130:80"]
+    volumes:
+      - *apache-registro
+      - *apache-portada
+      - <<: *apache-variante
+        source: ./apache/escritura.conf
+
+  s31-apache-solo-anuncio:
+    <<: *apache
+    ports: ["127.0.0.1:18131:80"]
+    volumes:
+      - *apache-registro
+      - *apache-portada
+      - <<: *apache-variante
+        source: ./apache/solo-anuncio.conf

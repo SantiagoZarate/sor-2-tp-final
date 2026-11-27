@@ -1,0 +1,4 @@
+nginx:1.30.7-alpine
+nginx:1.30.7-alpine
+python:3.14-alpine
+python:3.14-alpine

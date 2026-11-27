@@ -1,0 +1,6 @@
+servicio=s31-apache-solo-anuncio
+grupo=apache
+variante=solo-anuncio
+alcance=http://127.0.0.1:18131/
+plugins_nikto=httpoptions;put_del_test;report_json
+nmap=http-methods sobre 127.0.0.1:18131

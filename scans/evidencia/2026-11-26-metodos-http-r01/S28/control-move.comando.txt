@@ -1,0 +1,3 @@
+utc=2026-11-27T03:04:43Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: curl --noproxy \* --silent --show-error --retry 2 --retry-connrefused --max-time 10 --user-agent SOR2-Control-metodos --dump-header - --output /Users/santiago/dev/tp-final-sor2/scans/evidencia/2026-11-26-metodos-http-r01/S28/control-move.cuerpo --request MOVE --header Destination:\ http://127.0.0.1:18128/sor2-movido-S28.txt http://127.0.0.1:18128/sor2-mover-S28.txt

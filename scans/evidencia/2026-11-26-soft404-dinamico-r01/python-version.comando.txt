@@ -1,0 +1,3 @@
+utc=2026-11-27T03:02:37Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: python3 --version

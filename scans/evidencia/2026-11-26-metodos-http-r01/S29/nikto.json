@@ -1,0 +1,33 @@
+[
+   {
+      "end_time" : "2026-11-27 00:04:49 -0300",
+      "host" : "127.0.0.1",
+      "ip" : "127.0.0.1",
+      "port" : 18129,
+      "server_banner" : null,
+      "start_time" : "2026-11-27 00:04:44 -0300",
+      "vulnerabilities" : [
+         {
+            "id" : "999990",
+            "method" : "OPTIONS",
+            "msg" : "OPTIONS: Allowed HTTP Methods: GET, HEAD, OPTIONS, PUT, DELETE .",
+            "references" : "",
+            "url" : "/"
+         },
+         {
+            "id" : "400001",
+            "method" : "GET",
+            "msg" : "HTTP method ('Allow' Header): 'PUT' method could allow clients to save files on the web server.",
+            "references" : null,
+            "url" : "/"
+         },
+         {
+            "id" : "400000",
+            "method" : "GET",
+            "msg" : "HTTP method ('Allow' Header): 'DELETE' may allow clients to remove files on the web server.",
+            "references" : null,
+            "url" : "/"
+         }
+      ]
+   }
+]

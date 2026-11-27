@@ -1,0 +1,3 @@
+utc=2026-11-27T03:01:42Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: docker compose -p sor2-2026-11-26-etag-inodos-r01 -f lab/etag-inodos/compose.yaml exec -T s32-apache-inodo cat /usr/local/apache2/conf/extra/sor2-etag.conf

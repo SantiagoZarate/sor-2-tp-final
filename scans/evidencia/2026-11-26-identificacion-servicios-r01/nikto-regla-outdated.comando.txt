@@ -1,0 +1,3 @@
+utc=2026-11-27T03:02:51Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: grep -n -E \^\"600050\"\,\|\^\"600720\"\,\|\^\"600652\"\, /opt/homebrew/var/nikto/databases/db_outdated

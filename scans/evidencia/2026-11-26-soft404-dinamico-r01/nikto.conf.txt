@@ -1,0 +1,9 @@
+EXECDIR=/opt/homebrew/Cellar/nikto/2.6.1_1
+PLUGINDIR=/opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins
+DBDIR=/opt/homebrew/var/nikto/databases
+TEMPLATEDIR=/opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/templates
+DEFAULTHTTPVER=1.1
+CHECKMETHODS=GET
+UPDATES=no
+FAILURES=20
+@@DEFAULT=tests;report_json

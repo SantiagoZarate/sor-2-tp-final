@@ -1,0 +1,3 @@
+utc=2026-11-27T03:02:45Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: docker compose -p sor2-2026-11-26-soft404-dinamico-r01 -f lab/soft404-dinamico/compose.yaml exec -T s38-python-catchall sh -eu -c printf\ \"SOR2_MODO=%s\\nSOR2_RAIZ=%s\\n\"\ \"\$SOR2_MODO\"\ \"\$\{SOR2_RAIZ:-/srv/sitio\ \(por\ omisión\)\}\"\;\ sha256sum\ /opt/sor2/app.py

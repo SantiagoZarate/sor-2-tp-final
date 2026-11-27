@@ -1,0 +1,3 @@
+utc=2026-11-27T03:02:51Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: sha256sum /opt/homebrew/bin/nikto /opt/homebrew/etc/nikto.conf /opt/homebrew/var/nikto/databases/db_outdated /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_core.plugin /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_outdated.plugin /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_report_json.plugin /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/LW2.pm
