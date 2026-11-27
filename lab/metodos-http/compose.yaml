@@ -104,3 +104,34 @@ services:
       - *apache-portada
       - <<: *apache-variante
         source: ./apache/solo-anuncio.conf
+
+  s47-apache-autenticacion:
+    <<: *apache
+    ports: ["127.0.0.1:18147:80"]
+    # Igual que el arranque común, más un htpasswd con una contraseña aleatoria que se lee de
+    # /dev/urandom, entra por stdin (no queda en argumentos ni en variables) y no se guarda.
+    command:
+      - sh
+      - -euc
+      - >-
+        cp /sor2/index.html /usr/local/apache2/htdocs/index.html &&
+        chown www-data:www-data /usr/local/apache2/htdocs/index.html &&
+        head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' |
+        htpasswd -ciB /usr/local/apache2/var/sor2-htpasswd sor2 &&
+        chown root:www-data /usr/local/apache2/var/sor2-htpasswd &&
+        chmod 0640 /usr/local/apache2/var/sor2-htpasswd &&
+        exec httpd-foreground -c 'Include conf/extra/sor2-registro.conf' -c 'Include conf/extra/sor2-metodos.conf'
+    volumes:
+      - *apache-registro
+      - *apache-portada
+      - <<: *apache-variante
+        source: ./apache/autenticacion.conf
+
+  s48-nginx-acceso-denegado:
+    <<: *nginx
+    ports: ["127.0.0.1:18148:80"]
+    volumes:
+      - *nginx-config
+      - *nginx-portada
+      - <<: *nginx-variante
+        source: ./nginx/acceso-denegado.conf
