@@ -6,6 +6,7 @@ Cada `verification/familias/<nombre>.py` expone:
 | --- | --- |
 | `FAMILIA` | Nombre legible, p. ej. `"Métodos HTTP"`. |
 | `CORRIDAS` | Corridas de `scans/evidencia/` que cubre, por ejemplo r01 (macOS) y r02 (Debian). Una réplica no cambia la unidad ni agrega grupos. |
+| `RESERVADAS` (opcional) | Corridas de `CORRIDAS` adquiridas después de congelar M1 (Actividad 8). Tienen referencia y B1 como las demás, pero `comparar_familias` las muestra aparte y `ml/dataset.py` nunca las usa para entrenar ni validar. |
 | `REFERENCIAS` | Tupla con un CSV de referencia por corrida (`data/<corrida>-referencias.csv`). |
 | `afirmaciones(observaciones)` | Recibe la lista de `parser.normalizar.normalizar()` y devuelve, para cada observación de la familia que **se adjudica**, un dict con `clave` (cadena estable y única), `fila` (la observación), `texto` (afirmación adjudicable en castellano, regla R2/R3), `tipo` (`"T1"` o `"T2"`, regla R1), `grupo`, `unidad` (mecanismo × escenario, R5) y `ligada_a` (clave de la afirmación principal o `""`, R4). Las observaciones no adjudicadas (fuera de la familia o sin control) no se devuelven; se listan en `excluidas(observaciones)` con su motivo. |
 | `excluidas(observaciones)` | Pares `(observación, motivo)` de la corrida que no se adjudican. |

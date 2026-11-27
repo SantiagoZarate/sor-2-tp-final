@@ -38,6 +38,16 @@ class DatasetM1(unittest.TestCase):
         self.assertEqual(mixtos, ["etag·app-python", "ident·banner-apache", "ident·puerto-3306-python",
                                   "metodos·apache", "metodos·nginx", "soft404·python"])
 
+    def test_corridas_reservadas_fuera_del_dataset(self):
+        """r03 (S47, S48) se adquirió con M1 congelado: nunca entrena ni entra a la validación."""
+        reservadas = {"2026-11-27-metodos-http-r03"}
+        self.assertFalse([f["unidad"] for f in self.filas if f["evaluada"]["fila"]["corrida"] in reservadas])
+        apartadas = construir(reservadas=True)
+        self.assertEqual({f["evaluada"]["fila"]["corrida"] for f in apartadas}, reservadas)
+        self.assertEqual({f["unidad"]: f["etiqueta"] for f in apartadas},
+                         {"S47·anuncio-allow": "INDETERMINADO", "S48·anuncio-allow": "DESCARTADO"})
+        self.assertFalse({f["unidad"] for f in apartadas} & {f["unidad"] for f in self.filas})
+
     def test_rasgos_no_leen_controles_internos(self):
         leidos = []
         originales = {n: getattr(pathlib.Path, n) for n in ("open", "read_text", "read_bytes")}

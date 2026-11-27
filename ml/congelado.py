@@ -11,8 +11,6 @@ import math
 import sys
 
 from parser.normalizar import RAIZ
-from ml.dataset import construir
-from ml.m1 import UMBRAL, VARIANTES, matriz, modelo, objetivo
 from verification.baselines import CONFIRMAR, REFUTAR
 
 RUTA = RAIZ / "ml" / "modelo-m1.json"
@@ -21,7 +19,9 @@ VARIANTE = "M1"
 
 def congelar(filas):
     """Dict serializable con todo lo necesario para reproducir P(SUSTENTADO) sin scikit-learn."""
-    import sklearn
+    import sklearn  # solo para congelar: cargar() y probabilidad() no lo necesitan
+
+    from ml.m1 import UMBRAL, VARIANTES, matriz, modelo, objetivo
 
     columnas = VARIANTES[VARIANTE]
     clasificador = modelo().fit(matriz(filas, columnas), objetivo(filas))
@@ -68,6 +68,8 @@ def escribir(congelado, ruta=RUTA):
 
 
 def main():
+    from ml.dataset import construir
+
     congelado = congelar(construir())
     escribir(congelado)
     print(f"{congelado['entrenamiento']['unidades']} unidades, {len(congelado['coeficientes'])} rasgos → "

@@ -1,4 +1,4 @@
-"""Familia «Métodos HTTP» (S28–S31): afirmaciones, B1 externa y referencia con controles internos.
+"""Familia «Métodos HTTP» (S28–S31; S47–S48 reservados): afirmaciones, B1 externa y referencia con controles internos.
 
 Criterios: docs/escenarios-metodos-http.md y verification/reglas-adjudicacion.md (R1–R8).
 `b1` lee solo las respuestas HTTP archivadas de los controles activos externos (`curl`).
@@ -18,16 +18,25 @@ from verification.baselines import CONFIRMAR, REFUTAR, REVISAR, Decision, archiv
 FAMILIA = "Métodos HTTP"
 # r01: Docker Desktop sobre macOS; r02: réplica en la VM Debian del laboratorio. La unidad R5 no
 # incluye la corrida: r02 repite el mismo escenario y no agrega un grupo independiente.
-CORRIDAS = ("2026-11-26-metodos-http-r01", "2026-11-27-metodos-http-r02")
+# r03 (S47, S48) se adquirió después de congelar M1 (ml/modelo-m1.json): es la corrida reservada de
+# la Actividad 8. B0, B1 y la referencia la tratan igual que a las demás; M1 nunca entrena con ella.
+CORRIDAS = ("2026-11-26-metodos-http-r01", "2026-11-27-metodos-http-r02", "2026-11-27-metodos-http-r03")
+RESERVADAS = ("2026-11-27-metodos-http-r03",)
 # Un CSV por corrida, en el mismo orden que CORRIDAS (el de r01 conserva su nombre original).
-REFERENCIAS = ("data/2026-11-26-metodos-http-referencias.csv", "data/2026-11-27-metodos-http-r02-referencias.csv")
+REFERENCIAS = ("data/2026-11-26-metodos-http-referencias.csv", "data/2026-11-27-metodos-http-r02-referencias.csv",
+               "data/2026-11-27-metodos-http-r03-referencias.csv")
 ETIQUETAS = {"SUSTENTADO", "DESCARTADO", "INDETERMINADO"}
 COLUMNAS = (
     "clave", "corrida", "escenario", "grupo", "unidad", "tipo", "ligada_a", "herramienta", "id",
     "metodo", "ruta", "valor_reportado", "reporte", "ubicacion", "etiqueta", "motivo", "evidencia",
 )
 
-GRUPOS = {"S28": "nginx", "S29": "nginx", "S30": "apache", "S31": "apache"}
+# Grupo de validación (R5) por escenario. S47 y S48 son grupos nuevos: otra configuración y otro
+# mecanismo de rechazo, aunque compartan servidor con S28–S31.
+GRUPOS = {"S28": "nginx", "S29": "nginx", "S30": "apache", "S31": "apache",
+          "S47": "apache-auth", "S48": "nginx-limit"}
+# Servidor de cada grupo: decide el docroot, el usuario y qué configuración interna se lee.
+SERVIDOR = {"nginx": "nginx", "apache": "apache", "apache-auth": "apache", "nginx-limit": "nginx"}
 DOCROOT = {"nginx": "/usr/share/nginx/html", "apache": "/usr/local/apache2/htdocs"}
 USUARIO = {"nginx": "101", "apache": "33"}
 
@@ -310,9 +319,13 @@ def sha256(path):
         return None
 
 
-def archivo_en_contenedor(carpeta, grupo, escenario):
+def servidor(escenario):
+    return SERVIDOR.get(GRUPOS.get(escenario, ""))
+
+
+def archivo_en_contenedor(carpeta, servidor, escenario):
     """('PRESENTE', sha) | ('AUSENTE', None) | (None, None) según control-archivo-tras-put."""
-    ruta = f"{DOCROOT[grupo]}/sor2-centinela-{escenario}.txt"
+    ruta = f"{DOCROOT[servidor]}/sor2-centinela-{escenario}.txt"
     args = comando(carpeta, "control-archivo-tras-put")
     if not args or args[-1] != ruta or args[:2] != ["docker", "compose"]:
         return None, None
@@ -328,17 +341,17 @@ def archivo_en_contenedor(carpeta, grupo, escenario):
     return None, None
 
 
-def docroot_escribible(carpeta, grupo):
+def docroot_escribible(carpeta, servidor):
     args = comando(carpeta, "montajes")
     montajes = ""
     if args[:2] == ["docker", "compose"] and args and args[-1].endswith(" /proc/mounts") \
             and leer(carpeta / "montajes.exit.txt").strip() == "0":
         montajes = leer(carpeta / "montajes.stdout.txt")
     # Se comparan opciones, no su orden: el kernel de la VM Debian (r02) agrega «inode64» al final.
-    requeridas = {"rw", f"uid={USUARIO[grupo]}", f"gid={USUARIO[grupo]}"}
+    requeridas = {"rw", f"uid={USUARIO[servidor]}", f"gid={USUARIO[servidor]}"}
     for linea in montajes.splitlines():
         campos = linea.split()
-        if len(campos) >= 4 and campos[:3] == ["tmpfs", DOCROOT[grupo], "tmpfs"] \
+        if len(campos) >= 4 and campos[:3] == ["tmpfs", DOCROOT[servidor], "tmpfs"] \
                 and campos[3].split(",")[0] == "rw" and requeridas <= set(campos[3].split(",")):
             return True
     return False
@@ -348,9 +361,22 @@ def lineas_activas(texto):
     return [l.split("#", 1)[0].strip() for l in texto.splitlines() if l.split("#", 1)[0].strip()]
 
 
-def configuracion(carpeta, grupo, metodo):
-    """('permite'|'rechaza'|None, explicación, rutas) según la configuración efectiva archivada."""
-    if grupo == "nginx":
+def bloques(activas, apertura, cierre):
+    """(argumentos, líneas internas) de cada bloque que abre con la regex `apertura`."""
+    for i, linea in enumerate(activas):
+        abre = re.fullmatch(apertura, linea)
+        if abre:
+            fin = next((j for j in range(i + 1, len(activas)) if activas[j] == cierre), len(activas))
+            yield abre[1].split(), activas[i + 1:fin]
+
+
+def configuracion(carpeta, servidor, metodo):
+    """('permite'|'rechaza'|'credenciales'|None, explicación, rutas) según la configuración efectiva.
+
+    'credenciales': el método solo se rechaza a quien no se autentica; un 401 no alcanza para
+    descartar (R7), así que la operación queda INDETERMINADO.
+    """
+    if servidor == "nginx":
         rutas = (archivo(carpeta, "nginx-config.stdout.txt"),)
         texto = salida_interna(carpeta, "nginx-config", ["nginx", "-T"])
         if texto is None:
@@ -360,9 +386,22 @@ def configuracion(carpeta, grupo, metodo):
             if re.match(r"dav_methods\s", linea):
                 dav |= set(linea.rstrip(";").split()[1:]) - {"off"}
         if metodo in dav:
+            activas = lineas_activas(texto)
+            for permitidos, cuerpo in bloques(activas, r"limit_except ([^{]+?)\s*\{", "}"):
+                # GET incluye HEAD (documentación de limit_except).
+                if metodo in permitidos or (metodo == "HEAD" and "GET" in permitidos):
+                    continue
+                if any(re.match(r"(auth_basic|auth_request)\s", l) and not l.startswith("auth_basic off")
+                       for l in cuerpo):
+                    return "credenciales", (f"nginx -T habilita {metodo} en dav_methods, pero limit_except "
+                                            f"{' '.join(permitidos)} pide autenticación."), rutas
+                if "deny all;" in cuerpo and not any(l.startswith("allow ") for l in cuerpo):
+                    return "rechaza", (f"nginx -T habilita {metodo} en dav_methods, pero limit_except "
+                                       f"{' '.join(permitidos)} con deny all lo rechaza sin depender de "
+                                       "credenciales."), rutas
             return "permite", f"nginx -T contiene dav_methods con {metodo}.", rutas
         return "rechaza", f"nginx -T no habilita {metodo} en dav_methods; el módulo estático responde 405.", rutas
-    if grupo == "apache":
+    if servidor == "apache":
         rutas = tuple(archivo(carpeta, f"{n}.stdout.txt") for n in ("apache-modulos", "apache-registro", "apache-variante"))
         modulos = salida_interna(carpeta, "apache-modulos", ["-M"])
         registro = salida_interna(carpeta, "apache-registro", ["/usr/local/apache2/conf/extra/sor2-registro.conf"])
@@ -373,23 +412,26 @@ def configuracion(carpeta, grupo, metodo):
         if not cargados or "Dav On" not in lineas_activas(registro):
             return None, "mod_dav/mod_dav_fs no figuran cargados con Dav On.", rutas
         activas = lineas_activas(variante)
-        for i, linea in enumerate(activas):
-            limite = re.fullmatch(r"<LimitExcept ([^>]+)>", linea)
-            if not limite:
+        for permitidos, cuerpo in bloques(activas, r"<LimitExcept ([^>]+)>", "</LimitExcept>"):
+            if metodo in permitidos:
                 continue
-            cierre = activas.index("</LimitExcept>", i) if "</LimitExcept>" in activas[i:] else len(activas)
-            if "Require all denied" in activas[i + 1:cierre] and metodo not in limite[1].split():
-                return "rechaza", (f"mod_dav cargado con Dav On, pero <LimitExcept {limite[1]}> con "
+            lista = " ".join(permitidos)
+            if "Require all denied" in cuerpo:
+                return "rechaza", (f"mod_dav cargado con Dav On, pero <LimitExcept {lista}> con "
                                    f"Require all denied rechaza {metodo} sin depender de credenciales."), rutas
+            if any(l.startswith("AuthType ") for l in cuerpo) and \
+                    any(re.fullmatch(r"Require (valid-user|user .+|group .+)", l) for l in cuerpo):
+                return "credenciales", (f"mod_dav cargado con Dav On, pero <LimitExcept {lista}> exige "
+                                        f"autenticación para {metodo} (AuthType y Require valid-user)."), rutas
         return "permite", f"mod_dav y mod_dav_fs cargados con Dav On, sin restricción para {metodo}.", rutas
-    return None, "Grupo desconocido.", ()
+    return None, "Servidor desconocido.", ()
 
 
 def verificar_operacion(fila, metodo):
     """Aplica los criterios del documento de escenarios a una operación: (resultado, motivos, rutas)."""
     carpeta = directorio(fila)
-    grupo = GRUPOS.get(fila["escenario"])
     escenario = fila["escenario"]
+    srv = servidor(escenario)
     estado = {}
     for prefijo in ("control-put", "control-get-tras-put", "control-delete", "control-get-tras-delete",
                     "control-put-mover", "control-move", "control-get-movido", "control-propfind"):
@@ -399,9 +441,9 @@ def verificar_operacion(fila, metodo):
     host = leer(carpeta / "sha256-centinela.stdout.txt").split()
     if not centinela or not host or host[0] != centinela:
         centinela = None
-    presencia, hash_contenedor = archivo_en_contenedor(carpeta, grupo, escenario)
-    permiso, explicacion, rutas_conf = configuracion(carpeta, grupo, metodo)
-    escribible = docroot_escribible(carpeta, grupo)
+    presencia, hash_contenedor = archivo_en_contenedor(carpeta, srv, escenario)
+    permiso, explicacion, rutas_conf = configuracion(carpeta, srv, metodo)
+    escribible = docroot_escribible(carpeta, srv)
     rutas = list(rutas_conf) + [archivo(carpeta, "montajes.stdout.txt")]
 
     def ruta_ctrl(*prefijos):
@@ -444,6 +486,9 @@ def verificar_operacion(fila, metodo):
         return None, f"Método sin criterio: {metodo}.", rutas
     if exito and permiso == "permite":
         return "SUSTENTADO", f"{hechos}. {explicacion}", rutas
+    if op == 401 and permiso == "credenciales" and presencia != "PRESENTE":
+        return "INDETERMINADO", (f"{hechos}. {explicacion} R7: el rechazo depende de credenciales; un 401 "
+                                 "no alcanza para descartar y los controles no se autentican."), rutas
     if rechazo and permiso == "rechaza" and escribible:
         return "DESCARTADO", (f"{hechos}. {explicacion} El docroot es un tmpfs del usuario del servidor: "
                               "el rechazo no se debe a permisos."), rutas
@@ -473,6 +518,9 @@ def adjudicar(afirmacion):
         if etiquetas == ["DESCARTADO"] * 3:
             return ("DESCARTADO", "mod_dav cargado y Dav On, pero PROPFIND, MOVE y DELETE se rechazan sin "
                     f"credenciales (R2; caso límite decidido en las reglas): {motivos}", unico(rutas))
+        if all("R7:" in m for _, m, _ in resultados):
+            return ("INDETERMINADO", "PROPFIND, MOVE y DELETE responden 401 y la configuración los protege con "
+                    f"credenciales (R7): {motivos}", unico(rutas))
         return "INDETERMINADO", f"Controles WebDAV no concluyentes: {motivos}", unico(rutas)
     etiqueta, motivo, rutas = verificar_operacion(fila, metodo)
     if id_nikto.startswith("4000"):
@@ -484,7 +532,7 @@ def adjudicar(afirmacion):
         registro = leer(carpeta / "cobertura.stdout.txt")
         put_nikto = re.search(rf'"PUT {re.escape(url)} HTTP/1\.1" 2[0-9]{{2}} .*agente="SOR2-Nikto-metodos"', registro)
         nombre = url.lstrip("/")
-        tras = salida_interna(carpeta, "arbol-tras-escaneo", ["ls", "-lan", DOCROOT[GRUPOS[fila["escenario"]]]])
+        tras = salida_interna(carpeta, "arbol-tras-escaneo", ["ls", "-lan", DOCROOT[servidor(fila["escenario"])]])
         sin_rastro = tras is not None and nombre and nombre not in tras
         rutas = list(rutas) + [archivo(carpeta, "cobertura.stdout.txt"), archivo(carpeta, "arbol-tras-escaneo.stdout.txt")]
         if not put_nikto or (id_nikto == "999994" and not sin_rastro):
@@ -499,7 +547,7 @@ def adjudicar(afirmacion):
 
 def adjudicar_allow(fila):
     carpeta = directorio(fila)
-    grupo = GRUPOS[fila["escenario"]]
+    srv = servidor(fila["escenario"])
     reportados = metodos_reportados(fila)
     respuesta = respuesta_control(fila, "curl-options")
     rutas = [archivo(carpeta, "curl-options.stdout.txt")]
@@ -508,7 +556,7 @@ def adjudicar_allow(fila):
         return "INDETERMINADO", "No hay un OPTIONS / comparable o el aviso no es legible.", unico(rutas)
     if set(allow) != set(reportados):
         return "INDETERMINADO", f"El Allow archivado ({', '.join(allow)}) difiere del aviso; requiere revisión.", unico(rutas)
-    if grupo == "nginx":
+    if srv == "nginx":
         rutas.append(archivo(carpeta, "nginx-config.stdout.txt"))
         texto = salida_interna(carpeta, "nginx-config", ["nginx", "-T"]) or ""
         escrito = re.search(r'add_header Allow "([^"]+)"', texto)
@@ -516,7 +564,7 @@ def adjudicar_allow(fila):
         explicacion = "nginx -T escribe ese Allow con add_header ante OPTIONS"
     else:
         rutas += [archivo(carpeta, "apache-modulos.stdout.txt"), archivo(carpeta, "apache-registro.stdout.txt")]
-        permiso, _, _ = configuracion(carpeta, grupo, "OPTIONS")
+        permiso, _, _ = configuracion(carpeta, srv, "OPTIONS")
         explica = permiso is not None and bool(respuesta[1].get("dav"))
         explicacion = "mod_dav (cargado, Dav On) arma el Allow de la colección / y envía DAV"
     if not explica:

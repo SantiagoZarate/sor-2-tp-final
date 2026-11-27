@@ -26,6 +26,15 @@ def corridas(familia):
     return tuple(getattr(familia, "CORRIDAS", None) or (familia.CORRIDA,))
 
 
+def reservadas(familia):
+    """Corridas adquiridas después de congelar M1 (Actividad 8): fuera de las métricas de desarrollo."""
+    return tuple(getattr(familia, "RESERVADAS", ()))
+
+
+def de_desarrollo(familia, filas):
+    return [f for f in filas if f["fila"]["corrida"] not in reservadas(familia)]
+
+
 def referencias_csv(familia):
     rutas = familia.REFERENCIAS
     return (rutas,) if isinstance(rutas, str) else tuple(rutas)
@@ -144,7 +153,7 @@ def generar():
         filas, segundos = evaluar(familia, observaciones)
         evaluadas.append((familia, filas, segundos))
 
-    yield "# Comparación B0/B1 en las familias con avisos refutables (S28–S44)"
+    yield "# Comparación B0/B1 en las familias con avisos refutables (S28–S48)"
     yield ""
     yield "Generado con `python3 -B -m verification.comparar_familias`. Reglas de lectura: " \
           "[`reglas-adjudicacion.md`](../verification/reglas-adjudicacion.md). La comparación de S01–S27 " \
@@ -156,12 +165,20 @@ def generar():
            "que deben leerse: las métricas por afirmación repiten casos dependientes y se muestran solo "
            "como descripción. Ninguna cifra compara M1.")
     yield ""
+    reservadas_todas = sorted({c for familia, _, _ in evaluadas for c in reservadas(familia)})
+    yield ("Las métricas de las secciones «Métricas» y «Unidades» son de **desarrollo**: excluyen las corridas "
+           "reservadas (" + ", ".join(f"`{c}`" for c in reservadas_todas) + "), adquiridas después de congelar "
+           "M1. Esas corridas se leen aparte en «Escenarios reservados». Las afirmaciones `INDETERMINADO` no "
+           "entran en ninguna métrica y se listan en su propia sección.")
+    yield ""
     yield "| Familia | Evidencia de B1 | Relación con la referencia | Tiempo B1 |"
     yield "| --- | --- | --- | ---: |"
     for familia, filas, segundos in evaluadas:
         yield renglon(familia.FAMILIA, familia.B1_REGLA, familia.B1_RELACION, f"{segundos * 1000:.1f} ms")
     yield ""
 
+    completas = evaluadas
+    evaluadas = [(familia, de_desarrollo(familia, filas), segundos) for familia, filas, segundos in completas]
     todas = [f for _, filas, _ in evaluadas for f in filas]
     unidades_t2 = [f for _, filas, _ in evaluadas for f in representativas([x for x in filas if x["tipo"] == "T2"]).values()]
     unidades_t1 = [f for _, filas, _ in evaluadas for f in representativas([x for x in filas if x["tipo"] == "T1"]).values()]
@@ -176,6 +193,8 @@ def generar():
     por_corrida = []
     for familia, filas, _ in evaluadas:
         for corrida in corridas(familia):
+            if corrida in reservadas(familia):
+                continue
             rep = list(representativas([x for x in filas if x["tipo"] == "T2"
                                         and x["fila"]["corrida"] == corrida]).values())
             por_corrida.append((corrida, rep))
@@ -201,8 +220,10 @@ def generar():
             yield renglon(familia.FAMILIA, grupo, unidad, tipo, f"{len(grupo_filas)} ({ligadas})",
                           texto(ref), texto(b0), texto(b1))
     yield ""
+    yield from seccion_reservadas(completas)
+    yield from seccion_indeterminadas(completas)
 
-    for familia, filas, _ in evaluadas:
+    for familia, filas, _ in completas:
         yield f"## {familia.FAMILIA}"
         yield ""
         if len(filas) > DETALLE_MAXIMO:
@@ -236,6 +257,56 @@ def generar():
             yield ""
             yield "No adjudicadas: " + "; ".join(f"{n} × {m}" for m, n in sorted(motivos.items())) + "."
         yield ""
+
+
+def seccion_reservadas(evaluadas):
+    """B0 y B1 sobre las corridas reservadas, por unidad; INDETERMINADO se muestra sin puntuar."""
+    con_reserva = [(familia, [f for f in filas if f["fila"]["corrida"] in reservadas(familia)])
+                   for familia, filas, _ in evaluadas if reservadas(familia)]
+    if not con_reserva:
+        return
+    yield "## Escenarios reservados"
+    yield ""
+    yield ("Adquiridos después de congelar M1 (`ml/modelo-m1.json`), para el reporte de la Actividad 8. B0 y B1 "
+           "no se entrenan, así que su lectura es la misma que en desarrollo; la de M1 congelado está en "
+           "[`comparacion-m1.md`](comparacion-m1.md). Las cifras son de muy pocas unidades y solo ilustran.")
+    yield ""
+    unidades = [f for _, filas in con_reserva
+                for f in representativas([x for x in filas if x["tipo"] == "T2"]).values()]
+    yield from tabla_metricas("Por unidad T2 adjudicada", [("Reservados", unidades)])
+    yield "| Familia | Corrida | Unidad | Tipo | Referencia | B0 | B1 |"
+    yield "| --- | --- | --- | :-: | --- | --- | --- |"
+    for familia, filas in con_reserva:
+        for tipo in ("T1", "T2"):
+            for unidad, f in representativas([x for x in filas if x["tipo"] == tipo]).items():
+                etiqueta = f["ref"]["etiqueta"]
+                yield renglon(familia.FAMILIA, f["fila"]["corrida"], unidad, tipo, etiqueta,
+                              f"{f['b0']} · {resultado(f['b0'], etiqueta).lower()}",
+                              f"{f['b1'].estado} · {resultado(f['b1'].estado, etiqueta).lower()}")
+    yield ""
+
+
+def seccion_indeterminadas(evaluadas):
+    """Afirmaciones sin verdad conocida: qué haría cada método (R7: nunca cuentan como negativo)."""
+    filas = [f for _, fs, _ in evaluadas for f in fs if f["ref"]["etiqueta"] == "INDETERMINADO"]
+    yield "## Afirmaciones INDETERMINADO"
+    yield ""
+    if not filas:
+        yield "Ninguna en estas familias."
+        yield ""
+        return
+    revisar = sum(f["b1"].estado == REVISAR for f in filas)
+    yield (f"{len(filas)} afirmaciones sin verdad conocida, fuera de toda métrica (R7). Lo correcto es "
+           f"abstenerse: B0 confirma las {len(filas)} y B1 se abstiene en {revisar}. M1 no tiene abstención y "
+           "decide igual; su decisión está en [`comparacion-m1.md`](comparacion-m1.md).")
+    yield ""
+    yield "| Afirmación | Unidad | Tipo | B0 | B1 | Motivo de la referencia |"
+    yield "| --- | --- | :-: | --- | --- | --- |"
+    for f in sorted(filas, key=lambda f: f["clave"]):
+        ligada = " (ligada)" if f["ligada_a"] else ""
+        yield renglon(f"`{f['clave']}`{ligada}", f["unidad"], f["tipo"], f["b0"],
+                      f"{f['b1'].estado}. {f['b1'].motivo}", f["ref"]["motivo"])
+    yield ""
 
 
 if __name__ == "__main__":

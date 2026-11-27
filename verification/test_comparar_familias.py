@@ -1,7 +1,9 @@
 import unittest
 
 from parser.normalizar import normalizar
-from verification.comparar_familias import cargar_familias, corridas, evaluar, metricas, representativas
+from verification.baselines import CONFIRMAR, REVISAR
+from verification.comparar_familias import (cargar_familias, corridas, de_desarrollo, evaluar, generar, metricas,
+                                           representativas, reservadas)
 
 
 class ComparacionFamilias(unittest.TestCase):
@@ -24,6 +26,21 @@ class ComparacionFamilias(unittest.TestCase):
         self.assertTrue(ligadas)
         elegidas = {id(f) for f in representativas(self.filas).values()}
         self.assertFalse(any(id(f) in elegidas for f in ligadas))
+
+    def test_reservadas_fuera_del_desarrollo(self):
+        for familia in cargar_familias():
+            filas = evaluar(familia, normalizar())[0]
+            self.assertFalse([f for f in de_desarrollo(familia, filas) if f["fila"]["corrida"] in reservadas(familia)])
+        todas = {c for familia in cargar_familias() for c in reservadas(familia)}
+        self.assertEqual(todas, {"2026-11-27-metodos-http-r03"})
+
+    def test_indeterminado_b0_confirma_y_b1_se_abstiene(self):
+        indeterminadas = [f for f in self.filas if f["ref"]["etiqueta"] == "INDETERMINADO"]
+        self.assertTrue(indeterminadas)
+        self.assertTrue(all(f["b0"] == CONFIRMAR and f["b1"].estado == REVISAR for f in indeterminadas))
+        texto = "\n".join(generar())
+        self.assertIn("## Escenarios reservados", texto)
+        self.assertIn("## Afirmaciones INDETERMINADO", texto)
 
     def test_ningun_b1_usa_la_etiqueta(self):
         for fila in self.filas:

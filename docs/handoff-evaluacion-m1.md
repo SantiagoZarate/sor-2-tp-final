@@ -121,7 +121,7 @@ Ninguno de S28–S46 sirve como reservado: todos se usaron para diseñar los ras
 3. **Adquisición r03 (hecho):** corrida `2026-11-27-metodos-http-r03` en la VM (directorio `~/sor2-r03.uqdjmt09`), salida 0. S47: Nikto da los mismos 5 avisos de anuncio que S31 y los controles dan 401. S48: los mismos 3 avisos que S29 y los controles dan 403. En ninguno se escribió nada. La ejecución completa quedó en `adquisicion.*`, en la raíz de la corrida.
    - Parametrizar `scans/adquirir-metodos-http.sh` para que acepte la lista de escenarios, sin cambiar r01 ni r02.
    - Correrlo en la VM como corrida `2026-11-27-metodos-http-r03` (o con la fecha del día). Traer la evidencia a `scans/evidencia/` y agregar los reportes a `parser/reportes.csv`.
-4. **Integración:**
+4. **Integración (hecho):** `metodos_http.RESERVADAS` marca r03. `comparar_familias` deja las métricas de desarrollo sin cambios y agrega las secciones «Escenarios reservados» y «Afirmaciones INDETERMINADO». `ml/dataset.construir()` excluye r03 y `construir(reservadas=True)` lo devuelve. `ml/m1.py` evalúa el JSON congelado sobre S47 y S48. Resultado: S47 (INDETERMINADO): B0 confirma, B1 se abstiene y M1 refuta con P=0,19. S48 (DESCARTADO): B0 se equivoca, B1 y M1 aciertan (P=0,12). Plan original:
    - En `verification/familias/metodos_http.py`, agregar la corrida, S47 y S48 a `CORRIDAS` y `GRUPOS` (grupos nuevos, p. ej. `apache-auth` y `nginx-limit`) y un CSV en `REFERENCIAS`.
    - Comprobar que `adjudicar()` y `verificar_operacion()` den `INDETERMINADO` ante un `401` (R7) y escribir las referencias.
    - En `ml/dataset.py`, excluir las corridas reservadas, con un test que lo verifique.

@@ -56,18 +56,18 @@ Calcular los rasgos de las 30 unidades lleva 3.7 ms, una sola vez. El tiempo de 
 
 | Pliegue | Variante | Entrenamiento | Predicción |
 | --- | --- | ---: | ---: |
-| etag·app-python | M1 | 2.2 ms | 0.08 ms |
+| etag·app-python | M1 | 2.3 ms | 0.08 ms |
 | etag·app-python | M1-sin-B1 | 1.0 ms | 0.06 ms |
 | ident·banner-apache | M1 | 0.8 ms | 0.06 ms |
 | ident·banner-apache | M1-sin-B1 | 0.8 ms | 0.06 ms |
 | ident·puerto-3306-python | M1 | 0.8 ms | 0.05 ms |
-| ident·puerto-3306-python | M1-sin-B1 | 0.9 ms | 0.06 ms |
-| metodos·apache | M1 | 0.8 ms | 0.04 ms |
-| metodos·apache | M1-sin-B1 | 0.8 ms | 0.04 ms |
+| ident·puerto-3306-python | M1-sin-B1 | 0.9 ms | 0.05 ms |
+| metodos·apache | M1 | 0.8 ms | 0.05 ms |
+| metodos·apache | M1-sin-B1 | 0.8 ms | 0.05 ms |
 | metodos·nginx | M1 | 0.8 ms | 0.05 ms |
-| metodos·nginx | M1-sin-B1 | 0.8 ms | 0.05 ms |
-| soft404·python | M1 | 0.9 ms | 0.04 ms |
-| soft404·python | M1-sin-B1 | 0.8 ms | 0.04 ms |
+| metodos·nginx | M1-sin-B1 | 0.8 ms | 0.04 ms |
+| soft404·python | M1 | 0.9 ms | 0.05 ms |
+| soft404·python | M1-sin-B1 | 0.8 ms | 0.05 ms |
 
 ## Decisiones por unidad
 
@@ -157,4 +157,17 @@ Solo descriptivo: muestra qué rasgos usa el modelo, no una estimación fuera de
 - **Abstenciones de B1 que M1 decide:** M1 nunca se abstiene, así que convierte `b1_revisar` en una decisión aprendida de otras unidades. Si esas unidades son de otra familia, la decisión se apoya en una correlación entre familias y no en el caso:
   - S43·nombre-por-tabla (DESCARTADO) → M1 REFUTAR. En entrenamiento, `b1_revisar` aparece en: S36·reserva-con-token (soft404·nginx, DESCARTADO), S38·reserva-con-token (soft404·python, DESCARTADO).
   - S38·reserva-con-token (DESCARTADO) → M1 REFUTAR. En entrenamiento, `b1_revisar` aparece en: S36·reserva-con-token (soft404·nginx, DESCARTADO), S43·nombre-por-tabla (ident·puerto-3306-python, DESCARTADO).
+
+## Escenarios reservados: M1 congelado
+
+M1 se entrenó con las 30 unidades de desarrollo y se guardó en [`ml/modelo-m1.json`](../ml/modelo-m1.json) antes de adquirir estas corridas: el commit de ese archivo es anterior a la evidencia (`git log -- ml/modelo-m1.json scans/evidencia/`). Aquí no se reentrena: la probabilidad se calcula con los coeficientes del JSON.
+
+P(SUSTENTADO) es una **estimación estadística** aprendida de otros escenarios, no una prueba. La confirmación empírica es la de la referencia (controles internos). Con INDETERMINADO no hay verdad conocida: lo correcto es abstenerse, y M1 no puede.
+
+| Unidad | Pliegue | Referencia | B0 | B1 | M1 congelado | P(S) | Lectura | Rasgos ≠ 0 |
+| --- | --- | --- | --- | --- | --- | ---: | --- | --- |
+| S47·anuncio-allow | metodos·apache-auth | INDETERMINADO | CONFIRMAR | REVISAR | REFUTAR | 0.19 | sin verdad conocida; B1 se abstiene y M1 decide igual | `familia_metodos` `herramienta_nikto` `b1_revisar` `metodos_control_falta` |
+| S48·anuncio-allow | metodos·nginx-limit | DESCARTADO | CONFIRMAR | REFUTAR | REFUTAR | 0.12 | acierto | `familia_metodos` `herramienta_nikto` `b1_refutar` `metodos_control_rechaza` |
+
+- **Rasgos que el modelo nunca vio encendidos** (coeficiente 0, no aportan nada): `metodos_control_falta`. El caso es nuevo para M1 justo en lo que lo distingue.
 

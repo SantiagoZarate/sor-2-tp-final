@@ -9,6 +9,7 @@ from collections import defaultdict
 
 from sklearn.linear_model import LogisticRegression
 
+from ml import congelado as m1_congelado
 from ml.dataset import SALIDA, construir
 from ml.rasgos import COLUMNAS, RASGOS_B1, rasgos
 from verification.baselines import CONFIRMAR, REFUTAR
@@ -187,6 +188,50 @@ def generar():
                       fmt(coeficientes["M1-sin-B1"].get(c)))
     yield ""
     yield from limitaciones(filas, mixtos, unaclase, decisiones)
+    yield from reservados()
+
+
+def reservados():
+    """M1 congelado (ml/modelo-m1.json) sobre las corridas reservadas, con INDETERMINADO incluido."""
+    filas = construir(reservadas=True)
+    modelo_json = m1_congelado.cargar()
+    ruta = m1_congelado.RUTA.relative_to(m1_congelado.RAIZ).as_posix()
+    yield "## Escenarios reservados: M1 congelado"
+    yield ""
+    yield (f"M1 se entrenó con las {modelo_json['entrenamiento']['unidades']} unidades de desarrollo y se guardó en "
+           f"[`{ruta}`](../{ruta}) antes de adquirir estas corridas: el commit de ese archivo es anterior a la "
+           "evidencia (`git log -- ml/modelo-m1.json scans/evidencia/`). Aquí no se reentrena: la "
+           "probabilidad se calcula con los coeficientes del JSON.")
+    yield ""
+    yield ("P(SUSTENTADO) es una **estimación estadística** aprendida de otros escenarios, no una prueba. "
+           "La confirmación empírica es la de la referencia (controles internos). Con INDETERMINADO no hay "
+           "verdad conocida: lo correcto es abstenerse, y M1 no puede.")
+    yield ""
+    if not filas:
+        yield "No hay corridas reservadas."
+        yield ""
+        return
+    activos = [c for c in COLUMNAS if any(f[c] for f in filas)]
+    yield "| Unidad | Pliegue | Referencia | B0 | B1 | M1 congelado | P(S) | Lectura | Rasgos ≠ 0 |"
+    yield "| --- | --- | --- | --- | --- | --- | ---: | --- | --- |"
+    for f in sorted(filas, key=lambda f: f["unidad"]):
+        p = m1_congelado.probabilidad(modelo_json, f)
+        m1 = m1_congelado.decidir(modelo_json, f)
+        etiqueta = f["etiqueta"]
+        if etiqueta == "INDETERMINADO":
+            lectura = "sin verdad conocida; B1 se abstiene y M1 decide igual"
+        else:
+            esperado = CONFIRMAR if etiqueta == "SUSTENTADO" else REFUTAR
+            lectura = "acierto" if m1 == esperado else "error"
+        rasgos_activos = " ".join(f"`{c}`" for c in activos if f[c])
+        yield renglon(f["unidad"], f["pliegue"], etiqueta, f["evaluada"]["b0"], f["evaluada"]["b1"].estado,
+                      m1, fmt(p), lectura, rasgos_activos)
+    yield ""
+    sin_ver = [c for c in activos if any(f[c] for f in filas) and modelo_json["coeficientes"][c] == 0]
+    if sin_ver:
+        yield ("- **Rasgos que el modelo nunca vio encendidos** (coeficiente 0, no aportan nada): "
+               + ", ".join(f"`{c}`" for c in sin_ver) + ". El caso es nuevo para M1 justo en lo que lo distingue.")
+        yield ""
 
 
 def limitaciones(filas, mixtos, unaclase, decisiones):
