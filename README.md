@@ -10,7 +10,7 @@ Las etiquetas de referencia son **SUSTENTADO**, **DESCARTADO** e **INDETERMINADO
 
 ## Estado
 
-La Fase 1 cuenta con un [catálogo de seis escenarios Nginx](docs/escenarios-nginx.md) reproducibles con Docker Compose, una [primera auditoría HTTP propia](results/2026-11-21-cabeceras.md) y una [corrida de Nikto limitada a la comprobación de cabeceras en `GET /`](results/2026-11-21-nikto-cabeceras.md). El pipeline completo de adquisición, normalización y ML todavía no está implementado.
+La Fase 1 cuenta con un [catálogo de seis escenarios Nginx](docs/escenarios-nginx.md) reproducibles con Docker Compose, una [primera auditoría HTTP propia](results/2026-11-21-cabeceras.md) y una [corrida de Nikto limitada a la comprobación de cabeceras en `GET /`](results/2026-11-21-nikto-cabeceras.md). La normalización y la comparación B0/B1 ya se reproducen con los reportes archivados. El próximo paso es preparar la [tanda piloto para ampliar el dataset](docs/plan-ampliacion-dataset.md); M1 todavía no se implementó.
 
 Las pruebas manuales y los conceptos que vamos aprendiendo están en las [notas de laboratorio](docs/apuntes/00-index.md).
 

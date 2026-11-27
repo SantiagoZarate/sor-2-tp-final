@@ -1,5 +1,7 @@
 # Handoff — TP Final SOR2 A6-B
 
+> **Registro histórico.** La normalización y B0/B1 que se proponen abajo ya están implementados. Para retomar, empezá por el [plan vigente de ampliación del dataset](plan-ampliacion-dataset.md) y la [comparación reproducible](../results/comparacion-b0-b1.md).
+
 ## Retomar en la próxima sesión
 
 Continuar **en español**, paso a paso. El usuario ya entiende cómo Nmap determina el estado de un puerto, cómo leer la salida de Nikto y qué distingue B0, B1 y M1.

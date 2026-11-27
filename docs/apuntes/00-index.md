@@ -16,4 +16,4 @@ Notas del aprendizaje práctico de la Fase 1. Los ejemplos usan servicios de lab
 
 ## Siguiente práctica
 
-Revisar [`S01` como ejemplo de adjudicación](../primer-etiquetado.md#ejemplo-s01) y usar el mismo procedimiento en escenarios más variados, antes de entrenar un modelo.
+Revisar [`S01` como ejemplo de adjudicación](../primer-etiquetado.md#ejemplo-s01) y preparar la [matriz de la tanda piloto](../plan-ampliacion-dataset.md#primer-entregable-matriz-de-la-tanda-piloto) antes de ampliar el dataset o entrenar M1.

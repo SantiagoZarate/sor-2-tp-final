@@ -16,6 +16,8 @@ Repetir un escaneo no crea casos independientes. Y si en el escenario con la cab
 
 ## Qué comparar después de armar el dataset
 
+La `B` identifica los *baselines* (métodos de referencia) y la `M`, el modelo de *machine learning*. Los números distinguen los métodos; no indican un ranking. Se compara la misma afirmación con tres maneras de decidir.
+
 | Método | Cómo decide | Ejemplo si Nikto dice «falta la cabecera» |
 | --- | --- | --- |
 | **B0 — Aceptación directa** | Acepta los hallazgos positivos del escáner. | Acepta el aviso sin comprobarlo. |
@@ -25,6 +27,12 @@ Repetir un escaneo no crea casos independientes. Y si en el escenario con la cab
 La **etiqueta de referencia** se asigna aparte con evidencia independiente. Es la respuesta contra la que evaluamos los tres métodos, no lo que dijo Nikto ni lo que predijo el modelo. Si la misma salida de `curl` define la etiqueta y es toda la entrada de B1, que ambos coincidan no dice mucho. Para la comparación, se puede respaldar la etiqueta con la configuración efectiva del servidor y dejar que B1 use la respuesta HTTP.
 
 Antes de ajustar reglas o entrenar, reservá escenarios completos para la prueba. Implementá primero B0 y B1. Si hay suficientes ejemplos, entrená M1 y compará los tres métodos en los mismos casos reservados. Si faltan ejemplos para una evaluación útil, documentá esa limitación.
+
+## Qué distingue al frontal del backend
+
+El **frontal** es el programa que recibe primero la conexión en el puerto publicado. El **backend** es el servidor al que el frontal puede reenviar la solicitud. En S11, `cliente → Apache`: Apache recibe la conexión. En S12 y S13, `cliente → Nginx → Apache`: Nginx es el frontal y Apache es el backend. El cliente puede ver la cabecera real `Server: Apache` aunque la conexión inicial haya llegado a Nginx. Esa huella no atribuye el producto al frontal.
+
+La [comparación B0/B1](../../results/comparacion-b0-b1.md) separa estos casos derivados de los hallazgos literales. El [plan de ampliación](../plan-ampliacion-dataset.md) explica qué datos faltan antes de entrenar M1.
 
 ## Hilo para la presentación
 
