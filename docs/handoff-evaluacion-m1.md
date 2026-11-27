@@ -31,7 +31,7 @@ Hay que verificar los avisos de Nmap y Nikto con evidencia independiente, etique
   - **Errores de B1:** `S41·banner` y `S46·banner` (banner Apache falso) y `S45` (ETag con tamaño y mtime reales). En los tres, la evidencia externa coincide con el escáner.
   - **Abstenciones:** `S36` y `S38` (reserva con token) y `S43` (servicio mudo en 3306).
   - **Por qué importan:** esos seis casos son donde M1 tiene que mostrar si aporta algo.
-- **Sin hacer:** `ml/`, `reports/` e `informe/` están vacíos. La comparación vieja de S01–S27 ([`comparacion-b0-b1.md`](../results/comparacion-b0-b1.md), generada por `verification/comparar.py`) todavía no está integrada con `comparar_familias.py`.
+- **M1 (primera versión):** hecho; ver [M1: estado](#m1-estado). `reports/` e `informe/` siguen vacíos. La comparación vieja de S01–S27 ([`comparacion-b0-b1.md`](../results/comparacion-b0-b1.md), generada por `verification/comparar.py`) todavía no está integrada con `comparar_familias.py`.
 
 ## Reproducir
 
@@ -45,7 +45,15 @@ python3 -B -m verification.comparar_familias > results/comparacion-familias.md
 python3 -B -m verification.comparar > results/comparacion-b0-b1.md
 ```
 
-Lo único que cambia entre corridas es la columna de tiempo de B1 en `comparacion-familias.md`.
+M1 necesita scikit-learn, instalado con uv (`pyproject.toml`, `uv.lock`, Python 3.12 fijado en `.python-version`):
+
+```sh
+uv run python -B -m unittest discover -s ml
+uv run python -B -m ml.dataset                               # escribe data/m1-dataset.csv
+uv run python -B -m ml.m1 > results/comparacion-m1.md
+```
+
+Lo único que cambia entre corridas son las columnas de tiempo de `comparacion-familias.md` y `comparacion-m1.md`.
 
 ## Arquitectura
 
@@ -54,17 +62,39 @@ Lo único que cambia entre corridas es la columna de tiempo de B1 en `comparacio
   - `afirmaciones()` define qué se adjudica, con su tipo, grupo, unidad y ligadura;
   - `adjudicar()` arma la referencia con controles internos (`stat`, `/proc`, configuración, árbol, registros) y escribe `data/<corrida>-referencias.csv`;
   - `b1()` decide **solo** con evidencia externa archivada; los tests auditan qué archivos lee.
-- **Comparador:** [`verification/comparar_familias.py`](../verification/comparar_familias.py) decide B0 y B1 antes de leer la referencia. Informa métricas por unidad (lectura principal), por familia, por corrida y por afirmación (solo descriptivo).
+- **Comparador:** [`verification/comparar_familias.py`](../verification/comparar_familias.py) decide B0 y B1 antes de leer la referencia. Informa métricas por unidad (lectura principal), por familia, por corrida y por afirmación (solo descriptivo). `metricas()` acepta cualquier método cuya decisión esté en `fila[<método en minúsculas>]`.
+- **M1:** [`ml/rasgos.py`](../ml/rasgos.py) calcula 31 rasgos externos reutilizando los lectores de B1; [`ml/dataset.py`](../ml/dataset.py) arma una fila por unidad con pliegue familia × grupo; [`ml/m1.py`](../ml/m1.py) entrena y genera el reporte. [`ml/test_m1.py`](../ml/test_m1.py) audita columnas prohibidas y archivos leídos.
 
-## Siguiente paso: M1 (Actividades 6 y 7)
+## M1: estado
 
-1. **Datos:** las afirmaciones T2 de `comparar_familias.evaluar()`, con su etiqueta. Se excluyen las `INDETERMINADO` (no hay ninguna) y las T1. Las 23 de S01–S27 pueden agregarse como positivos, pero son de otras familias.
-2. **Unidad de entrenamiento y prueba:** una fila representativa por unidad, o pesos por unidad. Sin esto, los 919 avisos por escenario de soft-404 dominan todo.
-3. **Validación:** dejar afuera un grupo entero por vez. Tienen ambas clases seis grupos: métodos Nginx (S28/S29), métodos Apache (S30/S31), ETag app-python (S34/S35/S45), soft-404 Python (S38/S39), banner Apache (S40/S41/S46) y puerto 3306 (S42/S43). Los grupos de una sola clase (ETag Apache, soft-404 Nginx, MariaDB) van solo a entrenamiento o se reportan aparte. Antes de publicar una métrica, comprobar que el pliegue de prueba tenga ambas clases.
-4. **Variables permitidas** (las vería un revisor real desde afuera): familia, `id_nikto`, campo de Nmap, `method` y `conf` de Nmap, coincidencia Nmap-Nikto, versión HTTP y cabeceras de la sonda, coherencia del ETag con `Content-Length`/`Last-Modified`, si el cuerpo cambia entre dos GET iguales, estado frente a una ruta aleatoria, si la sonda TCP obtuvo respuesta, y la decisión de B1 como variable.
-5. **Variables prohibidas** (regla R8): escenario, puerto, grupo, unidad, corrida, cantidad de avisos por host, nombres internos y todo lo que use `adjudicar()`.
-6. **Modelo y reporte:** regresión logística o un árbol poco profundo de scikit-learn. Reportar por pliegue, junto a B0 y B1 sobre los mismos casos, con precisión, recall, FP, FN, F1, fracción de abstención y tiempo. Con tan pocos grupos, presentarlo como **evaluación preliminar** y documentar la insuficiencia sin forzar resultados (Actividad 6).
-7. **Después:** el generador de informes de la Actividad 8 (`reports/`, con un escenario reservado) y el informe académico (`informe/`).
+Primera versión en [`results/comparacion-m1.md`](../results/comparacion-m1.md). Decisiones tomadas con el usuario:
+
+- **Datos:** sin S01–S27, porque son de otras familias y todas SUSTENTADO. Una fila por unidad (30: 20 S y 10 D).
+- **Validación:** se deja afuera un grupo por vez, con la clave **familia × grupo** (`grupo` se repite entre familias). Hay 6 pliegues de prueba con 25 unidades; ETag Apache, soft-404 Nginx y MariaDB solo entrenan.
+- **Modelo:** `LogisticRegression(class_weight="balanced", C=1.0)` con umbral 0,5 y sin abstención, más la ablación `M1-sin-B1`.
+- **No se agregaron rasgos para el banner falso:** S41 y S46 están en el mismo pliegue, así que al probarlo el entrenamiento no tiene ningún banner falso. Agregar rasgos después de ver los fallos sería ajustar sobre la prueba. Queda como trabajo futuro, y requiere otro grupo independiente de banner falso.
+
+Resultado sobre las 25 unidades de prueba:
+
+| | Precisión | Recall | F1 | FP | FN | Abst. |
+| --- | --- | --- | --- | --- | --- | --- |
+| B0 | 0,64 | 1,00 | 0,78 | 9 | 0 | 0 % |
+| B1 | 0,84 | 1,00 | 0,91 | 3 | 0 | 8 % |
+| M1 | 0,81 | 0,81 | 0,81 | 3 | 3 | 0 % |
+| M1-sin-B1 | 0,68 | 0,81 | 0,74 | 6 | 3 | 0 % |
+
+**Lectura:**
+
+- **No supera a B1.** Repite sus tres errores: S41 y S46 tienen el mismo vector que S40, y S45 el mismo que S35.
+- **Decide las abstenciones de S38 y S43:** las acierta, pero en S43 es por una correlación con las reservas de soft-404, no por el caso.
+- **Agrega FN:** S38 y S39 `archivo-real` y S42·banner, por el sesgo de los pocos ejemplos de cada familia en entrenamiento.
+- **Sin B1 empeora:** el aporte de M1 viene sobre todo de copiar la regla.
+
+## Siguiente paso
+
+1. Revisar `comparacion-m1.md` con el usuario y decidir si entra así al informe como evaluación preliminar.
+2. **Opcional:** M1 con S01–S27 como positivos, solo en entrenamiento, reportado aparte.
+3. El generador de informes de la Actividad 8 (`reports/`, con un escenario reservado) y el informe académico (`informe/`).
 
 ## Laboratorio y VM
 

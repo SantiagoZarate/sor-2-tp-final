@@ -81,7 +81,8 @@ def metricas(filas, baseline):
     """Precisión, recall, F1, FP, FN y abstención sobre filas adjudicadas (sin INDETERMINADO)."""
     vp = fp = fn = vn = abstenciones = 0
     for fila in filas:
-        decision = fila["b0"] if baseline == "B0" else fila["b1"].estado
+        # B0 → fila["b0"]; B1 → Decision en fila["b1"]; otros métodos (M1) → fila[nombre en minúsculas].
+        decision = fila["b1"].estado if baseline == "B1" else fila[baseline.lower()]
         etiqueta = fila["ref"]["etiqueta"]
         if etiqueta == "INDETERMINADO":
             continue
@@ -122,13 +123,13 @@ def link(ruta, texto=None):
     return f"[{texto or PurePosixPath(ruta).name}](../{ruta})"
 
 
-def tabla_metricas(titulo, conjuntos):
+def tabla_metricas(titulo, conjuntos, baselines=("B0", "B1")):
     yield f"### {titulo}"
     yield ""
     yield "| Conjunto | Baseline | n | VP | FP | FN | VN | Abst. | Precisión | Recall | F1 | Fracción abst. |"
     yield "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"
     for nombre, filas in conjuntos:
-        for baseline in ("B0", "B1"):
+        for baseline in baselines:
             m = metricas(filas, baseline)
             yield renglon(nombre, baseline, m["n"], m["vp"], m["fp"], m["fn"], m["vn"], m["abstencion"],
                           fmt(m["precision"]), fmt(m["recall"]), fmt(m["f1"]), fmt(m["frac_abstencion"]))
