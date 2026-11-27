@@ -1,0 +1,3 @@
+utc=2026-11-27T23:05:52Z
+cwd=/home/santiago/sor2-r03.uqdjmt09
+comando: sha256sum /home/santiago/sor2-r03.uqdjmt09/scans/evidencia/2026-11-27-metodos-http-r03/S47/centinela.txt

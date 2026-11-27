@@ -1,0 +1,1 @@
+AUSENTE /usr/share/nginx/html/sor2-centinela-S48.txt

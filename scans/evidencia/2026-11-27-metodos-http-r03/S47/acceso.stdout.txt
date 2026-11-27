@@ -1,0 +1,57 @@
+s47-apache-autenticacion-1  | 2026-11-27T23:05:40.194362906Z Adding password for user sor2
+s47-apache-autenticacion-1  | 2026-11-27T23:05:40.217308285Z [Fri Nov 27 23:05:40.215469 2026] [mpm_event:notice] [pid 1:tid 1] AH00489: Apache/2.4.71 (Unix) configured -- resuming normal operations
+s47-apache-autenticacion-1  | 2026-11-27T23:05:40.217320248Z [Fri Nov 27 23:05:40.217220 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'httpd -D FOREGROUND -c Include conf/extra/sor2-registro.conf -c Include conf/extra/sor2-metodos.conf'
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.177200353Z 172.23.0.1 - - [27/Nov/2026:23:05:41 +0000] "OPTIONS / HTTP/1.1" 200 -
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.177210232Z 172.23.0.1 "OPTIONS / HTTP/1.1" 200 0 host="127.0.0.1:18147" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.305174070Z 172.23.0.1 - - [27/Nov/2026:23:05:41 +0000] "GET / HTTP/1.1" 200 173
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.305186867Z 172.23.0.1 "GET / HTTP/1.1" 200 173 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/index.html"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.306286581Z 172.23.0.1 - - [27/Nov/2026:23:05:41 +0000] "GET / HTTP/1.1" 200 173
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.306290833Z 172.23.0.1 "GET / HTTP/1.1" 200 173 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/index.html"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.307215063Z 172.23.0.1 - - [27/Nov/2026:23:05:41 +0000] "GET / HTTP/1.1" 200 173
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.307218481Z 172.23.0.1 "GET / HTTP/1.1" 200 173 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/index.html"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.307984109Z 172.23.0.1 - - [27/Nov/2026:23:05:41 +0000] "OPTIONS / HTTP/1.1" 200 -
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.307987943Z 172.23.0.1 "OPTIONS / HTTP/1.1" 200 0 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.308396309Z 172.23.0.1 - - [27/Nov/2026:23:05:41 +0000] "CXZJKNZL / HTTP/1.1" 401 421
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.308402186Z 172.23.0.1 "CXZJKNZL / HTTP/1.1" 401 421 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.308936600Z 172.23.0.1 - - [27/Nov/2026:23:05:41 +0000] "DEBUG / HTTP/1.1" 401 421
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.308938850Z 172.23.0.1 "DEBUG / HTTP/1.1" 401 421 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.309428414Z 172.23.0.1 - - [27/Nov/2026:23:05:41 +0000] "PROPFIND / HTTP/1.1" 400 266
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.309430956Z 172.23.0.1 "PROPFIND / HTTP/1.1" 400 266 host="" agente="SOR2-Nikto-metodos" archivo="-"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.309953991Z 172.23.0.1 - - [27/Nov/2026:23:05:41 +0000] "TRACE /" 400 266
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.309956366Z 172.23.0.1 "TRACE /" 400 266 host="-" agente="-" archivo="-"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.310617079Z 172.23.0.1 - - [27/Nov/2026:23:05:41 +0000] "TRACE / HTTP/1.0" 200 351
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.310730956Z 172.23.0.1 "TRACE / HTTP/1.0" 200 351 host="-" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.311257200Z 172.23.0.1 - - [27/Nov/2026:23:05:41 +0000] "TRACK /" 400 266
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.311260868Z 172.23.0.1 "TRACK /" 400 266 host="-" agente="-" archivo="-"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.311755433Z 172.23.0.1 - - [27/Nov/2026:23:05:41 +0000] "TRACK / HTTP/1.0" 401 421
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.311758726Z 172.23.0.1 "TRACK / HTTP/1.0" 401 421 host="-" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.312434861Z 172.23.0.1 - - [27/Nov/2026:23:05:41 +0000] "TRACK / HTTP/1.1" 401 421
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.312438737Z 172.23.0.1 "TRACK / HTTP/1.1" 401 421 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.312988657Z 172.23.0.1 - - [27/Nov/2026:23:05:41 +0000] "PUT /nikto-test-S7VLnnb2.html HTTP/1.1" 401 421
+s47-apache-autenticacion-1  | 2026-11-27T23:05:41.312991783Z 172.23.0.1 "PUT /nikto-test-S7VLnnb2.html HTTP/1.1" 401 421 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/nikto-test-S7VLnnb2.html"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.440131749Z 172.23.0.1 - - [27/Nov/2026:23:05:52 +0000] "GET / HTTP/1.0" 200 173
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.440503006Z 172.23.0.1 "GET / HTTP/1.0" 200 173 host="-" agente="-" archivo="/usr/local/apache2/htdocs/index.html"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.460821403Z 172.23.0.1 - - [27/Nov/2026:23:05:52 +0000] "OPTIONS / HTTP/1.1" 200 -
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.460882258Z 172.23.0.1 "OPTIONS / HTTP/1.1" 200 0 host="127.0.0.1:18147" agente="SOR2-Nmap-metodos" archivo="/usr/local/apache2/htdocs/"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.464024834Z 172.23.0.1 - - [27/Nov/2026:23:05:52 +0000] "EHDB / HTTP/1.1" 401 421
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.464068391Z 172.23.0.1 "EHDB / HTTP/1.1" 401 421 host="127.0.0.1:18147" agente="SOR2-Nmap-metodos" archivo="/usr/local/apache2/htdocs/"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.538449484Z 172.23.0.1 - - [27/Nov/2026:23:05:52 +0000] "PUT /sor2-centinela-S47.txt HTTP/1.1" 401 421
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.538458696Z 172.23.0.1 "PUT /sor2-centinela-S47.txt HTTP/1.1" 401 421 host="127.0.0.1:18147" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-centinela-S47.txt"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.541923804Z 172.23.0.1 - - [27/Nov/2026:23:05:52 +0000] "GET /sor2-centinela-S47.txt HTTP/1.1" 404 236
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.541929139Z 172.23.0.1 "GET /sor2-centinela-S47.txt HTTP/1.1" 404 236 host="127.0.0.1:18147" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-centinela-S47.txt"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.586070555Z 172.23.0.1 - - [27/Nov/2026:23:05:52 +0000] "DELETE /sor2-centinela-S47.txt HTTP/1.1" 401 421
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.586078766Z 172.23.0.1 "DELETE /sor2-centinela-S47.txt HTTP/1.1" 401 421 host="127.0.0.1:18147" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-centinela-S47.txt"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.589155944Z 172.23.0.1 - - [27/Nov/2026:23:05:52 +0000] "GET /sor2-centinela-S47.txt HTTP/1.1" 404 236
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.589162530Z 172.23.0.1 "GET /sor2-centinela-S47.txt HTTP/1.1" 404 236 host="127.0.0.1:18147" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-centinela-S47.txt"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.592099533Z 172.23.0.1 - - [27/Nov/2026:23:05:52 +0000] "PROPFIND / HTTP/1.1" 401 421
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.592104994Z 172.23.0.1 "PROPFIND / HTTP/1.1" 401 421 host="127.0.0.1:18147" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.595085512Z 172.23.0.1 - - [27/Nov/2026:23:05:52 +0000] "PUT /sor2-mover-S47.txt HTTP/1.1" 401 421
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.595089431Z 172.23.0.1 "PUT /sor2-mover-S47.txt HTTP/1.1" 401 421 host="127.0.0.1:18147" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-mover-S47.txt"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.598405027Z 172.23.0.1 - - [27/Nov/2026:23:05:52 +0000] "MOVE /sor2-mover-S47.txt HTTP/1.1" 401 421
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.598408987Z 172.23.0.1 "MOVE /sor2-mover-S47.txt HTTP/1.1" 401 421 host="127.0.0.1:18147" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-mover-S47.txt"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.601552647Z 172.23.0.1 - - [27/Nov/2026:23:05:52 +0000] "GET /sor2-movido-S47.txt HTTP/1.1" 404 236
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.601555731Z 172.23.0.1 "GET /sor2-movido-S47.txt HTTP/1.1" 404 236 host="127.0.0.1:18147" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-movido-S47.txt"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.604727819Z 172.23.0.1 - - [27/Nov/2026:23:05:52 +0000] "DELETE /sor2-mover-S47.txt HTTP/1.1" 401 421
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.604733362Z 172.23.0.1 "DELETE /sor2-mover-S47.txt HTTP/1.1" 401 421 host="127.0.0.1:18147" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-mover-S47.txt"
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.607595506Z 172.23.0.1 - - [27/Nov/2026:23:05:52 +0000] "DELETE /sor2-movido-S47.txt HTTP/1.1" 401 421
+s47-apache-autenticacion-1  | 2026-11-27T23:05:52.607598840Z 172.23.0.1 "DELETE /sor2-movido-S47.txt HTTP/1.1" 401 421 host="127.0.0.1:18147" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-movido-S47.txt"

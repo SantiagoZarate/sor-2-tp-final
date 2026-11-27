@@ -55,6 +55,8 @@ corrida,escenario,herramienta,reporte,servicio_contexto,campos_nmap
 2026-11-27-metodos-http-r02,S29,nikto,scans/evidencia/2026-11-27-metodos-http-r02/S29/nikto.json,http,
 2026-11-27-metodos-http-r02,S30,nikto,scans/evidencia/2026-11-27-metodos-http-r02/S30/nikto.json,http,
 2026-11-27-metodos-http-r02,S31,nikto,scans/evidencia/2026-11-27-metodos-http-r02/S31/nikto.json,http,
+2026-11-27-metodos-http-r03,S47,nikto,scans/evidencia/2026-11-27-metodos-http-r03/S47/nikto.json,http,
+2026-11-27-metodos-http-r03,S48,nikto,scans/evidencia/2026-11-27-metodos-http-r03/S48/nikto.json,http,
 2026-11-27-soft404-dinamico-r02,S36,nikto,scans/evidencia/2026-11-27-soft404-dinamico-r02/S36/nikto.json,http,
 2026-11-27-soft404-dinamico-r02,S37,nikto,scans/evidencia/2026-11-27-soft404-dinamico-r02/S37/nikto.json,http,
 2026-11-27-soft404-dinamico-r02,S38,nikto,scans/evidencia/2026-11-27-soft404-dinamico-r02/S38/nikto.json,http,

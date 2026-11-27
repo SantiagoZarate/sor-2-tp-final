@@ -1,0 +1,3 @@
+NAME                                                           IMAGE                 COMMAND                  SERVICE                     CREATED        STATUS                  PORTS
+sor2-2026-11-27-metodos-http-r03-s47-apache-autenticacion-1    httpd:2.4.71          "sh -euc 'cp /sor2/i…"   s47-apache-autenticacion    1 second ago   Up Less than a second   127.0.0.1:18147->80/tcp
+sor2-2026-11-27-metodos-http-r03-s48-nginx-acceso-denegado-1   nginx:1.30.7-alpine   "/docker-entrypoint.…"   s48-nginx-acceso-denegado   1 second ago   Up Less than a second   127.0.0.1:18148->80/tcp

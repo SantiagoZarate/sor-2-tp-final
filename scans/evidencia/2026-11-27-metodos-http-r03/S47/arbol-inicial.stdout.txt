@@ -1,0 +1,4 @@
+total 12
+drwxr-xr-x 2 33 33   60 Nov 27 23:05 .
+drwxr-xr-x 1 33 33 4096 Nov 27 23:05 ..
+-rw-r--r-- 1 33 33  173 Nov 27 23:05 index.html

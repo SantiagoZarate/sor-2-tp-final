@@ -1,0 +1,12 @@
+# Nmap 7.95 scan initiated Fri Nov 27 18:05:58 2026 as: /usr/bin/nmap -Pn -n -sT -sV --version-light -p 18148 --script http-methods --script-args http.useragent=SOR2-Nmap-metodos -oN /home/santiago/sor2-r03.uqdjmt09/scans/evidencia/2026-11-27-metodos-http-r03/S48/nmap.txt -oX /home/santiago/sor2-r03.uqdjmt09/scans/evidencia/2026-11-27-metodos-http-r03/S48/nmap.xml 127.0.0.1
+Nmap scan report for 127.0.0.1
+Host is up (0.000085s latency).
+
+PORT      STATE SERVICE VERSION
+18148/tcp open  http    nginx 1.30.7
+| http-methods: 
+|   Supported Methods: GET HEAD OPTIONS PUT DELETE
+|_  Potentially risky methods: PUT DELETE
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Nov 27 18:06:09 2026 -- 1 IP address (1 host up) scanned in 11.13 seconds

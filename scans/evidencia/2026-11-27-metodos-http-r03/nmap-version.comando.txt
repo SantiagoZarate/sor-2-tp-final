@@ -1,0 +1,3 @@
+utc=2026-11-27T23:05:40Z
+cwd=/home/santiago/sor2-r03.uqdjmt09
+comando: /usr/bin/nmap --version

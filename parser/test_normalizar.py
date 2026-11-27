@@ -86,7 +86,7 @@ class ReportesReales(unittest.TestCase):
 
     def test_manifiesto_trazabilidad(self):
         filas = normalizar()
-        self.assertEqual(len(filas), 3862)
+        self.assertEqual(len(filas), 3870)
         self.assertEqual(len({(f["reporte"], f["ubicacion"]) for f in filas}), len(filas))
         for fila in filas:
             with self.subTest(escenario=fila["escenario"], ubicacion=fila["ubicacion"]):

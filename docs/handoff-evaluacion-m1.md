@@ -40,7 +40,7 @@ Desde la raíz, con Python 3.10+ y sin dependencias:
 ```sh
 python3 -B -m unittest discover -s parser
 python3 -B -m unittest discover -s verification
-python3 -B -m parser.normalizar | wc -l                      # 3862 observaciones
+python3 -B -m parser.normalizar | wc -l                      # 3870 observaciones (8 de r03)
 python3 -B -m verification.comparar_familias > results/comparacion-familias.md
 python3 -B -m verification.comparar > results/comparacion-b0-b1.md
 ```
@@ -109,7 +109,7 @@ Ninguno de S28–S46 sirve como reservado: todos se usaron para diseñar los ras
    - Entrenarlo con las 30 unidades y guardar columnas, coeficientes e intercepto en `ml/modelo-m1.json`. Se usa JSON y no `pickle` para que sea legible.
    - Hacer el commit **antes** de levantar r03: su fecha prueba que el modelo no vio el escenario.
    - Un test comprueba que el JSON reproduce las probabilidades de `LogisticRegression`.
-2. **Laboratorio S47/S48** en `lab/metodos-http/` (probarlo primero en el Mac con OrbStack):
+2. **Laboratorio S47/S48 (hecho)** en `lab/metodos-http/`, probado en el Mac con OrbStack. En S48, OPTIONS tiene que estar en `limit_except`; si no, el anuncio también da 403. S48 repite en Nginx el mecanismo de S31 (regla de acceso), así que no es inédito, pero sí es un grupo independiente:
 
    | ID | Servidor | Configuración | Anuncio | Control sin credenciales | Etiqueta esperada |
    | --- | --- | --- | --- | --- | --- |
@@ -118,7 +118,7 @@ Ninguno de S28–S46 sirve como reservado: todos se usaron para diseñar los ras
 
    - **Credenciales:** el `htpasswd` de S47 se genera al arrancar el contenedor con una contraseña aleatoria que no se guarda. Los controles nunca se autentican.
    - **Puertos:** seguir la convención (18147, 18148).
-3. **Adquisición r03:**
+3. **Adquisición r03 (hecho):** corrida `2026-11-27-metodos-http-r03` en la VM (directorio `~/sor2-r03.uqdjmt09`), salida 0. S47: Nikto da los mismos 5 avisos de anuncio que S31 y los controles dan 401. S48: los mismos 3 avisos que S29 y los controles dan 403. En ninguno se escribió nada. La ejecución completa quedó en `adquisicion.*`, en la raíz de la corrida.
    - Parametrizar `scans/adquirir-metodos-http.sh` para que acepte la lista de escenarios, sin cambiar r01 ni r02.
    - Correrlo en la VM como corrida `2026-11-27-metodos-http-r03` (o con la fecha del día). Traer la evidencia a `scans/evidencia/` y agregar los reportes a `parser/reportes.csv`.
 4. **Integración:**
