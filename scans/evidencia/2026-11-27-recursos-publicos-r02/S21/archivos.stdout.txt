@@ -1,0 +1,3 @@
+54d66692761bd895f05edca99b81857ff4fc9b32774ef2558eb06c1bf21c7222  /usr/share/nginx/html/index.html
+AUSENTE /usr/share/nginx/html/README.md
+AUSENTE /usr/share/nginx/html/no-existe-sor2.md

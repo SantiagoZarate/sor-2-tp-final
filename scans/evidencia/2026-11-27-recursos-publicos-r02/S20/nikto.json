@@ -1,0 +1,19 @@
+[
+   {
+      "end_time" : "2026-11-26 21:15:09 -0500",
+      "host" : "127.0.0.1",
+      "ip" : "127.0.0.1",
+      "port" : 18100,
+      "server_banner" : null,
+      "start_time" : "2026-11-26 21:15:09 -0500",
+      "vulnerabilities" : [
+         {
+            "id" : "007302",
+            "method" : "GET",
+            "msg" : "Readme Found.",
+            "references" : "",
+            "url" : "/README.md"
+         }
+      ]
+   }
+]

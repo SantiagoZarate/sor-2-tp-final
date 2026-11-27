@@ -1,0 +1,6 @@
+nginx:1.30.7-alpine
+nginx:1.30.7-alpine
+nginx:1.30.7-alpine
+httpd:2.4.71-alpine
+httpd:2.4.71-alpine
+httpd:2.4.71-alpine

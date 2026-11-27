@@ -1,0 +1,16 @@
+s24-apache-fallback-1  | 2026-11-27T02:15:08.819759637Z [Fri Nov 27 02:15:08.819574 2026] [mpm_event:notice] [pid 1:tid 1] AH00489: Apache/2.4.71 (Unix) configured -- resuming normal operations
+s24-apache-fallback-1  | 2026-11-27T02:15:08.819955015Z [Fri Nov 27 02:15:08.819604 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'httpd -D FOREGROUND -c Include conf/extra/sor2-registro.conf -c Include conf/extra/sor2-recurso.conf'
+s24-apache-fallback-1  | 2026-11-27T02:15:10.738405420Z 172.23.0.1 - - [27/Nov/2026:02:15:10 +0000] "GET /README.md HTTP/1.1" 200 235
+s24-apache-fallback-1  | 2026-11-27T02:15:10.738415045Z 172.23.0.1 "GET /README.md HTTP/1.1" 200 235 host="127.0.0.1:18104" agente="SOR2-Control-recursos" archivo="/usr/local/apache2/htdocs/index.html"
+s24-apache-fallback-1  | 2026-11-27T02:15:10.741554259Z 172.23.0.1 - - [27/Nov/2026:02:15:10 +0000] "GET / HTTP/1.1" 200 235
+s24-apache-fallback-1  | 2026-11-27T02:15:10.741561051Z 172.23.0.1 "GET / HTTP/1.1" 200 235 host="127.0.0.1:18104" agente="SOR2-Control-recursos" archivo="/usr/local/apache2/htdocs/index.html"
+s24-apache-fallback-1  | 2026-11-27T02:15:10.745056646Z 172.23.0.1 - - [27/Nov/2026:02:15:10 +0000] "GET /no-existe-sor2.md HTTP/1.1" 200 235
+s24-apache-fallback-1  | 2026-11-27T02:15:10.745061271Z 172.23.0.1 "GET /no-existe-sor2.md HTTP/1.1" 200 235 host="127.0.0.1:18104" agente="SOR2-Control-recursos" archivo="/usr/local/apache2/htdocs/index.html"
+s24-apache-fallback-1  | 2026-11-27T02:15:10.782370880Z 172.23.0.1 - - [27/Nov/2026:02:15:10 +0000] "GET / HTTP/1.1" 200 235
+s24-apache-fallback-1  | 2026-11-27T02:15:10.782381755Z 172.23.0.1 "GET / HTTP/1.1" 200 235 host="127.0.0.1:18104" agente="SOR2-Nikto-recursos" archivo="/usr/local/apache2/htdocs/index.html"
+s24-apache-fallback-1  | 2026-11-27T02:15:10.783342811Z 172.23.0.1 - - [27/Nov/2026:02:15:10 +0000] "GET / HTTP/1.1" 200 235
+s24-apache-fallback-1  | 2026-11-27T02:15:10.783345311Z 172.23.0.1 "GET / HTTP/1.1" 200 235 host="127.0.0.1:18104" agente="SOR2-Nikto-recursos" archivo="/usr/local/apache2/htdocs/index.html"
+s24-apache-fallback-1  | 2026-11-27T02:15:10.784040364Z 172.23.0.1 - - [27/Nov/2026:02:15:10 +0000] "GET /README.md HTTP/1.1" 200 235
+s24-apache-fallback-1  | 2026-11-27T02:15:10.784045739Z 172.23.0.1 "GET /README.md HTTP/1.1" 200 235 host="127.0.0.1:18104" agente="SOR2-Nikto-recursos" archivo="/usr/local/apache2/htdocs/index.html"
+s24-apache-fallback-1  | 2026-11-27T02:15:10.784547538Z 172.23.0.1 - - [27/Nov/2026:02:15:10 +0000] "GET /mwUUGo0A.md HTTP/1.1" 200 235
+s24-apache-fallback-1  | 2026-11-27T02:15:10.784549788Z 172.23.0.1 "GET /mwUUGo0A.md HTTP/1.1" 200 235 host="127.0.0.1:18104" agente="SOR2-Nikto-recursos" archivo="/usr/local/apache2/htdocs/index.html"

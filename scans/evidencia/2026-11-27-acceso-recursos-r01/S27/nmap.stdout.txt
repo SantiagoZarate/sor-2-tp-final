@@ -1,0 +1,11 @@
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-11-26 21:37 EST
+Nmap scan report for 127.0.0.1
+Host is up (0.000044s latency).
+
+PORT      STATE SERVICE
+18107/tcp open  unknown
+| http-auth: 
+| HTTP/1.1 401 Unauthorized\x0D
+|_  Basic realm=Documento del laboratorio
+
+Nmap done: 1 IP address (1 host up) scanned in 0.03 seconds

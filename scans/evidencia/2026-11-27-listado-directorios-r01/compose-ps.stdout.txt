@@ -1,0 +1,7 @@
+NAME                                                               IMAGE                       COMMAND                  SERVICE                  CREATED        STATUS                  PORTS
+sor2-2026-11-27-listado-directorios-r01-s14-nginx-listado-1        nginx:1.30.7-alpine         "/docker-entrypoint.…"   s14-nginx-listado        1 second ago   Up Less than a second   127.0.0.1:18094->80/tcp
+sor2-2026-11-27-listado-directorios-r01-s15-nginx-sin-listado-1    nginx:1.30.7-alpine         "/docker-entrypoint.…"   s15-nginx-sin-listado    1 second ago   Up Less than a second   127.0.0.1:18095->80/tcp
+sor2-2026-11-27-listado-directorios-r01-s16-apache-listado-1       httpd:2.4.71-alpine         "httpd-foreground -c…"   s16-apache-listado       1 second ago   Up Less than a second   127.0.0.1:18096->80/tcp
+sor2-2026-11-27-listado-directorios-r01-s17-apache-sin-listado-1   httpd:2.4.71-alpine         "httpd-foreground -c…"   s17-apache-sin-listado   1 second ago   Up Less than a second   127.0.0.1:18097->80/tcp
+sor2-2026-11-27-listado-directorios-r01-s18-python-listado-1       python:3.13-slim-bookworm   "python -B -m http.s…"   s18-python-listado       1 second ago   Up Less than a second   127.0.0.1:18098->8080/tcp
+sor2-2026-11-27-listado-directorios-r01-s19-python-portada-1       python:3.13-slim-bookworm   "python -B -m http.s…"   s19-python-portada       1 second ago   Up 1 second             127.0.0.1:18099->8080/tcp

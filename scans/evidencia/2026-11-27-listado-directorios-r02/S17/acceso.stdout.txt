@@ -1,0 +1,10 @@
+s17-apache-sin-listado-1  | 2026-11-27T01:52:53.753753412Z AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.23.0.5. Set the 'ServerName' directive globally to suppress this message
+s17-apache-sin-listado-1  | 2026-11-27T01:52:53.753762826Z AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.23.0.5. Set the 'ServerName' directive globally to suppress this message
+s17-apache-sin-listado-1  | 2026-11-27T01:52:53.753764159Z [Fri Nov 27 01:52:53.753709 2026] [mpm_event:notice] [pid 1:tid 1] AH00489: Apache/2.4.71 (Unix) configured -- resuming normal operations
+s17-apache-sin-listado-1  | 2026-11-27T01:52:53.753764950Z [Fri Nov 27 01:52:53.753724 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'httpd -D FOREGROUND -c Include conf/extra/sor2-listado.conf'
+s17-apache-sin-listado-1  | 2026-11-27T01:52:55.478911765Z [Fri Nov 27 01:52:55.478858 2026] [autoindex:error] [pid 9:tid 13] [client 172.23.0.1:51356] AH01276: Cannot serve directory /usr/local/apache2/htdocs/docs/: No matching DirectoryIndex (index.html) found, and server-generated directory index forbidden by Options directive
+s17-apache-sin-listado-1  | 2026-11-27T01:52:55.478937924Z 172.23.0.1 - - [27/Nov/2026:01:52:55 +0000] "GET /docs/ HTTP/1.1" 403 239
+s17-apache-sin-listado-1  | 2026-11-27T01:52:55.516131322Z 172.23.0.1 - - [27/Nov/2026:01:52:55 +0000] "GET / HTTP/1.1" 200 191
+s17-apache-sin-listado-1  | 2026-11-27T01:52:55.516993532Z 172.23.0.1 - - [27/Nov/2026:01:52:55 +0000] "GET / HTTP/1.1" 200 191
+s17-apache-sin-listado-1  | 2026-11-27T01:52:55.517582280Z [Fri Nov 27 01:52:55.517493 2026] [autoindex:error] [pid 10:tid 27] [client 172.23.0.1:51360] AH01276: Cannot serve directory /usr/local/apache2/htdocs/docs/: No matching DirectoryIndex (index.html) found, and server-generated directory index forbidden by Options directive
+s17-apache-sin-listado-1  | 2026-11-27T01:52:55.517588820Z 172.23.0.1 - - [27/Nov/2026:01:52:55 +0000] "GET /docs/ HTTP/1.1" 403 239

@@ -1,0 +1,4 @@
+Included configuration files:
+  (*) /usr/local/apache2/conf/httpd.conf
+    (1) /usr/local/apache2/conf/extra/sor2-registro.conf
+    (2) /usr/local/apache2/conf/extra/sor2-recurso.conf

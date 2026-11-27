@@ -1,0 +1,19 @@
+s14-nginx-listado-1  | 2026-11-27T01:52:01.988144071Z /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+s14-nginx-listado-1  | 2026-11-27T01:52:01.988157116Z /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+s14-nginx-listado-1  | 2026-11-27T01:52:01.989047309Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+s14-nginx-listado-1  | 2026-11-27T01:52:01.989972929Z 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+s14-nginx-listado-1  | 2026-11-27T01:52:01.990041197Z /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+s14-nginx-listado-1  | 2026-11-27T01:52:01.990343319Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+s14-nginx-listado-1  | 2026-11-27T01:52:01.991375133Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+s14-nginx-listado-1  | 2026-11-27T01:52:01.991957245Z /docker-entrypoint.sh: Configuration complete; ready for start up
+s14-nginx-listado-1  | 2026-11-27T01:52:02.007016769Z 2026/11/27 01:52:02 [notice] 1#1: using the "epoll" event method
+s14-nginx-listado-1  | 2026-11-27T01:52:02.007028022Z 2026/11/27 01:52:02 [notice] 1#1: nginx/1.30.7
+s14-nginx-listado-1  | 2026-11-27T01:52:02.007028981Z 2026/11/27 01:52:02 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+s14-nginx-listado-1  | 2026-11-27T01:52:02.007029648Z 2026/11/27 01:52:02 [notice] 1#1: OS: Linux 6.12.113+deb13-arm64
+s14-nginx-listado-1  | 2026-11-27T01:52:02.007030231Z 2026/11/27 01:52:02 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:524288
+s14-nginx-listado-1  | 2026-11-27T01:52:02.007055321Z 2026/11/27 01:52:02 [notice] 1#1: start worker processes
+s14-nginx-listado-1  | 2026-11-27T01:52:02.007056780Z 2026/11/27 01:52:02 [notice] 1#1: start worker process 21
+s14-nginx-listado-1  | 2026-11-27T01:52:02.007139719Z 2026/11/27 01:52:02 [notice] 1#1: start worker process 22
+s14-nginx-listado-1  | 2026-11-27T01:52:02.007149179Z 2026/11/27 01:52:02 [notice] 1#1: start worker process 23
+s14-nginx-listado-1  | 2026-11-27T01:52:02.007182938Z 2026/11/27 01:52:02 [notice] 1#1: start worker process 24
+s14-nginx-listado-1  | 2026-11-27T01:52:03.152930781Z 172.23.0.1 - - [27/Nov/2026:01:52:03 +0000] "GET /docs/ HTTP/1.1" 200 395 "-" "SOR2-Control-listado" "-"

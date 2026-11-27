@@ -1,0 +1,55 @@
+name: sor2-acceso-recursos
+
+x-nginx: &nginx
+  image: nginx:1.30.7-alpine
+  read_only: true
+  tmpfs:
+    - /var/cache/nginx
+    - /var/run
+
+x-montajes:
+  config: &config
+    type: bind
+    source: ./nginx/default.conf
+    target: /etc/nginx/conf.d/default.conf
+    read_only: true
+    bind:
+      create_host_path: false
+  sitio: &sitio
+    type: bind
+    source: ./sitio
+    target: /srv/recursos
+    read_only: true
+    bind:
+      create_host_path: false
+  variante: &variante
+    type: bind
+    target: /etc/nginx/sor2-acceso.conf
+    read_only: true
+    bind:
+      create_host_path: false
+
+services:
+  s26-recurso-publico:
+    <<: *nginx
+    ports: ["127.0.0.1:18106:80"]
+    volumes:
+      - *config
+      - *sitio
+      - <<: *variante
+        source: ./nginx/publico.conf
+
+  s27-recurso-protegido:
+    <<: *nginx
+    ports: ["127.0.0.1:18107:80"]
+    volumes:
+      - *config
+      - *sitio
+      - <<: *variante
+        source: ./nginx/protegido.conf
+      - type: bind
+        source: "${SOR2_ACCESO_HTPASSWD:?usar scans/controlar-acceso-recursos.sh}"
+        target: /etc/nginx/usuarios.htpasswd
+        read_only: true
+        bind:
+          create_host_path: false

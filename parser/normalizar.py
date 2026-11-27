@@ -103,11 +103,18 @@ def normalizar_nikto(archivo, base, servicio_contexto=""):
             if not isinstance(aviso, dict) or not isinstance(aviso.get("msg"), str) or not aviso["msg"]:
                 raise ValueError(f"aviso sin mensaje en /{i}/vulnerabilities/{j}")
             cabecera = CABECERA_NIKTO.fullmatch(aviso["msg"])
-            detalle = {"cabecera": cabecera[1].lower()} if cabecera else {}
+            categoria, tipo, detalle = "sin_clasificar", "aviso_nikto", {}
+            if cabecera:
+                categoria, tipo = "cabeceras_http", "ausencia_cabecera"
+                detalle = {"cabecera": cabecera[1].lower()}
+            elif aviso.get("id") == "003012" and aviso["msg"] == "Directory indexing found.":
+                categoria, tipo = "listado_directorios", "listado_directorio"
+            elif aviso.get("id") == "007302" and aviso["msg"] == "Readme Found.":
+                categoria, tipo = "identificacion_recurso_http", "recurso_publico_reportado"
             yield {
                 **base, **contexto, **detalle,
-                "categoria": "cabeceras_http" if cabecera else "sin_clasificar",
-                "tipo_observacion": "ausencia_cabecera" if cabecera else "aviso_nikto",
+                "categoria": categoria,
+                "tipo_observacion": tipo,
                 "afirmacion": {"campo": "msg", "valor": aviso["msg"]},
                 "ubicacion": f"/{i}/vulnerabilities/{j}/msg",
                 "evidencia": {**presentes(objetivo, "ip", "host", "server_banner"),

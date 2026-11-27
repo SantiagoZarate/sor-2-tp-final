@@ -23,6 +23,12 @@ Empezar por una familia de avisos web de **Nikto** que pueda verificarse con obs
 
 La matriz está lista para revisar cuando cada fila candidata permite distinguir un aviso literal de una inferencia y especifica qué evidencia comparable podría confirmarlo o refutarlo. Los casos de la matriz son **propuestas**, no etiquetas ni resultados de adquisición.
 
+La [matriz y el catálogo de la primera tanda](escenarios-ampliacion-dataset.md) aplican estos criterios al listado de directorios. También dejan definidas las alternativas de cookies e identificación de Nmap para una tanda posterior.
+
+La [segunda tanda](escenarios-recursos-publicos.md) prueba identificación de recursos públicos: un README real frente a respuestas `200` genéricas y `404` en dos servidores.
+
+La [tanda de acceso y HTTPS](escenarios-acceso-y-tls.md) prepara el mismo recurso con y sin autenticación y reutiliza los dos perfiles TLS ya controlados con OpenSSL.
+
 ## Qué hacer después del piloto
 
 1. Con el diseño revisado, adquirir solo en el laboratorio autorizado y conservar comandos, reportes y controles según [`AGENTS.md`](../AGENTS.md). Registrar los avisos reales, no los esperados.

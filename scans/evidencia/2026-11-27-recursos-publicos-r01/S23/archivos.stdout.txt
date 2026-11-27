@@ -1,0 +1,3 @@
+0782dc2aaa7aa80a35918b37ced739b3ab7233d27cafb8339e73b7d0e1d4df95  /usr/local/apache2/htdocs/index.html
+7ba98593e311b1182e542d117d07cf4c9f9580f7a025f236e0d8fb9a7c7884e3  /usr/local/apache2/htdocs/README.md
+AUSENTE /usr/local/apache2/htdocs/no-existe-sor2.md

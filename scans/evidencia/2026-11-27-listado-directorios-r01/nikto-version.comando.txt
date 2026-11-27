@@ -1,0 +1,3 @@
+utc=2026-11-27T01:51:48Z
+cwd=/home/santiago/sor2-listado.xkK4lZsm
+comando: perl /home/santiago/.local/share/nikto-2.6.1/program/nikto.pl -config /tmp/tmp.tvVtnsHih7/nikto.conf -nocheck -Version

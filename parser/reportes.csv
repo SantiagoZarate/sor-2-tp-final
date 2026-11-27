@@ -10,3 +10,15 @@ corrida,escenario,herramienta,reporte,servicio_contexto
 2026-11-21-http-con-proxy,S11,nmap,scans/evidencia/2026-11-21-http-con-proxy/S11/nmap.xml,
 2026-11-21-http-con-proxy,S12,nmap,scans/evidencia/2026-11-21-http-con-proxy/S12/nmap.xml,
 2026-11-21-s13-r02,S13,nmap,scans/evidencia/2026-11-21-s13-r02/S13/externa/nmap.xml,
+2026-11-27-listado-directorios-r02,S14,nikto,scans/evidencia/2026-11-27-listado-directorios-r02/S14/nikto.json,http
+2026-11-27-listado-directorios-r02,S15,nikto,scans/evidencia/2026-11-27-listado-directorios-r02/S15/nikto.json,http
+2026-11-27-listado-directorios-r02,S16,nikto,scans/evidencia/2026-11-27-listado-directorios-r02/S16/nikto.json,http
+2026-11-27-listado-directorios-r02,S17,nikto,scans/evidencia/2026-11-27-listado-directorios-r02/S17/nikto.json,http
+2026-11-27-listado-directorios-r02,S18,nikto,scans/evidencia/2026-11-27-listado-directorios-r02/S18/nikto.json,http
+2026-11-27-listado-directorios-r02,S19,nikto,scans/evidencia/2026-11-27-listado-directorios-r02/S19/nikto.json,http
+2026-11-27-recursos-publicos-r02,S20,nikto,scans/evidencia/2026-11-27-recursos-publicos-r02/S20/nikto.json,http
+2026-11-27-recursos-publicos-r02,S21,nikto,scans/evidencia/2026-11-27-recursos-publicos-r02/S21/nikto.json,http
+2026-11-27-recursos-publicos-r02,S22,nikto,scans/evidencia/2026-11-27-recursos-publicos-r02/S22/nikto.json,http
+2026-11-27-recursos-publicos-r02,S23,nikto,scans/evidencia/2026-11-27-recursos-publicos-r02/S23/nikto.json,http
+2026-11-27-recursos-publicos-r02,S24,nikto,scans/evidencia/2026-11-27-recursos-publicos-r02/S24/nikto.json,http
+2026-11-27-recursos-publicos-r02,S25,nikto,scans/evidencia/2026-11-27-recursos-publicos-r02/S25/nikto.json,http

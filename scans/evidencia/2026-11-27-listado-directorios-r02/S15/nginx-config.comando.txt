@@ -1,0 +1,3 @@
+utc=2026-11-27T01:52:54Z
+cwd=/home/santiago/sor2-listado.xkK4lZsm
+comando: docker compose -p sor2-2026-11-27-listado-directorios-r02 -f lab/listado-directorios/compose.yaml exec -T s15-nginx-sin-listado nginx -T

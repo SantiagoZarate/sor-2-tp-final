@@ -1,0 +1,5 @@
+total 20
+drwxr-xr-x    1 root     root          4096 Nov 27 02:14 .
+drwxr-xr-x    1 www-data www-data      4096 Nov 11 22:53 ..
+-rw-r--r--    1 1000     1000           155 Nov 27 02:12 README.md
+-rw-r--r--    1 1000     1000           235 Nov 27 02:12 index.html

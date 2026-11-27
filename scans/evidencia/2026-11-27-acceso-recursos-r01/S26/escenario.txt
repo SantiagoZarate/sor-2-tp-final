@@ -1,0 +1,2 @@
+servicio=s26-recurso-publico
+peticion=GET http://127.0.0.1:18106/README.md

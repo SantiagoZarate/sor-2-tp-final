@@ -1,0 +1,4 @@
+<Directory "/usr/local/apache2/htdocs/docs">
+    Options -Indexes
+    Require all granted
+</Directory>

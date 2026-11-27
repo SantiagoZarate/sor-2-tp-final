@@ -1,0 +1,21 @@
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.612095755Z /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.612105463Z /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.612437214Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.613013925Z 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.613066633Z /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.613156300Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.614135678Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.614684972Z /docker-entrypoint.sh: Configuration complete; ready for start up
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.616823437Z 2026/11/27 02:14:06 [notice] 1#1: using the "epoll" event method
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.616827104Z 2026/11/27 02:14:06 [notice] 1#1: nginx/1.30.7
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.616827895Z 2026/11/27 02:14:06 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.616828604Z 2026/11/27 02:14:06 [notice] 1#1: OS: Linux 6.12.113+deb13-arm64
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.616829187Z 2026/11/27 02:14:06 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:524288
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.616831187Z 2026/11/27 02:14:06 [notice] 1#1: start worker processes
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.616878062Z 2026/11/27 02:14:06 [notice] 1#1: start worker process 21
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.617139146Z 2026/11/27 02:14:06 [notice] 1#1: start worker process 22
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.617141146Z 2026/11/27 02:14:06 [notice] 1#1: start worker process 23
+s21-nginx-fallback-1  | 2026-11-27T02:14:06.617141855Z 2026/11/27 02:14:06 [notice] 1#1: start worker process 24
+s21-nginx-fallback-1  | 2026-11-27T02:14:07.925299797Z 172.23.0.1 "GET /README.md HTTP/1.1" 200 233 host="127.0.0.1:18101" agente="SOR2-Control-recursos" archivo="/usr/share/nginx/html/index.html"
+s21-nginx-fallback-1  | 2026-11-27T02:14:07.928654059Z 172.23.0.1 "GET / HTTP/1.1" 200 233 host="127.0.0.1:18101" agente="SOR2-Control-recursos" archivo="/usr/share/nginx/html/index.html"
+s21-nginx-fallback-1  | 2026-11-27T02:14:07.931538319Z 172.23.0.1 "GET /no-existe-sor2.md HTTP/1.1" 200 233 host="127.0.0.1:18101" agente="SOR2-Control-recursos" archivo="/usr/share/nginx/html/index.html"

@@ -1,0 +1,104 @@
+name: sor2-2026-11-27-acceso-recursos-r01
+services:
+  s26-recurso-publico:
+    image: nginx:1.30.7-alpine
+    networks:
+      default: null
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-acceso.JbQF5CbF/lab/acceso-recursos/nginx/default.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-acceso.JbQF5CbF/lab/acceso-recursos/sitio
+        target: /srv/recursos
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-acceso.JbQF5CbF/lab/acceso-recursos/nginx/publico.conf
+        target: /etc/nginx/sor2-acceso.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18106"
+        protocol: tcp
+  s27-recurso-protegido:
+    image: nginx:1.30.7-alpine
+    networks:
+      default: null
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-acceso.JbQF5CbF/lab/acceso-recursos/nginx/default.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-acceso.JbQF5CbF/lab/acceso-recursos/sitio
+        target: /srv/recursos
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-acceso.JbQF5CbF/lab/acceso-recursos/nginx/protegido.conf
+        target: /etc/nginx/sor2-acceso.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /tmp/tmp.su0IUer9dA/usuarios.htpasswd
+        target: /etc/nginx/usuarios.htpasswd
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18107"
+        protocol: tcp
+networks:
+  default:
+    name: sor2-2026-11-27-acceso-recursos-r01_default
+x-montajes:
+  config:
+    bind:
+      create_host_path: false
+    read_only: true
+    source: ./nginx/default.conf
+    target: /etc/nginx/conf.d/default.conf
+    type: bind
+  sitio:
+    bind:
+      create_host_path: false
+    read_only: true
+    source: ./sitio
+    target: /srv/recursos
+    type: bind
+  variante:
+    bind:
+      create_host_path: false
+    read_only: true
+    target: /etc/nginx/sor2-acceso.conf
+    type: bind
+x-nginx:
+  image: nginx:1.30.7-alpine
+  read_only: true
+  tmpfs:
+    - /var/cache/nginx
+    - /var/run

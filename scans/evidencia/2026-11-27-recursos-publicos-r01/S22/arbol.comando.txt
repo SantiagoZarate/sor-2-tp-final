@@ -1,0 +1,3 @@
+utc=2026-11-27T02:14:08Z
+cwd=/home/santiago/sor2-recursos.l2GUwGMm
+comando: docker compose -p sor2-2026-11-27-recursos-publicos-r01 -f lab/recursos-publicos/compose.yaml exec -T s22-nginx-404 ls -la /usr/share/nginx/html

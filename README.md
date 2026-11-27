@@ -10,7 +10,7 @@ Las etiquetas de referencia son **SUSTENTADO**, **DESCARTADO** e **INDETERMINADO
 
 ## Estado
 
-La Fase 1 cuenta con un [catálogo de seis escenarios Nginx](docs/escenarios-nginx.md) reproducibles con Docker Compose, una [primera auditoría HTTP propia](results/2026-11-21-cabeceras.md) y una [corrida de Nikto limitada a la comprobación de cabeceras en `GET /`](results/2026-11-21-nikto-cabeceras.md). La normalización y la comparación B0/B1 ya se reproducen con los reportes archivados. El próximo paso es preparar la [tanda piloto para ampliar el dataset](docs/plan-ampliacion-dataset.md); M1 todavía no se implementó.
+La Fase 1 cuenta con un [catálogo de seis escenarios Nginx](docs/escenarios-nginx.md) reproducibles con Docker Compose, una [primera auditoría HTTP propia](results/2026-11-21-cabeceras.md) y una [corrida de Nikto limitada a la comprobación de cabeceras en `GET /`](results/2026-11-21-nikto-cabeceras.md). La normalización y la comparación B0/B1 ya se reproducen con los reportes archivados. Los pilotos de [listado de directorios](results/2026-11-27-listado-directorios.md) e [identificación de recursos públicos](results/2026-11-27-recursos-publicos.md) aportaron cinco avisos sustentados. El [plan de ampliación](docs/plan-ampliacion-dataset.md) sigue abierto: aún faltan avisos refutados para evaluar M1.
 
 Las pruebas manuales y los conceptos que vamos aprendiendo están en las [notas de laboratorio](docs/apuntes/00-index.md).
 

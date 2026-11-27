@@ -1,0 +1,276 @@
+name: sor2-2026-11-27-recursos-publicos-r01
+services:
+  s20-nginx-readme:
+    image: nginx:1.30.7-alpine
+    networks:
+      default: null
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/nginx/default.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/nginx/index.html
+        target: /usr/share/nginx/html/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/nginx/fallback.conf
+        target: /etc/nginx/sor2-recurso.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/nginx/README.md
+        target: /usr/share/nginx/html/README.md
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18100"
+        protocol: tcp
+  s21-nginx-fallback:
+    image: nginx:1.30.7-alpine
+    networks:
+      default: null
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/nginx/default.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/nginx/index.html
+        target: /usr/share/nginx/html/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/nginx/fallback.conf
+        target: /etc/nginx/sor2-recurso.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18101"
+        protocol: tcp
+  s22-nginx-404:
+    image: nginx:1.30.7-alpine
+    networks:
+      default: null
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/nginx/default.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/nginx/index.html
+        target: /usr/share/nginx/html/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/nginx/estricto.conf
+        target: /etc/nginx/sor2-recurso.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18102"
+        protocol: tcp
+  s23-apache-readme:
+    command:
+      - httpd-foreground
+      - -c
+      - Include conf/extra/sor2-registro.conf
+      - -c
+      - Include conf/extra/sor2-recurso.conf
+    image: httpd:2.4.71-alpine
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/apache/registro.conf
+        target: /usr/local/apache2/conf/extra/sor2-registro.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/apache/index.html
+        target: /usr/local/apache2/htdocs/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/apache/fallback.conf
+        target: /usr/local/apache2/conf/extra/sor2-recurso.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/apache/README.md
+        target: /usr/local/apache2/htdocs/README.md
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18103"
+        protocol: tcp
+  s24-apache-fallback:
+    command:
+      - httpd-foreground
+      - -c
+      - Include conf/extra/sor2-registro.conf
+      - -c
+      - Include conf/extra/sor2-recurso.conf
+    image: httpd:2.4.71-alpine
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/apache/registro.conf
+        target: /usr/local/apache2/conf/extra/sor2-registro.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/apache/index.html
+        target: /usr/local/apache2/htdocs/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/apache/fallback.conf
+        target: /usr/local/apache2/conf/extra/sor2-recurso.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18104"
+        protocol: tcp
+  s25-apache-404:
+    command:
+      - httpd-foreground
+      - -c
+      - Include conf/extra/sor2-registro.conf
+      - -c
+      - Include conf/extra/sor2-recurso.conf
+    image: httpd:2.4.71-alpine
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/apache/registro.conf
+        target: /usr/local/apache2/conf/extra/sor2-registro.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/apache/index.html
+        target: /usr/local/apache2/htdocs/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-recursos.l2GUwGMm/lab/recursos-publicos/apache/estricto.conf
+        target: /usr/local/apache2/conf/extra/sor2-recurso.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18105"
+        protocol: tcp
+networks:
+  default:
+    name: sor2-2026-11-27-recursos-publicos-r01_default
+x-apache:
+  command:
+    - httpd-foreground
+    - -c
+    - Include conf/extra/sor2-registro.conf
+    - -c
+    - Include conf/extra/sor2-recurso.conf
+  image: httpd:2.4.71-alpine
+x-montajes:
+  apache-portada:
+    bind:
+      create_host_path: false
+    read_only: true
+    source: ./apache/index.html
+    target: /usr/local/apache2/htdocs/index.html
+    type: bind
+  apache-registro:
+    bind:
+      create_host_path: false
+    read_only: true
+    source: ./apache/registro.conf
+    target: /usr/local/apache2/conf/extra/sor2-registro.conf
+    type: bind
+  apache-variante:
+    bind:
+      create_host_path: false
+    read_only: true
+    target: /usr/local/apache2/conf/extra/sor2-recurso.conf
+    type: bind
+  nginx-config:
+    bind:
+      create_host_path: false
+    read_only: true
+    source: ./nginx/default.conf
+    target: /etc/nginx/conf.d/default.conf
+    type: bind
+  nginx-portada:
+    bind:
+      create_host_path: false
+    read_only: true
+    source: ./nginx/index.html
+    target: /usr/share/nginx/html/index.html
+    type: bind
+  nginx-variante:
+    bind:
+      create_host_path: false
+    read_only: true
+    target: /etc/nginx/sor2-recurso.conf
+    type: bind
+x-nginx:
+  image: nginx:1.30.7-alpine
+  read_only: true
+  tmpfs:
+    - /var/cache/nginx
+    - /var/run

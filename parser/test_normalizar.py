@@ -39,9 +39,31 @@ class ReportesReales(unittest.TestCase):
         self.assertEqual({f["afirmacion"]["valor"] for f in filas}, {"Apache httpd", "2.4.71"})
         self.assertTrue(all("etiqueta" not in f for f in filas))
 
+    def test_listado_de_directorios_y_controles_sin_aviso(self):
+        for escenario in ("S14", "S16", "S18"):
+            with self.subTest(escenario=escenario):
+                fila, = normalizar(escenario=escenario)
+                self.assertEqual(fila["tipo_observacion"], "listado_directorio")
+                self.assertEqual(fila["afirmacion"]["valor"], "Directory indexing found.")
+                self.assertEqual(fila["evidencia"]["aviso"]["url"], "/docs/")
+        for escenario in ("S15", "S17", "S19"):
+            with self.subTest(escenario=escenario):
+                self.assertEqual(normalizar(escenario=escenario), [])
+
+    def test_recursos_publicos_y_controles_sin_aviso(self):
+        for escenario in ("S20", "S23"):
+            with self.subTest(escenario=escenario):
+                fila, = normalizar(escenario=escenario)
+                self.assertEqual(fila["tipo_observacion"], "recurso_publico_reportado")
+                self.assertEqual(fila["afirmacion"]["valor"], "Readme Found.")
+                self.assertEqual(fila["evidencia"]["aviso"]["url"], "/README.md")
+        for escenario in ("S21", "S22", "S24", "S25"):
+            with self.subTest(escenario=escenario):
+                self.assertEqual(normalizar(escenario=escenario), [])
+
     def test_manifiesto_trazabilidad(self):
         filas = normalizar()
-        self.assertEqual(len(filas), 24)
+        self.assertEqual(len(filas), 29)
         self.assertEqual(len({(f["reporte"], f["ubicacion"]) for f in filas}), len(filas))
         for fila in filas:
             with self.subTest(escenario=fila["escenario"], ubicacion=fila["ubicacion"]):

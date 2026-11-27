@@ -1,0 +1,114 @@
+name: sor2-listado-directorios
+
+x-nginx: &nginx
+  image: nginx:1.30.7-alpine
+  read_only: true
+  tmpfs:
+    - /var/cache/nginx
+    - /var/run
+
+x-apache: &apache
+  image: httpd:2.4.71-alpine
+  command: ["httpd-foreground", "-c", "Include conf/extra/sor2-listado.conf"]
+
+x-python: &python
+  image: python:3.13-slim-bookworm
+  user: "65534:65534"
+  read_only: true
+  command: ["python", "-B", "-m", "http.server", "8080", "--directory", "/srv/sitio"]
+
+x-montajes:
+  nginx-configuracion: &nginx-configuracion
+    type: bind
+    source: ./nginx/default.conf
+    target: /etc/nginx/conf.d/default.conf
+    read_only: true
+    bind:
+      create_host_path: false
+  nginx-documentos: &nginx-documentos
+    type: bind
+    source: ./nginx/docs
+    target: /usr/share/nginx/html/docs
+    read_only: true
+    bind:
+      create_host_path: false
+  nginx-variante: &nginx-variante
+    type: bind
+    target: /etc/nginx/sor2-listado.conf
+    read_only: true
+    bind:
+      create_host_path: false
+  apache-documentos: &apache-documentos
+    type: bind
+    source: ./apache/docs
+    target: /usr/local/apache2/htdocs/docs
+    read_only: true
+    bind:
+      create_host_path: false
+  apache-variante: &apache-variante
+    type: bind
+    target: /usr/local/apache2/conf/extra/sor2-listado.conf
+    read_only: true
+    bind:
+      create_host_path: false
+  python-sitio: &python-sitio
+    type: bind
+    target: /srv/sitio
+    read_only: true
+    bind:
+      create_host_path: false
+
+services:
+  s14-nginx-listado:
+    <<: *nginx
+    ports:
+      - "127.0.0.1:18094:80"
+    volumes:
+      - *nginx-configuracion
+      - *nginx-documentos
+      - <<: *nginx-variante
+        source: ./nginx/listado.conf
+
+  s15-nginx-sin-listado:
+    <<: *nginx
+    ports:
+      - "127.0.0.1:18095:80"
+    volumes:
+      - *nginx-configuracion
+      - *nginx-documentos
+      - <<: *nginx-variante
+        source: ./nginx/sin-listado.conf
+
+  s16-apache-listado:
+    <<: *apache
+    ports:
+      - "127.0.0.1:18096:80"
+    volumes:
+      - *apache-documentos
+      - <<: *apache-variante
+        source: ./apache/listado.conf
+
+  s17-apache-sin-listado:
+    <<: *apache
+    ports:
+      - "127.0.0.1:18097:80"
+    volumes:
+      - *apache-documentos
+      - <<: *apache-variante
+        source: ./apache/sin-listado.conf
+
+  s18-python-listado:
+    <<: *python
+    ports:
+      - "127.0.0.1:18098:8080"
+    volumes:
+      - <<: *python-sitio
+        source: ./python/listado
+
+  s19-python-portada:
+    <<: *python
+    ports:
+      - "127.0.0.1:18099:8080"
+    volumes:
+      - <<: *python-sitio
+        source: ./python/portada

@@ -1,0 +1,3 @@
+utc=2026-11-27T01:51:48Z
+cwd=/home/santiago/sor2-listado.xkK4lZsm
+comando: sha256sum /home/santiago/.local/share/nikto-2.6.1/program/nikto.pl /home/santiago/.local/share/nikto-2.6.1/program/databases/db_tests /tmp/tmp.tvVtnsHih7/db/db_404_strings /tmp/tmp.tvVtnsHih7/db/db_headers_suggested /tmp/tmp.tvVtnsHih7/db/db_outdated /tmp/tmp.tvVtnsHih7/db/db_tests /tmp/tmp.tvVtnsHih7/db/db_useragents /tmp/tmp.tvVtnsHih7/db/db_variables /tmp/tmp.tvVtnsHih7/plugins/LW2.pm /tmp/tmp.tvVtnsHih7/plugins/nikto_core.plugin /tmp/tmp.tvVtnsHih7/plugins/nikto_report_json.plugin /tmp/tmp.tvVtnsHih7/plugins/nikto_tests.plugin

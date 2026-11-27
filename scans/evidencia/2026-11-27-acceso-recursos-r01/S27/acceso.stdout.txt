@@ -1,0 +1,21 @@
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.389312785Z /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.389319786Z /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.389488662Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.390102293Z 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.390185210Z /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.390232419Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.391326929Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.391728141Z /docker-entrypoint.sh: Configuration complete; ready for start up
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.393755952Z 2026/11/27 02:37:00 [notice] 1#1: using the "epoll" event method
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.393759535Z 2026/11/27 02:37:00 [notice] 1#1: nginx/1.30.7
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.393782285Z 2026/11/27 02:37:00 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.393784577Z 2026/11/27 02:37:00 [notice] 1#1: OS: Linux 6.12.113+deb13-arm64
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.393785452Z 2026/11/27 02:37:00 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:524288
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.393786077Z 2026/11/27 02:37:00 [notice] 1#1: start worker processes
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.393791494Z 2026/11/27 02:37:00 [notice] 1#1: start worker process 21
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.393863078Z 2026/11/27 02:37:00 [notice] 1#1: start worker process 22
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.393911370Z 2026/11/27 02:37:00 [notice] 1#1: start worker process 23
+s27-recurso-protegido-1  | 2026-11-27T02:37:00.393987996Z 2026/11/27 02:37:00 [notice] 1#1: start worker process 24
+s27-recurso-protegido-1  | 2026-11-27T02:37:01.354924147Z 172.23.0.1 "GET /README.md HTTP/1.1" 401 179 host="127.0.0.1:18107" agente="SOR2-Control-anonimo"
+s27-recurso-protegido-1  | 2026-11-27T02:37:01.359618774Z 172.23.0.1 "GET /README.md HTTP/1.1" 200 180 host="127.0.0.1:18107" agente="SOR2-Control-autenticado"
+s27-recurso-protegido-1  | 2026-11-27T02:37:01.394377308Z 172.23.0.1 "GET /README.md HTTP/1.1" 401 179 host="127.0.0.1:18107" agente="Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"

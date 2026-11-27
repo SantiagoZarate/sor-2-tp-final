@@ -1,0 +1,3 @@
+servicio=s16-apache-listado
+peticion=GET http://127.0.0.1:18096/docs/
+regla_nikto=003012
