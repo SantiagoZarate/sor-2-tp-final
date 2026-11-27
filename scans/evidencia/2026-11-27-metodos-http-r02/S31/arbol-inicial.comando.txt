@@ -1,0 +1,3 @@
+utc=2026-11-27T04:55:02Z
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: docker compose -p sor2-2026-11-27-metodos-http-r02 -f lab/metodos-http/compose.yaml exec -T s31-apache-solo-anuncio ls -lan /usr/local/apache2/htdocs

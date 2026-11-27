@@ -1,0 +1,3 @@
+utc=2026-11-27T04:54:28Z
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: curl --noproxy \* --silent --show-error --retry 2 --retry-connrefused --max-time 10 --user-agent SOR2-Control-metodos --dump-header - --output /home/santiago/sor2-r02.hNo3hTQh/scans/evidencia/2026-11-27-metodos-http-r02/S28/control-propfind.cuerpo --request PROPFIND --header Depth:\ 0 http://127.0.0.1:18128/

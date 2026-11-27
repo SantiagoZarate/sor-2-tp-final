@@ -16,8 +16,11 @@ from parser.normalizar import RAIZ, normalizar
 from verification.baselines import CONFIRMAR, REFUTAR, REVISAR, Decision, archivo, comando, leer
 
 FAMILIA = "Métodos HTTP"
-CORRIDA = "2026-11-26-metodos-http-r01"
-REFERENCIAS = f"data/{CORRIDA.removesuffix('-r01')}-referencias.csv"
+# r01: Docker Desktop sobre macOS; r02: réplica en la VM Debian del laboratorio. La unidad R5 no
+# incluye la corrida: r02 repite el mismo escenario y no agrega un grupo independiente.
+CORRIDAS = ("2026-11-26-metodos-http-r01", "2026-11-27-metodos-http-r02")
+# Un CSV por corrida, en el mismo orden que CORRIDAS (el de r01 conserva su nombre original).
+REFERENCIAS = ("data/2026-11-26-metodos-http-referencias.csv", "data/2026-11-27-metodos-http-r02-referencias.csv")
 ETIQUETAS = {"SUSTENTADO", "DESCARTADO", "INDETERMINADO"}
 COLUMNAS = (
     "clave", "corrida", "escenario", "grupo", "unidad", "tipo", "ligada_a", "herramienta", "id",
@@ -132,7 +135,7 @@ def argumentos_esperados(prefijo, carpeta, base, escenario):
 
 def respuesta_control(fila, prefijo):
     """(estado, cabeceras) del control curl archivado, o None si algo no tiene el formato esperado."""
-    if fila.get("corrida") != CORRIDA or fila.get("escenario") not in GRUPOS:
+    if fila.get("corrida") not in CORRIDAS or fila.get("escenario") not in GRUPOS:
         return None
     carpeta = directorio(fila)
     base = base_url(fila)
@@ -198,7 +201,7 @@ def metodos_allow(cabeceras):
 # ---------------------------------------------------------------- interfaz
 
 def de_la_corrida(observaciones):
-    return [o for o in observaciones if o.get("corrida") == CORRIDA]
+    return [o for o in observaciones if o.get("corrida") in CORRIDAS]
 
 
 def afirmaciones(observaciones):
@@ -331,8 +334,14 @@ def docroot_escribible(carpeta, grupo):
     if args[:2] == ["docker", "compose"] and args and args[-1].endswith(" /proc/mounts") \
             and leer(carpeta / "montajes.exit.txt").strip() == "0":
         montajes = leer(carpeta / "montajes.stdout.txt")
-    patron = rf"tmpfs {re.escape(DOCROOT[grupo])} tmpfs rw,.*uid={USUARIO[grupo]},gid={USUARIO[grupo]}( .*)?"
-    return any(re.fullmatch(patron, linea) for linea in montajes.splitlines())
+    # Se comparan opciones, no su orden: el kernel de la VM Debian (r02) agrega «inode64» al final.
+    requeridas = {"rw", f"uid={USUARIO[grupo]}", f"gid={USUARIO[grupo]}"}
+    for linea in montajes.splitlines():
+        campos = linea.split()
+        if len(campos) >= 4 and campos[:3] == ["tmpfs", DOCROOT[grupo], "tmpfs"] \
+                and campos[3].split(",")[0] == "rw" and requeridas <= set(campos[3].split(",")):
+            return True
+    return False
 
 
 def lineas_activas(texto):
@@ -449,7 +458,7 @@ def adjudicar(afirmacion):
     fila = afirmacion["fila"]
     id_nikto = fila["id_nikto"]
     carpeta = directorio(fila)
-    if fila.get("corrida") != CORRIDA or id_nikto not in ADJUDICADOS or fila["escenario"] not in GRUPOS:
+    if fila.get("corrida") not in CORRIDAS or id_nikto not in ADJUDICADOS or fila["escenario"] not in GRUPOS:
         return "INDETERMINADO", "La observación no pertenece a esta familia o corrida.", ()
     _, _, metodo = ADJUDICADOS[id_nikto]
     if id_nikto == "999990":
@@ -539,34 +548,46 @@ def filas_referencia(observaciones=None):
     return filas
 
 
-def escribir_referencias():
+def escribir_referencias(corridas=CORRIDAS):
+    """Reescribe el CSV de cada corrida pedida con sus propias filas."""
     filas = filas_referencia()
-    with (RAIZ / REFERENCIAS).open("w", encoding="utf-8", newline="") as salida:
-        escritor = csv.DictWriter(salida, fieldnames=COLUMNAS, lineterminator="\n")
-        escritor.writeheader()
-        escritor.writerows(filas)
-    return filas
+    destinos = dict(zip(CORRIDAS, REFERENCIAS))
+    escritas = []
+    for corrida in corridas:
+        propias = [f for f in filas if f["corrida"] == corrida]
+        with (RAIZ / destinos[corrida]).open("w", encoding="utf-8", newline="") as salida:
+            escritor = csv.DictWriter(salida, fieldnames=COLUMNAS, lineterminator="\n")
+            escritor.writeheader()
+            escritor.writerows(propias)
+        escritas += propias
+    return escritas
 
 
 def referencias():
-    with (RAIZ / REFERENCIAS).open(encoding="utf-8", newline="") as entrada:
-        indice = {}
-        for fila in csv.DictReader(entrada):
-            if fila["clave"] in indice:
-                raise ValueError(f"referencia duplicada: {fila['clave']}")
-            if fila["etiqueta"] not in ETIQUETAS:
-                raise ValueError(f"etiqueta de referencia no reconocida: {fila['clave']}")
-            indice[fila["clave"]] = fila
+    """Une los CSV de todas las corridas en {clave: fila}; cada fila debe estar en el CSV de su corrida."""
+    indice = {}
+    for corrida, ruta in zip(CORRIDAS, REFERENCIAS):
+        with (RAIZ / ruta).open(encoding="utf-8", newline="") as entrada:
+            for fila in csv.DictReader(entrada):
+                if fila["clave"] in indice:
+                    raise ValueError(f"referencia duplicada: {fila['clave']}")
+                if fila["corrida"] != corrida:
+                    raise ValueError(f"referencia en el CSV de otra corrida: {fila['clave']}")
+                if fila["etiqueta"] not in ETIQUETAS:
+                    raise ValueError(f"etiqueta de referencia no reconocida: {fila['clave']}")
+                indice[fila["clave"]] = fila
     return indice
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--referencias", action="store_true", help=f"reescribe {REFERENCIAS}")
+    cli.add_argument("--referencias", action="store_true", help=f"reescribe {', '.join(REFERENCIAS)}")
+    cli.add_argument("--corrida", choices=CORRIDAS, action="append",
+                     help="con --referencias, reescribe solo el CSV de esa corrida (repetible)")
     args = cli.parse_args()
     if args.referencias:
         try:
-            filas = escribir_referencias()
+            filas = escribir_referencias(tuple(args.corrida or CORRIDAS))
         except (OSError, ValueError) as error:
             sys.exit(str(error))
         for fila in filas:

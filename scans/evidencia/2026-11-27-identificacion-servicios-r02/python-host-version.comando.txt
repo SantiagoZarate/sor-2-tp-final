@@ -1,0 +1,3 @@
+utc=2026-11-27T04:56:45Z
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: python3 -VV

@@ -1,0 +1,3 @@
+utc=2026-11-27T04:54:47Z
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: sed -n /look\ for\ inode\ in\ etag\ header/\,/\^\ \ \ \ if\ \(defined\ \\\$response-\>\{.link.\}/p /home/santiago/.local/share/nikto-2.6.1/program/plugins/nikto_headers.plugin

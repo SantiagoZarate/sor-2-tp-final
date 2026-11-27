@@ -1,0 +1,21 @@
+escenario	id	method	url	msg
+S28	999990	OPTIONS	/	OPTIONS: Allowed HTTP Methods: GET, HEAD, OPTIONS, PUT, DELETE .
+S28	400001	GET	/	HTTP method ('Allow' Header): 'PUT' method could allow clients to save files on the web server.
+S28	400000	GET	/	HTTP method ('Allow' Header): 'DELETE' may allow clients to remove files on the web server.
+S28	999995	PUT	/nikto-test-ILFwOBB9.html	HTTP method 'PUT' allows clients to save files on the web server.
+S28	999994	DELETE	/nikto-test-ILFwOBB9.html	HTTP method 'DELETE' allows clients to delete files on the web server.
+S29	999990	OPTIONS	/	OPTIONS: Allowed HTTP Methods: GET, HEAD, OPTIONS, PUT, DELETE .
+S29	400001	GET	/	HTTP method ('Allow' Header): 'PUT' method could allow clients to save files on the web server.
+S29	400000	GET	/	HTTP method ('Allow' Header): 'DELETE' may allow clients to remove files on the web server.
+S30	999990	OPTIONS	/	OPTIONS: Allowed HTTP Methods: OPTIONS, GET, HEAD, POST, DELETE, TRACE, PROPFIND, PROPPATCH, COPY, MOVE, LOCK, UNLOCK .
+S30	400000	GET	/	HTTP method ('Allow' Header): 'DELETE' may allow clients to remove files on the web server.
+S30	400002	GET	/	HTTP method ('Allow' Header): 'MOVE' may allow clients to change file locations on the web server.
+S30	999977	OPTIONS	/	OPTIONS: WebDAV enabled (COPY LOCK PROPFIND PROPPATCH UNLOCK listed as allowed).
+S30	000434	TRACE	/	HTTP TRACE method is active and replies which suggests the host is vulnerable to XST.
+S30	999995	PUT	/nikto-test-qTKlpxKT.html	HTTP method 'PUT' allows clients to save files on the web server.
+S30	999994	DELETE	/nikto-test-qTKlpxKT.html	HTTP method 'DELETE' allows clients to delete files on the web server.
+S31	999990	OPTIONS	/	OPTIONS: Allowed HTTP Methods: OPTIONS, GET, HEAD, POST, DELETE, TRACE, PROPFIND, PROPPATCH, COPY, MOVE, LOCK, UNLOCK .
+S31	400000	GET	/	HTTP method ('Allow' Header): 'DELETE' may allow clients to remove files on the web server.
+S31	400002	GET	/	HTTP method ('Allow' Header): 'MOVE' may allow clients to change file locations on the web server.
+S31	999977	OPTIONS	/	OPTIONS: WebDAV enabled (COPY LOCK PROPFIND PROPPATCH UNLOCK listed as allowed).
+S31	000434	TRACE	/	HTTP TRACE method is active and replies which suggests the host is vulnerable to XST.

@@ -1,0 +1,54 @@
+[
+   {
+      "end_time" : "2026-11-26 23:54:49 -0500",
+      "host" : "127.0.0.1",
+      "ip" : "127.0.0.1",
+      "port" : 18132,
+      "server_banner" : null,
+      "start_time" : "2026-11-26 23:54:49 -0500",
+      "vulnerabilities" : [
+         {
+            "id" : "999984",
+            "method" : "GET",
+            "msg" : "Server may leak inodes via ETags, header found with file /, inode: 1576988, size: 250, mtime: Thu Nov 26 22:00:31 2026.",
+            "references" : "CVE-2003-1418",
+            "url" : "/"
+         },
+         {
+            "id" : "013587",
+            "method" : "GET",
+            "msg" : "Suggested security header missing: permissions-policy.",
+            "references" : "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy",
+            "url" : "/"
+         },
+         {
+            "id" : "013587",
+            "method" : "GET",
+            "msg" : "Suggested security header missing: content-security-policy.",
+            "references" : "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP",
+            "url" : "/"
+         },
+         {
+            "id" : "013587",
+            "method" : "GET",
+            "msg" : "Suggested security header missing: x-content-type-options.",
+            "references" : "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options",
+            "url" : "/"
+         },
+         {
+            "id" : "013587",
+            "method" : "GET",
+            "msg" : "Suggested security header missing: referrer-policy.",
+            "references" : "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy",
+            "url" : "/"
+         },
+         {
+            "id" : "013587",
+            "method" : "GET",
+            "msg" : "Suggested security header missing: strict-transport-security.",
+            "references" : "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security",
+            "url" : "/"
+         }
+      ]
+   }
+]

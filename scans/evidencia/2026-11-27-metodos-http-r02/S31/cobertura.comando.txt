@@ -1,0 +1,3 @@
+utc=2026-11-27T04:55:13Z
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: awk $'\n        index($0, "\\"OPTIONS / HTTP/1.1\\"") && index($0, "agente=\\"SOR2-Nikto-metodos\\"") { print; o++ }\n        index($0, "\\"PUT /nikto-test-") && index($0, "agente=\\"SOR2-Nikto-metodos\\"") { print; p++ }\n        index($0, "\\"OPTIONS / HTTP/1.1\\"") && index($0, "agente=\\"SOR2-Nmap-metodos\\"") { print; n++ }\n        END { if (!o || !p || !n) exit 1 }\n    ' /home/santiago/sor2-r02.hNo3hTQh/scans/evidencia/2026-11-27-metodos-http-r02/S31/acceso.stdout.txt

@@ -1,0 +1,7 @@
+HTTP/1.1 201 Created
+Date: Fri, 27 Nov 2026 04:55:01 GMT
+Server: Apache/2.4.71 (Unix)
+Location: http://127.0.0.1:18130/sor2-mover-S30.txt
+Content-Length: 232
+Content-Type: text/html; charset=ISO-8859-1
+

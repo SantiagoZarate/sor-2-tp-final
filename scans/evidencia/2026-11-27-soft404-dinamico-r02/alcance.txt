@@ -1,0 +1,10 @@
+nikto=/home/santiago/sor2-r02.hNo3hTQh/bin/nikto
+nikto_exec=/home/santiago/.local/share/nikto-2.6.1/program
+nikto_plugins=/home/santiago/.local/share/nikto-2.6.1/program/plugins
+nikto_templates=/home/santiago/.local/share/nikto-2.6.1/program/templates
+nikto_db=/home/santiago/.local/share/nikto-2.6.1/program/databases
+tuning=2
+plugins=tests;report_json
+platform=nix
+agente_nikto=SOR2-Nikto-soft404
+agente_control=SOR2-Control-soft404

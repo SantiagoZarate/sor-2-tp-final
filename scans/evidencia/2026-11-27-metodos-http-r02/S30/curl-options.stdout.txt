@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+Date: Fri, 27 Nov 2026 04:54:45 GMT
+Server: Apache/2.4.71 (Unix)
+DAV: 1,2
+DAV: <http://apache.org/dav/propset/fs/1>
+MS-Author-Via: DAV
+Allow: OPTIONS,GET,HEAD,POST,DELETE,TRACE,PROPFIND,PROPPATCH,COPY,MOVE,LOCK,UNLOCK
+Content-Length: 0
+Content-Type: httpd/unix-directory
+

@@ -1,6 +1,15 @@
 #!/usr/bin/env bash
-# Tanda soft-404 con contenido dinámico (S36–S39). Compatible con Bash 3.2 (macOS):
-# no usa mapfile ni el `timeout` de GNU.
+# Tanda soft-404 con contenido dinámico (S36–S39). Portable a macOS (Bash 3.2, Homebrew) y a
+# Debian (Bash 5): no usa mapfile; detecta `timeout`/`sha256sum`/`stat -c` de GNU y, si faltan,
+# usa `perl alarm`/`shasum -a 256`/`stat -f`.
+#
+# Rutas de Nikto (variables de entorno, con valores por defecto según el sistema):
+#   NIKTO_BIN        ejecutable o wrapper (por defecto, `nikto` del PATH)
+#   NIKTO_EXECDIR    macOS: prefijo de Homebrew resuelto desde NIKTO_BIN;
+#                    otros: $HOME/.local/share/nikto-2.6.1/program
+#   NIKTO_PLUGINDIR  macOS: $NIKTO_EXECDIR/share/nikto/plugins;   otros: $NIKTO_EXECDIR/plugins
+#   NIKTO_TEMPLATEDIR macOS: $NIKTO_EXECDIR/share/nikto/templates; otros: $NIKTO_EXECDIR/templates
+#   NIKTO_DBDIR      macOS: /opt/homebrew/var/nikto/databases;     otros: $NIKTO_EXECDIR/databases
 set -euo pipefail
 umask 077
 
@@ -12,17 +21,64 @@ fi
 script_dir=$(cd -- "$(dirname -- "$0")" && pwd)
 source "$script_dir/lib/evidencia.bash"
 
-# Límite de tiempo portable: SIGALRM sobrevive a exec y termina el comando.
-con_limite() {
-    local segundos=$1
-    shift
-    perl -e 'alarm shift @ARGV; exec @ARGV or die "exec: $!\n"' "$segundos" "$@"
+# Límite de tiempo: `timeout` de GNU si existe; si no, SIGALRM con perl (sobrevive a exec y
+# termina el comando). En los dos casos el comando recibe SIGTERM o SIGALRM al vencer el plazo.
+if command -v timeout > /dev/null 2>&1; then
+    con_limite() {
+        local segundos=$1
+        shift
+        timeout "${segundos}s" "$@"
+    }
+    limite_impl="timeout ($(command -v timeout))"
+else
+    con_limite() {
+        local segundos=$1
+        shift
+        perl -e 'alarm shift @ARGV; exec @ARGV or die "exec: $!\n"' "$segundos" "$@"
+    }
+    limite_impl="perl alarm"
+fi
+if command -v sha256sum > /dev/null 2>&1; then
+    sumas=(sha256sum)
+else
+    sumas=(shasum -a 256)
+fi
+if stat -c %n / > /dev/null 2>&1; then
+    stat_impl="stat -c (GNU)"
+else
+    stat_impl="stat -f (BSD)"
+fi
+# Resumen de avisos por id: jq si existe; si no, el mismo cálculo y formato con python3.
+avisos_por_id() {
+    if command -v jq > /dev/null 2>&1; then
+        jq -r '[.[].vulnerabilities[]] | group_by(.id) | map("\(length)\t\(.[0].id)\t\(.[0].msg)") | .[]' "$1"
+    else
+        python3 -I -c '
+import json, sys
+from itertools import groupby
+avisos = sorted((v for h in json.load(open(sys.argv[1])) for v in h["vulnerabilities"]), key=lambda v: v["id"])
+for i, g in groupby(avisos, key=lambda v: v["id"]):
+    g = list(g)
+    print(len(g), i, g[0]["msg"], sep="\t")
+' "$1"
+    fi
 }
 
 raiz=$(cd -- "$1" && pwd)
-nikto_bin=$(command -v nikto)
-nikto_exec=$(cd -- "$(dirname -- "$(python3 -I -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$nikto_bin")")/.." && pwd)
-nikto_db=$(cd -- "${NIKTO_DBDIR:-/opt/homebrew/var/nikto/databases}" && pwd)
+nikto_bin=${NIKTO_BIN:-$(command -v nikto)}
+if [[ $(uname -s) == Darwin ]]; then
+    nikto_exec=$(cd -- "${NIKTO_EXECDIR:-$(dirname -- "$(python3 -I -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$nikto_bin")")/..}" && pwd)
+    nikto_plugins=${NIKTO_PLUGINDIR:-$nikto_exec/share/nikto/plugins}
+    nikto_templates=${NIKTO_TEMPLATEDIR:-$nikto_exec/share/nikto/templates}
+    nikto_db=$(cd -- "${NIKTO_DBDIR:-/opt/homebrew/var/nikto/databases}" && pwd)
+else
+    nikto_exec=$(cd -- "${NIKTO_EXECDIR:-$HOME/.local/share/nikto-2.6.1/program}" && pwd)
+    nikto_plugins=${NIKTO_PLUGINDIR:-$nikto_exec/plugins}
+    nikto_templates=${NIKTO_TEMPLATEDIR:-$nikto_exec/templates}
+    nikto_db=$(cd -- "${NIKTO_DBDIR:-$nikto_exec/databases}" && pwd)
+fi
+nikto_plugins=$(cd -- "$nikto_plugins" && pwd)
+nikto_templates=$(cd -- "$nikto_templates" && pwd)
 tuning=${SOR2_TUNING:-2}
 agente_nikto=SOR2-Nikto-soft404
 agente_control=SOR2-Control-soft404
@@ -33,9 +89,9 @@ cd -- "$raiz"
 runtime=$(mktemp -d)
 cat > "$runtime/nikto.conf" <<EOF
 EXECDIR=$nikto_exec
-PLUGINDIR=$nikto_exec/share/nikto/plugins
+PLUGINDIR=$nikto_plugins
 DBDIR=$nikto_db
-TEMPLATEDIR=$nikto_exec/share/nikto/templates
+TEMPLATEDIR=$nikto_templates
 DEFAULTHTTPVER=1.1
 CHECKMETHODS=GET
 UPDATES=no
@@ -45,12 +101,16 @@ EOF
 cp -- "$runtime/nikto.conf" "$out/nikto.conf.txt"
 trap 'rm -f -- "$runtime/nikto.conf"; rmdir -- "$runtime"' EXIT
 
-printf 'nikto=%s\nnikto_exec=%s\nnikto_db=%s\ntuning=%s\nplugins=tests;report_json\nplatform=nix\nagente_nikto=%s\nagente_control=%s\n' \
-    "$nikto_bin" "$nikto_exec" "$nikto_db" "$tuning" "$agente_nikto" "$agente_control" > "$out/alcance.txt"
+printf 'nikto=%s\nnikto_exec=%s\nnikto_plugins=%s\nnikto_templates=%s\nnikto_db=%s\ntuning=%s\nplugins=tests;report_json\nplatform=nix\nagente_nikto=%s\nagente_control=%s\n' \
+    "$nikto_bin" "$nikto_exec" "$nikto_plugins" "$nikto_templates" "$nikto_db" "$tuning" "$agente_nikto" "$agente_control" > "$out/alcance.txt"
+printf 'sistema=%s\nbash=%s\nlimite=%s\nsha256=%s\nstat=%s\n' \
+    "$(uname -srm)" "$BASH_VERSION" "$limite_impl" "${sumas[*]}" "$stat_impl" > "$out/entorno.txt"
 capture "$out" nikto-version "$nikto_bin" -config "$runtime/nikto.conf" -nocheck -Version
-capture "$out" insumos sha256sum "$nikto_bin" "$nikto_db/db_tests" "$nikto_db/db_404_strings" \
-    "$nikto_exec/share/nikto/plugins/nikto_core.plugin" "$nikto_exec/share/nikto/plugins/nikto_tests.plugin" \
-    "$nikto_exec/share/nikto/plugins/nikto_report_json.plugin" "$nikto_exec/share/nikto/plugins/LW2.pm" \
+insumos=("$nikto_bin")
+[[ -f $nikto_exec/nikto.pl ]] && insumos+=("$nikto_exec/nikto.pl")
+capture "$out" insumos "${sumas[@]}" "${insumos[@]}" "$nikto_db/db_tests" "$nikto_db/db_404_strings" \
+    "$nikto_plugins/nikto_core.plugin" "$nikto_plugins/nikto_tests.plugin" \
+    "$nikto_plugins/nikto_report_json.plugin" "$nikto_plugins/LW2.pm" \
     "$script_dir/lib/control-soft404.py"
 # Pruebas de la base nativa que entran en el alcance de -Tuning (la letra aparece en el campo 3).
 capture "$out" pruebas-en-alcance awk -F'","' -v "t=$tuning" '
@@ -135,8 +195,7 @@ for i in "${!services[@]}"; do
         failed=1
     fi
     if [[ -s "$dir/nikto.json" ]]; then
-        capture "$dir" avisos-por-id jq -r '[.[].vulnerabilities[]] | group_by(.id) | map("\(length)\t\(.[0].id)\t\(.[0].msg)") | .[]' \
-            "$dir/nikto.json" || failed=1
+        capture "$dir" avisos-por-id avisos_por_id "$dir/nikto.json" || failed=1
         capture "$dir" control-avisos python3 -I "$script_dir/lib/control-soft404.py" "$scope" \
             "$dir/nikto.json" "$dir/control-cuerpos" "$agente_control" || failed=1
     fi

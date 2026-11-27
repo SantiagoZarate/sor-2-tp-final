@@ -22,6 +22,15 @@ DETALLE_MAXIMO = 60  # por encima, la tabla de detalle muestra una muestra fija 
 MUESTRA_POR_UNIDAD = 3
 
 
+def corridas(familia):
+    return tuple(getattr(familia, "CORRIDAS", None) or (familia.CORRIDA,))
+
+
+def referencias_csv(familia):
+    rutas = familia.REFERENCIAS
+    return (rutas,) if isinstance(rutas, str) else tuple(rutas)
+
+
 def cargar_familias():
     return [importlib.import_module(f"verification.familias.{nombre}") for nombre in MODULOS]
 
@@ -163,6 +172,13 @@ def generar():
         rep = list(representativas([x for x in filas if x["tipo"] == "T2"]).values())
         por_familia.append((familia.FAMILIA, rep))
     yield from tabla_metricas("Por unidad T2 y familia", por_familia)
+    por_corrida = []
+    for familia, filas, _ in evaluadas:
+        for corrida in corridas(familia):
+            rep = list(representativas([x for x in filas if x["tipo"] == "T2"
+                                        and x["fila"]["corrida"] == corrida]).values())
+            por_corrida.append((corrida, rep))
+    yield from tabla_metricas("Por unidad T2 y corrida (r02 replica r01 en Debian; no suma grupos)", por_corrida)
     yield from tabla_metricas("Por afirmación (descriptivo, casos dependientes)",
                               [("T2", [f for f in todas if f["tipo"] == "T2"]),
                                ("T1", [f for f in todas if f["tipo"] == "T1"])])
@@ -196,7 +212,8 @@ def generar():
                     vistas[fila["unidad"]] += 1
                     muestra.append(fila)
             yield (f"{len(filas)} afirmaciones; se muestran las {MUESTRA_POR_UNIDAD} primeras por unidad "
-                   f"(orden de clave). El detalle completo está en `{familia.REFERENCIAS}`.")
+                   f"(orden de clave). El detalle completo está en "
+                   + ", ".join(f"`{r}`" for r in referencias_csv(familia)) + ".")
             yield ""
             filas = muestra
         yield "| Caso | Afirmación adjudicable | Tipo | Fuente | B0 | B1 | Referencia |"

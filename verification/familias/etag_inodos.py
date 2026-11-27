@@ -1,4 +1,8 @@
-"""Familia «ETag con inodo»: Nikto 999984 en la corrida 2026-11-26-etag-inodos-r01 (S32–S35).
+"""Familia «ETag con inodo»: Nikto 999984 en las corridas r01 (macOS, S32–S35) y r02 (Debian, S32–S35 y S45).
+
+r02 replica los escenarios de r01 en la VM Debian; la unidad (`<escenario>·etag-3-campos`) no
+cambia entre corridas. S45 es nuevo en r02: ETag de tres campos con número de compilación, tamaño
+y mtime reales.
 
 Afirmación adjudicable (T2, reglas-adjudicacion.md): el primer campo del ETag es el inodo del
 archivo servido. Tamaño y mtime se registran aparte, no definen la etiqueta.
@@ -15,11 +19,12 @@ from parser.normalizar import RAIZ, normalizar
 from verification.baselines import CONFIRMAR, REFUTAR, REVISAR, Decision, archivo, comando, leer
 
 FAMILIA = "ETag con inodo"
-CORRIDA = "2026-11-26-etag-inodos-r01"
-REFERENCIAS = "data/2026-11-26-etag-inodos-referencias.csv"
+CORRIDAS = ("2026-11-26-etag-inodos-r01", "2026-11-27-etag-inodos-r02")
+# Un CSV por corrida, en el mismo orden que CORRIDAS.
+REFERENCIAS = ("data/2026-11-26-etag-inodos-referencias.csv", "data/2026-11-27-etag-inodos-r02-referencias.csv")
 ID_NIKTO = "999984"
 MECANISMO = "etag-3-campos"
-GRUPOS = {"S32": "apache", "S33": "apache", "S34": "app-python", "S35": "app-python"}
+GRUPOS = {"S32": "apache", "S33": "apache", "S34": "app-python", "S35": "app-python", "S45": "app-python"}
 CONTROLES_CURL = {"/": "curl-raiz", "/index.html": "curl-index"}
 AGENTE_CONTROL = "SOR2-Control-etag"
 AGENTE_NIKTO = "SOR2-Nikto-etag"
@@ -64,7 +69,7 @@ def _aviso(fila):
 
 def _es_de_la_familia(fila):
     return (
-        fila.get("corrida") == CORRIDA and fila.get("herramienta") == "nikto"
+        fila.get("corrida") in CORRIDAS and fila.get("herramienta") == "nikto"
         and fila.get("id_nikto") == ID_NIKTO and fila.get("tipo_observacion") == "etag_inodo"
     )
 
@@ -102,7 +107,7 @@ def afirmaciones(observaciones):
 def excluidas(observaciones):
     resultado = []
     for fila in observaciones:
-        if fila.get("corrida") != CORRIDA:
+        if fila.get("corrida") not in CORRIDAS:
             continue
         if _es_de_la_familia(fila):
             if fila.get("escenario") not in GRUPOS:
@@ -274,15 +279,15 @@ def _registro_vincula(directorio, ruta, etag, archivo_servido, apache):
     return vinculadas > 0
 
 
-def _hash_codigo_corrida():
-    for linea in leer(RAIZ / "scans/evidencia" / CORRIDA / "insumos.stdout.txt").splitlines():
+def _hash_codigo_corrida(corrida):
+    for linea in leer(RAIZ / "scans/evidencia" / corrida / "insumos.stdout.txt").splitlines():
         partes = linea.split()
         if len(partes) == 2 and partes[1] == "lab/etag-inodos/app/servidor.py":
             return partes[0]
     return None
 
 
-def _configuracion(directorio, grupo, etag_campos):
+def _configuracion(directorio, grupo, etag_campos, corrida):
     """(explica_inodo, explica_otro, descripción, evidencia) según configuración o esquema de la app."""
     if grupo == "apache":
         if leer(directorio / "apache-variante.exit.txt").strip() != "0":
@@ -296,7 +301,7 @@ def _configuracion(directorio, grupo, etag_campos):
         return "inode" in opciones, "inode" not in opciones, descripcion, ("apache-variante.stdout.txt",)
     entorno = _clave_valor(leer(directorio / "app-entorno.stdout.txt"))
     codigo = leer(directorio / "app-codigo.stdout.txt").split()
-    esperado = _hash_codigo_corrida()
+    esperado = _hash_codigo_corrida(corrida)
     if (entorno is None or leer(directorio / "app-entorno.exit.txt").strip() != "0"
             or leer(directorio / "app-codigo.exit.txt").strip() != "0"
             or len(codigo) != 2 or codigo[1] != "/opt/app/servidor.py" or not esperado or codigo[0] != esperado):
@@ -310,6 +315,12 @@ def _configuracion(directorio, grupo, etag_campos):
         # El esquema de compilación pone APP_COMPILACION como primer campo del ETag.
         if compilacion and etag_campos and etag_campos[0] == compilacion:
             return False, True, f"ETAG_ESQUEMA=compilacion, APP_COMPILACION={compilacion} = primer campo", evidencia
+    if esquema == "compilacion-stat":
+        compilacion = entorno.get("APP_COMPILACION", "")
+        # Primer campo = APP_COMPILACION en hexadecimal; tamaño y mtime son los de stat.
+        if compilacion.isdecimal() and etag_campos and etag_campos[0] == f"{int(compilacion):x}":
+            return False, True, (f"ETAG_ESQUEMA=compilacion-stat, APP_COMPILACION={compilacion} "
+                                 f"(0x{int(compilacion):x}) = primer campo"), evidencia
     return None
 
 
@@ -359,7 +370,7 @@ def adjudicar(afirmacion):
         return resultado("INDETERMINADO", "El archivo cambió entre el aviso y el control (stat-antes ≠ stat-despues).")
     _, inodo_stat, tamano_stat, mtime_stat = antes
 
-    config = _configuracion(directorio, afirmacion["grupo"], etag.replace('"', "").split("-"))
+    config = _configuracion(directorio, afirmacion["grupo"], etag.replace('"', "").split("-"), fila["corrida"])
     if config is None:
         return resultado("INDETERMINADO", "Configuración o esquema de la app no disponible o no concluyente.")
     explica_inodo, explica_otro, descripcion, archivos_config = config
@@ -392,23 +403,29 @@ def _fila_csv(afirmacion):
 
 
 def escribir_referencias():
+    """Reescribe un CSV por corrida (las claves ya incluyen la corrida)."""
     filas = [_fila_csv(a) for a in afirmaciones(normalizar())]
-    with (RAIZ / REFERENCIAS).open("w", encoding="utf-8", newline="") as salida:
-        escritor = csv.DictWriter(salida, fieldnames=COLUMNAS, lineterminator="\n")
-        escritor.writeheader()
-        escritor.writerows(filas)
+    for corrida, ruta in zip(CORRIDAS, REFERENCIAS):
+        with (RAIZ / ruta).open("w", encoding="utf-8", newline="") as salida:
+            escritor = csv.DictWriter(salida, fieldnames=COLUMNAS, lineterminator="\n")
+            escritor.writeheader()
+            escritor.writerows(f for f in filas if f["corrida"] == corrida)
     return filas
 
 
 def referencias():
-    with (RAIZ / REFERENCIAS).open(encoding="utf-8", newline="") as entrada:
-        indice = {}
-        for fila in csv.DictReader(entrada):
-            if fila["clave"] in indice:
-                raise ValueError(f"referencia duplicada: {fila['clave']}")
-            if fila["etiqueta"] not in ETIQUETAS:
-                raise ValueError(f"etiqueta de referencia no reconocida: {fila['clave']}")
-            indice[fila["clave"]] = fila
+    """Une los CSV de todas las corridas en {clave: fila}."""
+    indice = {}
+    for corrida, ruta in zip(CORRIDAS, REFERENCIAS):
+        with (RAIZ / ruta).open(encoding="utf-8", newline="") as entrada:
+            for fila in csv.DictReader(entrada):
+                if fila["clave"] in indice:
+                    raise ValueError(f"referencia duplicada: {fila['clave']}")
+                if fila["corrida"] != corrida:
+                    raise ValueError(f"referencia de otra corrida en {ruta}: {fila['clave']}")
+                if fila["etiqueta"] not in ETIQUETAS:
+                    raise ValueError(f"etiqueta de referencia no reconocida: {fila['clave']}")
+                indice[fila["clave"]] = fila
     return indice
 
 

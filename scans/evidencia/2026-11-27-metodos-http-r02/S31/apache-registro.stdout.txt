@@ -1,0 +1,17 @@
+ServerName localhost
+LoadModule dav_module modules/mod_dav.so
+LoadModule dav_fs_module modules/mod_dav_fs.so
+DavLockDB /usr/local/apache2/var/DavLock
+LogFormat "%h \"%r\" %>s %B host=\"%{Host}i\" agente=\"%{User-Agent}i\" archivo=\"%f\"" sor2_metodos
+CustomLog /proc/self/fd/1 sor2_metodos
+<Directory "/usr/local/apache2/htdocs">
+    Dav On
+    # mod_dir solo resuelve la portada para lecturas; el resto de los métodos
+    # sobre "/" llega a mod_dav como colección (y es mod_dav quien arma Allow).
+    <If "%{REQUEST_METHOD} in {'GET', 'HEAD', 'POST'}">
+        DirectoryIndex index.html
+    </If>
+    <Else>
+        DirectoryIndex disabled
+    </Else>
+</Directory>

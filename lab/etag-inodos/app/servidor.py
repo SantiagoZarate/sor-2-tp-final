@@ -1,10 +1,13 @@
-"""Sitio estático mínimo con biblioteca estándar para los escenarios S34 y S35.
+"""Sitio estático mínimo con biblioteca estándar para los escenarios S34, S35 y S45.
 
 El esquema del ETag se elige con ETAG_ESQUEMA:
 - compilacion: "<APP_COMPILACION>-<longitud hex>-<crc32 hex>", como el ETag de
   versión que agregan algunas aplicaciones a sus recursos (S34).
 - inodo: "<inodo hex>-<tamaño hex>-<mtime en microsegundos hex>", el mismo
   formato que Apache con FileETag INode MTime Size (S35).
+- compilacion-stat: "<APP_COMPILACION en hex>-<tamaño hex>-<mtime en microsegundos hex>".
+  Tamaño y mtime son los reales del archivo (coinciden con Content-Length y Last-Modified),
+  pero el primer campo es el número de compilación, no el inodo (S45).
 """
 
 import email.utils
@@ -18,13 +21,17 @@ RUTAS = {"/": "index.html", "/index.html": "index.html"}
 ESQUEMA = os.environ["ETAG_ESQUEMA"]
 COMPILACION = os.environ.get("APP_COMPILACION", "")
 
-if ESQUEMA not in ("compilacion", "inodo"):
+if ESQUEMA not in ("compilacion", "inodo", "compilacion-stat"):
     sys.exit(f"ETAG_ESQUEMA desconocido: {ESQUEMA!r}")
+if ESQUEMA == "compilacion-stat" and not COMPILACION.isdecimal():
+    sys.exit(f"APP_COMPILACION debe ser decimal con ETAG_ESQUEMA=compilacion-stat: {COMPILACION!r}")
 
 
 def calcular_etag(info, cuerpo):
     if ESQUEMA == "compilacion":
         return f'"{COMPILACION}-{len(cuerpo):x}-{zlib.crc32(cuerpo):08x}"'
+    if ESQUEMA == "compilacion-stat":
+        return f'"{int(COMPILACION):x}-{info.st_size:x}-{info.st_mtime_ns // 1000:x}"'
     return f'"{info.st_ino:x}-{info.st_size:x}-{info.st_mtime_ns // 1000:x}"'
 
 

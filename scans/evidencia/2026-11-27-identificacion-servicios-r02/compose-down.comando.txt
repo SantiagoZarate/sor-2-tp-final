@@ -1,0 +1,3 @@
+utc=2026-11-27T04:58:44Z
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: docker compose -p sor2-2026-11-27-identificacion-servicios-r02 -f lab/identificacion-servicios/compose.yaml down

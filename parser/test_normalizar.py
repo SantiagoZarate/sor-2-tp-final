@@ -66,10 +66,15 @@ class ReportesReales(unittest.TestCase):
         self.assertEqual(tipos["999977"], "webdav_anunciado")  # el JSON lo trae como número
         self.assertEqual(tipos["400000"], "metodo_anunciado")
         self.assertEqual(tipos["999990"], "metodos_anunciados")
-        fila, = (f for f in normalizar(escenario="S34") if f["tipo_observacion"] == "etag_inodo")
-        self.assertIn("inode: 9745", fila["afirmacion"]["valor"])
-        fila, = (f for f in normalizar(escenario="S41") if f["herramienta"] == "nikto")
-        self.assertEqual(fila["tipo_observacion"], "version_obsoleta")
+        filas = [f for f in normalizar(escenario="S34") if f["tipo_observacion"] == "etag_inodo"]
+        # Una fila por corrida (r01 en macOS, r02 en Debian); el número de compilación no cambia.
+        self.assertEqual(sorted(f["corrida"] for f in filas),
+                         ["2026-11-26-etag-inodos-r01", "2026-11-27-etag-inodos-r02"])
+        for fila in filas:
+            self.assertIn("inode: 9745", fila["afirmacion"]["valor"])
+        filas = [f for f in normalizar(escenario="S41") if f["herramienta"] == "nikto"]
+        self.assertEqual(len(filas), 2)  # r01 y r02
+        self.assertEqual({f["tipo_observacion"] for f in filas}, {"version_obsoleta"})
 
     def test_nmap_nombre_por_tabla(self):
         filas = [f for f in normalizar(escenario="S43") if f["herramienta"] == "nmap"]
@@ -81,7 +86,7 @@ class ReportesReales(unittest.TestCase):
 
     def test_manifiesto_trazabilidad(self):
         filas = normalizar()
-        self.assertEqual(len(filas), 1940)
+        self.assertEqual(len(filas), 3862)
         self.assertEqual(len({(f["reporte"], f["ubicacion"]) for f in filas}), len(filas))
         for fila in filas:
             with self.subTest(escenario=fila["escenario"], ubicacion=fila["ubicacion"]):

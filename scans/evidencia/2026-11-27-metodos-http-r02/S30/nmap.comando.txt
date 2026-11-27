@@ -1,0 +1,3 @@
+utc=2026-11-27T04:54:50Z
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: timeout 180s /usr/bin/nmap -Pn -n -sT -sV --version-light -p 18130 --script http-methods --script-args http.useragent=SOR2-Nmap-metodos -oN /home/santiago/sor2-r02.hNo3hTQh/scans/evidencia/2026-11-27-metodos-http-r02/S30/nmap.txt -oX /home/santiago/sor2-r02.hNo3hTQh/scans/evidencia/2026-11-27-metodos-http-r02/S30/nmap.xml 127.0.0.1

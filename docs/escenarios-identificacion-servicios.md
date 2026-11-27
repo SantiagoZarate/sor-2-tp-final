@@ -55,3 +55,7 @@ El [script](../scans/adquirir-identificacion-servicios.sh) es compatible con Bas
 - Controles: `inventario` ([`/proc`](../lab/identificacion-servicios/inventario.sh), porque las imágenes no traen `ps` ni `ss`), `binarios`, `version`, `curl` (HTTP) y `saludo` ([sonda TCP](../scans/sonda-saludo.py)). En `S43` se agrega además `saludo-http`.
 
 No se captura el registro de MariaDB, porque contiene la contraseña aleatoria de root. Al final se bajan solo los contenedores del proyecto; las imágenes se conservan.
+
+## r02 en Debian y escenario S46
+
+La [corrida r02](../results/2026-11-27-identificacion-servicios-r02.md) repite S40–S44 en la VM Debian, con Nmap 7.95 local apuntando a la IP del contenedor en la red de Compose. Además agrega `S46` (`127.0.0.1:18146`, puerto interno `80`, grupo **Banner Apache 2.4.49**): OpenResty con `server_tokens off` y `more_set_headers "Server: Apache/2.4.49 (Unix)"` ([configuración](../lab/identificacion-servicios/openresty/nginx.conf)). Responde HTTP/1.1 con `ETag`, `Accept-Ranges`, `Last-Modified` y `Content-Length`, y sirve la misma página que `S40`. Es el banner falso que no se puede distinguir por la forma de la respuesta. Control: el proceso que escucha es `openresty` y no hay binario `httpd`.

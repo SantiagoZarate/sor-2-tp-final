@@ -1,0 +1,2 @@
+-rw-r--r-- 1 33 33 70 Nov 27 04:55 /usr/local/apache2/htdocs/sor2-centinela-S30.txt
+0c18fb64e722deafe068c05181d30a20c4ae5f0e23fd4e128dbc0c3d8e15227d  /usr/local/apache2/htdocs/sor2-centinela-S30.txt

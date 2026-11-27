@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Agenda del club de ajedrez</title>
+</head>
+<body>
+  <div id="app" data-solicitud="dfe80aff339905833c9c18e10df3b9fd">
+    <h1>Agenda del club de ajedrez</h1>
+    <p>Las partidas simultáneas se juegan el primer jueves de cada mes.</p>
+  </div>
+</body>
+</html>

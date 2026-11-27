@@ -1,0 +1,3 @@
+utc=2026-11-27T04:57:46Z
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: /usr/bin/nmap -n -Pn -sT -sV --version-light --host-timeout 600s -p 3306 -oX /home/santiago/sor2-r02.hNo3hTQh/scans/evidencia/2026-11-27-identificacion-servicios-r02/S42/nmap-sV.xml 172.23.0.5

@@ -11,6 +11,11 @@ solo reemplaza el valor de los dos tokens conocidos del laboratorio
 (data-solicitud="..." y name="csrf" value="..."). Escribe un TSV por stdout.
 Guarda los cuerpos de los avisos cuya ruta informada no coincide con la ausente
 y de los primeros MUESTRA avisos en orden del JSON.
+
+Desde r02, el TSV agrega al final la columna sha_crudo_ausente (SHA-256 del
+cuerpo crudo de la ruta aleatoria) sin quitar ni reordenar las anteriores, y
+guarda NNNN-ausente.cuerpo también cuando ese cuerpo crudo difiere del de la
+ruta informada. Así un control sin normalización puede comparar los dos crudos.
 """
 import hashlib
 import http.client
@@ -72,7 +77,8 @@ def main():
     avisos = [v for host in datos for v in host.get("vulnerabilities", [])]
     columnas = ["n", "id", "url", "msg", "estado_informada", "tipo_informada",
                 "sha_crudo_informada", "sha_crudo_repeticion", "sha_norm_informada",
-                "ruta_ausente", "estado_ausente", "sha_norm_ausente", "igual_a_ausente"]
+                "ruta_ausente", "estado_ausente", "sha_norm_ausente", "igual_a_ausente",
+                "sha_crudo_ausente"]
     print("\t".join(columnas))
     iguales = distintos = 0
     for n, aviso in enumerate(avisos, 1):
@@ -87,10 +93,11 @@ def main():
         print("\t".join(str(x) for x in [
             n, aviso.get("id", ""), ruta, aviso.get("msg", "").replace("\t", " "), e1, t1,
             sha(c1), sha(c2), sha(normalizar(c1)), ausente, e3, sha(normalizar(c3)),
-            "SI" if igual else "NO"]))
+            "SI" if igual else "NO", sha(c3)]))
         if n <= MUESTRA or not igual:
             (dir_cuerpos / f"{n:04d}-informada.cuerpo").write_bytes(c1)
             (dir_cuerpos / f"{n:04d}-repeticion.cuerpo").write_bytes(c2)
+        if n <= MUESTRA or not igual or c3 != c1:
             (dir_cuerpos / f"{n:04d}-ausente.cuerpo").write_bytes(c3)
     print(f"# avisos={len(avisos)} iguales_a_ausente={iguales} distintos={distintos}",
           file=sys.stderr)

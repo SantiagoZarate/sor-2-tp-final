@@ -1,0 +1,4 @@
+servicio=s44-mariadb-en-3306
+puerto_interno=3306/tcp
+publicado=127.0.0.1:18144
+nmap_destino=172.23.0.7:3306 (red sor2-2026-11-27-identificacion-servicios-r02_default, nmap local)

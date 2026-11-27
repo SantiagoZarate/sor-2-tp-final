@@ -1,0 +1,934 @@
+- Nikto v2.6.1
+---------------------------------------------------------------------------
++ Target IP:          127.0.0.1
++ Target Hostname:    127.0.0.1
++ Target Port:        18136
++ Platform:           Linux/Unix
++ Start Time:         2026-11-26 23:54:21 (GMT-5)
+---------------------------------------------------------------------------
++ Server: nginx/1.30.7
++ [000003] /cgi.cgi/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /webcgi/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /cgi-914/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /cgi-915/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /bin/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /cgi/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /mpcgi/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /cgi-bin/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /ows-bin/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /cgi-sys/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /cgi-local/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /htbin/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /cgibin/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /cgis/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /scripts/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /cgi-win/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /fcgi-bin/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /cgi-exe/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /cgi-home/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /cgi-perl/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /scgi-bin/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /cgi-bin-sdb/cart32.exe: request cart32.exe/cart32clientlist.
++ [000003] /cgi-mod/cart32.exe: request cart32.exe/cart32clientlist.
++ [000004] /cgi.cgi/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /webcgi/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /cgi-914/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /cgi-915/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /bin/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /cgi/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /mpcgi/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /cgi-bin/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /ows-bin/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /cgi-sys/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /cgi-local/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /htbin/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /cgibin/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /cgis/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /scripts/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /cgi-win/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /fcgi-bin/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /cgi-exe/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /cgi-home/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /cgi-perl/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /scgi-bin/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /cgi-bin-sdb/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000004] /cgi-mod/classified.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /cgi.cgi/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /webcgi/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /cgi-914/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /cgi-915/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /bin/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /cgi/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /mpcgi/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /cgi-bin/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /ows-bin/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /cgi-sys/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /cgi-local/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /htbin/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /cgibin/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /cgis/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /scripts/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /cgi-win/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /fcgi-bin/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /cgi-exe/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /cgi-home/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /cgi-perl/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /scgi-bin/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /cgi-bin-sdb/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000005] /cgi-mod/download.cgi: Check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000006] /cgi.cgi/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /webcgi/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /cgi-914/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /cgi-915/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /bin/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /cgi/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /mpcgi/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /cgi-bin/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /ows-bin/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /cgi-sys/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /cgi-local/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /htbin/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /cgibin/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /cgis/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /scripts/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /cgi-win/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /fcgi-bin/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /cgi-exe/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /cgi-home/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /cgi-perl/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /scgi-bin/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /cgi-bin-sdb/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000006] /cgi-mod/flexform.cgi: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /cgi.cgi/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /webcgi/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /cgi-914/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /cgi-915/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /bin/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /cgi/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /mpcgi/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /cgi-bin/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /ows-bin/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /cgi-sys/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /cgi-local/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /htbin/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /cgibin/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /cgis/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /scripts/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /cgi-win/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /fcgi-bin/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /cgi-exe/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /cgi-home/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /cgi-perl/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /scgi-bin/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /cgi-bin-sdb/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000007] /cgi-mod/flexform: Check Phrack 55 for info by RFP; allows to append info to writable files. See: http://phrack.org/issues/55/7.html#article
++ [000008] /cgi.cgi/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /webcgi/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /cgi-914/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /cgi-915/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /bin/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /cgi/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /mpcgi/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /cgi-bin/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /ows-bin/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /cgi-sys/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /cgi-local/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /htbin/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /cgibin/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /cgis/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /scripts/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /cgi-win/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /fcgi-bin/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /cgi-exe/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /cgi-home/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /cgi-perl/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /scgi-bin/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /cgi-bin-sdb/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000008] /cgi-mod/lwgate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /cgi.cgi/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /webcgi/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /cgi-914/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /cgi-915/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /bin/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /cgi/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /mpcgi/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /cgi-bin/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /ows-bin/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /cgi-sys/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /cgi-local/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /htbin/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /cgibin/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /cgis/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /scripts/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /cgi-win/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /fcgi-bin/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /cgi-exe/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /cgi-home/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /cgi-perl/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /scgi-bin/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /cgi-bin-sdb/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000009] /cgi-mod/LWGate.cgi: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /cgi.cgi/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /webcgi/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /cgi-914/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /cgi-915/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /bin/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /cgi/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /mpcgi/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /cgi-bin/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /ows-bin/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /cgi-sys/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /cgi-local/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /htbin/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /cgibin/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /cgis/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /scripts/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /cgi-win/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /fcgi-bin/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /cgi-exe/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /cgi-home/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /cgi-perl/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /scgi-bin/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /cgi-bin-sdb/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000010] /cgi-mod/lwgate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /cgi.cgi/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /webcgi/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /cgi-914/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /cgi-915/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /bin/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /cgi/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /mpcgi/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /cgi-bin/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /ows-bin/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /cgi-sys/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /cgi-local/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /htbin/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /cgibin/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /cgis/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /scripts/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /cgi-win/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /fcgi-bin/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /cgi-exe/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /cgi-home/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /cgi-perl/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /scgi-bin/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /cgi-bin-sdb/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000011] /cgi-mod/LWGate: Check Phrack 55 for info by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /cgi.cgi/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /webcgi/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /cgi-914/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /cgi-915/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /bin/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /cgi/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /mpcgi/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /cgi-bin/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /ows-bin/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /cgi-sys/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /cgi-local/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /htbin/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /cgibin/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /cgis/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /scripts/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /cgi-win/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /fcgi-bin/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /cgi-exe/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /cgi-home/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /cgi-perl/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /scgi-bin/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /cgi-bin-sdb/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000012] /cgi-mod/perlshop.cgi: v3.1 by ARPAnet.com; check info in Phrack 55 by RFP. See: http://phrack.org/issues/55/7.html#article
++ [000016] /kboard/: KBoard Forum 0.3.0 and prior have a security problem in forum_edit_post.php, forum_post.php and forum_reply.php.
++ [000017] /lists/admin/: PHPList pre 2.6.4 contains a number of vulnerabilities including remote administrative access, harvesting user info and more. Default login to admin interface is admin/phplist.
++ [000019] /ssdefs/: Siteseed pre 1.4.2 has 'major' security problems.
++ [000020] /sshome/: Siteseed pre 1.4.2 has 'major' security problems.
++ [000021] /tiki/: Tiki 1.7.2 and previous allowed restricted Wiki pages to be viewed via a 'URL trick'. Default login/pass could be admin/admin.
++ [000022] /tiki/tiki-install.php: Tiki 1.7.2 and previous allowed restricted Wiki pages to be viewed via a 'URL trick'. Default login/pass could be admin/admin.
++ [000023] /scripts/samples/details.idc: NT ODBC Remote Compromise. See: http://attrition.org/security/advisory/individual/rfp/rfp.9901.nt_odbc
++ [000026] /cgi.cgi/finger: finger other users, may be other commands?.
++ [000026] /webcgi/finger: finger other users, may be other commands?.
++ [000026] /cgi-914/finger: finger other users, may be other commands?.
++ [000026] /cgi-915/finger: finger other users, may be other commands?.
++ [000026] /bin/finger: finger other users, may be other commands?.
++ [000026] /cgi/finger: finger other users, may be other commands?.
++ [000026] /mpcgi/finger: finger other users, may be other commands?.
++ [000026] /cgi-bin/finger: finger other users, may be other commands?.
++ [000026] /ows-bin/finger: finger other users, may be other commands?.
++ [000026] /cgi-sys/finger: finger other users, may be other commands?.
++ [000026] /cgi-local/finger: finger other users, may be other commands?.
++ [000026] /htbin/finger: finger other users, may be other commands?.
++ [000026] /cgibin/finger: finger other users, may be other commands?.
++ [000026] /cgis/finger: finger other users, may be other commands?.
++ [000026] /scripts/finger: finger other users, may be other commands?.
++ [000026] /cgi-win/finger: finger other users, may be other commands?.
++ [000026] /fcgi-bin/finger: finger other users, may be other commands?.
++ [000026] /cgi-exe/finger: finger other users, may be other commands?.
++ [000026] /cgi-home/finger: finger other users, may be other commands?.
++ [000026] /cgi-perl/finger: finger other users, may be other commands?.
++ [000026] /scgi-bin/finger: finger other users, may be other commands?.
++ [000026] /cgi-bin-sdb/finger: finger other users, may be other commands?.
++ [000026] /cgi-mod/finger: finger other users, may be other commands?.
++ [000027] /cgi.cgi/finger.pl: finger other users, may be other commands?.
++ [000027] /webcgi/finger.pl: finger other users, may be other commands?.
++ [000027] /cgi-914/finger.pl: finger other users, may be other commands?.
++ [000027] /cgi-915/finger.pl: finger other users, may be other commands?.
++ [000027] /bin/finger.pl: finger other users, may be other commands?.
++ [000027] /cgi/finger.pl: finger other users, may be other commands?.
++ [000027] /mpcgi/finger.pl: finger other users, may be other commands?.
++ [000027] /cgi-bin/finger.pl: finger other users, may be other commands?.
++ [000027] /ows-bin/finger.pl: finger other users, may be other commands?.
++ [000027] /cgi-sys/finger.pl: finger other users, may be other commands?.
++ [000027] /cgi-local/finger.pl: finger other users, may be other commands?.
++ [000027] /htbin/finger.pl: finger other users, may be other commands?.
++ [000027] /cgibin/finger.pl: finger other users, may be other commands?.
++ [000027] /cgis/finger.pl: finger other users, may be other commands?.
++ [000027] /scripts/finger.pl: finger other users, may be other commands?.
++ [000027] /cgi-win/finger.pl: finger other users, may be other commands?.
++ [000027] /fcgi-bin/finger.pl: finger other users, may be other commands?.
++ [000027] /cgi-exe/finger.pl: finger other users, may be other commands?.
++ [000027] /cgi-home/finger.pl: finger other users, may be other commands?.
++ [000027] /cgi-perl/finger.pl: finger other users, may be other commands?.
++ [000027] /scgi-bin/finger.pl: finger other users, may be other commands?.
++ [000027] /cgi-bin-sdb/finger.pl: finger other users, may be other commands?.
++ [000027] /cgi-mod/finger.pl: finger other users, may be other commands?.
++ [000038] /~root/: Allowed to browse root's home directory. See: https://nvd.nist.gov/vuln/detail/CVE-2001-1013
++ [000054] /global.inc: PHP-Survey's include file should not be available via the web. Configure the web server to ignore .inc files or change this to global.inc.php. See: https://nvd.nist.gov/vuln/detail/CVE-2002-0614
++ [000083] /cgi.cgi/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /webcgi/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /cgi-914/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /cgi-915/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /bin/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /cgi/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /mpcgi/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /cgi-bin/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /ows-bin/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /cgi-sys/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /cgi-local/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /htbin/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /cgibin/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /cgis/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /scripts/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /cgi-win/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /fcgi-bin/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /cgi-exe/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /cgi-home/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /cgi-perl/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /scgi-bin/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /cgi-bin-sdb/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000083] /cgi-mod/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000109] /vgn/performance/TMT: Vignette CMS admin/maintenance script available.
++ [000110] /vgn/performance/TMT/Report: Vignette CMS admin/maintenance script available.
++ [000111] /vgn/performance/TMT/Report/XML: Vignette CMS admin/maintenance script available.
++ [000112] /vgn/performance/TMT/reset: Vignette CMS admin/maintenance script available.
++ [000113] /vgn/ppstats: Vignette CMS admin/maintenance script available.
++ [000114] /vgn/previewer: Vignette CMS admin/maintenance script available.
++ [000115] /vgn/record/previewer: Vignette CMS admin/maintenance script available.
++ [000116] /vgn/stylepreviewer: Vignette CMS admin/maintenance script available.
++ [000117] /vgn/vr/Deleting: Vignette CMS admin/maintenance script available.
++ [000118] /vgn/vr/Editing: Vignette CMS admin/maintenance script available.
++ [000119] /vgn/vr/Saving: Vignette CMS admin/maintenance script available.
++ [000120] /vgn/vr/Select: Vignette CMS admin/maintenance script available.
++ [000121] /scripts/iisadmin/bdir.htr: This default script shows host info, may allow file browsing and buffer a overrun in the Chunked Encoding data transfer mechanism, request /scripts/iisadmin/bdir.htr??c:\<dir>. See: https://docs.microsoft.com/en-us/security-updates/securitybulletins/2002/MS02-028
++ [000122] /scripts/iisadmin/ism.dll: Allows you to mount a brute force attack on passwords.
++ [000123] /scripts/tools/ctss.idc: This CGI allows remote users to view and modify SQL DB contents, server paths, docroot and more.
++ [000161] /pccsmysqladm/incs/dbconnect.inc: This file should not be accessible, as it contains database connectivity information. Upgrade to version 1.2.5 or higher.
++ [000162] /iisadmin/: Access to /iisadmin should be restricted to localhost or allowed hosts only.
++ [000237] /cgi.cgi/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /webcgi/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /cgi-914/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /cgi-915/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /bin/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /cgi/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /mpcgi/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /cgi-bin/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /ows-bin/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /cgi-sys/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /cgi-local/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /htbin/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /cgibin/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /cgis/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /scripts/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /cgi-win/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /fcgi-bin/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /cgi-exe/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /cgi-home/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /cgi-perl/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /scgi-bin/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /cgi-bin-sdb/.cobalt: May allow remote admin of CGI scripts.
++ [000237] /cgi-mod/.cobalt: May allow remote admin of CGI scripts.
++ [000239] /forum/admin/wwforum.mdb: Web Wiz Forums password database found. See: https://seclists.org/bugtraq/2003/Apr/238
++ [000240] /fpdb/shop.mdb: MetaCart2 is an ASP shopping cart. The database of customers is available via the web. See: https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000241] /guestbook/admin/o12guest.mdb: Ocean12 ASP Guestbook Manager allows download of SQL database which contains admin password. See: https://www.exploit-db.com/exploits/22484
++ [000242] /midicart.mdb: MIDICART database is available for browsing. This should not be allowed via the web server. See: https://nvd.nist.gov/vuln/detail/CVE-2002-1432
++ [000243] /MIDICART/midicart.mdb: MIDICART database is available for browsing. This should not be allowed via the web server. See: https://nvd.nist.gov/vuln/detail/CVE-2002-1432
++ [000244] /mpcsoftweb_guestbook/database/mpcsoftweb_guestdata.mdb: MPCSoftWeb Guest Book passwords retrieved. See: https://www.exploit-db.com/exploits/22513
++ [000245] /news/news.mdb: Web Wiz Site News release v3.06 admin password database is available and unencrypted.
++ [000248] /shopping300.mdb: VP-ASP shopping cart application allows .mdb files (which may include customer data) to be downloaded via the web. These should not be available. See: https://securitytracker.com/id/1004382
++ [000249] /shopping400.mdb: VP-ASP shopping cart application allows .mdb files (which may include customer data) to be downloaded via the web. These should not be available. See: https://securitytracker.com/id/1004382
++ [000250] /shoppingdirectory/midicart.mdb: MIDICART database is available for browsing. This should not be allowed via the web server. See: https://nvd.nist.gov/vuln/detail/CVE-2002-1432
++ [000252] /database/db2000.mdb: Max Web Portal database is available remotely. It should be moved from the default location to a directory outside the web root. See: https://www.medae.co/en/max/web-app
++ [000253] /cgi.cgi/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /webcgi/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /cgi-914/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /cgi-915/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /bin/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /cgi/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /mpcgi/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /cgi-bin/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /ows-bin/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /cgi-sys/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /cgi-local/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /htbin/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /cgibin/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /cgis/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /scripts/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /cgi-win/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /fcgi-bin/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /cgi-exe/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /cgi-home/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /cgi-perl/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /scgi-bin/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /cgi-bin-sdb/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000253] /cgi-mod/mailit.pl: Sambar may allow anonymous email to be sent from any host via this CGI. See: https://vulners.com/nessus/SAMBAR_MAILIT.NASL
++ [000400] /upd/: WASD Server can allow directory listings by requesting /upd/directory/. Upgrade to a later version and secure according to the documents on the WASD web site.
++ [000476] /cgi.cgi/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /webcgi/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /cgi-914/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /cgi-915/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /bin/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /cgi/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /mpcgi/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /cgi-bin/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /ows-bin/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /cgi-sys/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /cgi-local/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /htbin/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /cgibin/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /cgis/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /scripts/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /cgi-win/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /fcgi-bin/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /cgi-exe/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /cgi-home/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /cgi-perl/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /scgi-bin/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /cgi-bin-sdb/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000476] /cgi-mod/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000957] /cgi.cgi/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /webcgi/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /cgi-914/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /cgi-915/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /bin/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /cgi/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /mpcgi/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /cgi-bin/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /ows-bin/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /cgi-sys/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /cgi-local/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /htbin/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /cgibin/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /cgis/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /scripts/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /cgi-win/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /fcgi-bin/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /cgi-exe/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /cgi-home/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /cgi-perl/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /scgi-bin/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /cgi-bin-sdb/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000957] /cgi-mod/mt-static/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /cgi.cgi/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /webcgi/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /cgi-914/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /cgi-915/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /bin/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /cgi/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /mpcgi/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /cgi-bin/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /ows-bin/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /cgi-sys/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /cgi-local/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /htbin/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /cgibin/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /cgis/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /scripts/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /cgi-win/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /fcgi-bin/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /cgi-exe/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /cgi-home/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /cgi-perl/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /scgi-bin/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /cgi-bin-sdb/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000959] /cgi-mod/mt/mt-load.cgi: Movable Type weblog installation CGI found. May be able to reconfigure or reload.
++ [000962] /ext.dll?MfcIsapiCommand=LoadPage&page=admin.hts%20&a0=add&a1=root&a2=%5C: This check (A) sets up the next BadBlue test (B) for possible exploit. See: https://nvd.nist.gov/vuln/detail/CVE-2005-0595
++ [000963] /db/users.dat: upb PB allows the user database to be retrieved remotely.
++ [000968] /cgi.cgi/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /webcgi/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /cgi-914/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /cgi-915/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /bin/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /cgi/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /mpcgi/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /cgi-bin/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /ows-bin/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /cgi-sys/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /cgi-local/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /htbin/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /cgibin/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /cgis/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /scripts/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /cgi-win/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /fcgi-bin/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /cgi-exe/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /cgi-home/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /cgi-perl/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /scgi-bin/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /cgi-bin-sdb/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000968] /cgi-mod/dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000969] /dcshop/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000970] /dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /cgi.cgi/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /webcgi/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /cgi-914/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /cgi-915/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /bin/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /cgi/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /mpcgi/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /cgi-bin/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /ows-bin/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /cgi-sys/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /cgi-local/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /htbin/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /cgibin/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /cgis/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /scripts/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /cgi-win/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /fcgi-bin/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /cgi-exe/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /cgi-home/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /cgi-perl/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /scgi-bin/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /cgi-bin-sdb/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [000971] /cgi-mod/dcshop/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [001188] /_vti_pvt/deptodoc.btr: FrontPage file found. This may contain useful information.
++ [001189] /_vti_pvt/doctodep.btr: FrontPage file found. This may contain useful information.
++ [001190] /_vti_pvt/services.org: FrontPage file found. This may contain useful information.
++ [001198] /_vti_pvt/access.cnf: Contains HTTP server-specific access control information. Remove or ACL if FrontPage is not being used. See: https://nvd.nist.gov/vuln/detail/CVE-2002-1717
++ [001201] /_vti_pvt/service.cnf: Contains meta-information about the web server Remove or ACL if FrontPage is not being used. See: https://nvd.nist.gov/vuln/detail/CVE-2002-1717
++ [001202] /_vti_pvt/services.cnf: Contains the list of subwebs. Remove or ACL if FrontPage is not being used. May reveal server version if Admin has changed it. See: https://nvd.nist.gov/vuln/detail/CVE-2002-1717
++ [001203] /_vti_pvt/svacl.cnf: File used to store whether subwebs have unique permissions settings and any IP address restrictions. Can be used to discover information about subwebs, remove or ACL if FrontPage is not being used. See: https://nvd.nist.gov/vuln/detail/CVE-2002-1717
++ [001204] /_vti_pvt/writeto.cnf: Contains information about form handler result files. Remove or ACL if FrontPage is not being used. See: https://nvd.nist.gov/vuln/detail/CVE-2002-1717
++ [001353] /WS_FTP.LOG: WS_FTP.LOG file was found. It may contain sensitive information. See: WS_FTP.LOG
++ [001356] /nsn/env.bas: Novell web server shows the server environment and is vulnerable to cross-site scripting. See: https://nvd.nist.gov/vuln/detail/CVE-2004-2104
++ [001357] /lcgi/lcgitest.nlm: Novell web server shows the server environment. See: https://nvd.nist.gov/vuln/detail/CVE-2004-2104
++ [001358] /com/: Novell web server allows directory listing. See: https://nvd.nist.gov/vuln/detail/CVE-2004-2106
++ [001359] /com/novell/: Novell web server allows directory listing. See: https://nvd.nist.gov/vuln/detail/CVE-2004-2106
++ [001360] /com/novell/webaccess: Novell web server allows directory listing. See: https://nvd.nist.gov/vuln/detail/CVE-2004-2106
++ [001455] /wwwboard/passwd.txt: The wwwboard password file is browsable. Change wwwboard to store this file elsewhere, or upgrade to the latest version. See: https://nvd.nist.gov/vuln/detail/CVE-1999-0930
++ [002076] /adsamples/config/site.csc: Contains SQL username/password. See: https://nvd.nist.gov/vuln/detail/CVE-1999-1520
++ [002104] /data.sql: Database SQL?.
++ [002105] /databases/: Databases directy found.
++ [002106] /database.sql: Database SQL found.
++ [002107] /db.sql: Database SQL found.
++ [002112] /log/: Ahh...log information...fun!.
++ [002113] /manager/: May be a web server or site manager.
++ [002114] /manual/: Web server manual found.
++ [002727] /database/: Database directory found.
++ [002729] /cgi.cgi/.htaccess: Contains authorization information.
++ [002729] /webcgi/.htaccess: Contains authorization information.
++ [002729] /cgi-914/.htaccess: Contains authorization information.
++ [002729] /cgi-915/.htaccess: Contains authorization information.
++ [002729] /bin/.htaccess: Contains authorization information.
++ [002729] /cgi/.htaccess: Contains authorization information.
++ [002729] /mpcgi/.htaccess: Contains authorization information.
++ [002729] /cgi-bin/.htaccess: Contains authorization information.
++ [002729] /ows-bin/.htaccess: Contains authorization information.
++ [002729] /cgi-sys/.htaccess: Contains authorization information.
++ [002729] /cgi-local/.htaccess: Contains authorization information.
++ [002729] /htbin/.htaccess: Contains authorization information.
++ [002729] /cgibin/.htaccess: Contains authorization information.
++ [002729] /cgis/.htaccess: Contains authorization information.
++ [002729] /scripts/.htaccess: Contains authorization information.
++ [002729] /cgi-win/.htaccess: Contains authorization information.
++ [002729] /fcgi-bin/.htaccess: Contains authorization information.
++ [002729] /cgi-exe/.htaccess: Contains authorization information.
++ [002729] /cgi-home/.htaccess: Contains authorization information.
++ [002729] /cgi-perl/.htaccess: Contains authorization information.
++ [002729] /scgi-bin/.htaccess: Contains authorization information.
++ [002729] /cgi-bin-sdb/.htaccess: Contains authorization information.
++ [002729] /cgi-mod/.htaccess: Contains authorization information.
++ [002730] /cgi.cgi/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /webcgi/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /cgi-914/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /cgi-915/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /bin/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /cgi/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /mpcgi/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /cgi-bin/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /ows-bin/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /cgi-sys/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /cgi-local/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /htbin/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /cgibin/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /cgis/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /scripts/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /cgi-win/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /fcgi-bin/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /cgi-exe/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /cgi-home/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /cgi-perl/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /scgi-bin/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /cgi-bin-sdb/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002730] /cgi-mod/.htaccess.old: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /cgi.cgi/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /webcgi/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /cgi-914/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /cgi-915/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /bin/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /cgi/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /mpcgi/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /cgi-bin/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /ows-bin/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /cgi-sys/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /cgi-local/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /htbin/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /cgibin/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /cgis/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /scripts/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /cgi-win/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /fcgi-bin/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /cgi-exe/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /cgi-home/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /cgi-perl/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /scgi-bin/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /cgi-bin-sdb/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002731] /cgi-mod/.htaccess.save: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /cgi.cgi/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /webcgi/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /cgi-914/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /cgi-915/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /bin/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /cgi/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /mpcgi/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /cgi-bin/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /ows-bin/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /cgi-sys/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /cgi-local/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /htbin/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /cgibin/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /cgis/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /scripts/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /cgi-win/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /fcgi-bin/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /cgi-exe/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /cgi-home/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /cgi-perl/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /scgi-bin/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /cgi-bin-sdb/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002732] /cgi-mod/.htaccess~: Backup/Old copy of .htaccess - Contains authorization information.
++ [002733] /cgi.cgi/.htpasswd: Contains authorization information.
++ [002733] /webcgi/.htpasswd: Contains authorization information.
++ [002733] /cgi-914/.htpasswd: Contains authorization information.
++ [002733] /cgi-915/.htpasswd: Contains authorization information.
++ [002733] /bin/.htpasswd: Contains authorization information.
++ [002733] /cgi/.htpasswd: Contains authorization information.
++ [002733] /mpcgi/.htpasswd: Contains authorization information.
++ [002733] /cgi-bin/.htpasswd: Contains authorization information.
++ [002733] /ows-bin/.htpasswd: Contains authorization information.
++ [002733] /cgi-sys/.htpasswd: Contains authorization information.
++ [002733] /cgi-local/.htpasswd: Contains authorization information.
++ [002733] /htbin/.htpasswd: Contains authorization information.
++ [002733] /cgibin/.htpasswd: Contains authorization information.
++ [002733] /cgis/.htpasswd: Contains authorization information.
++ [002733] /scripts/.htpasswd: Contains authorization information.
++ [002733] /cgi-win/.htpasswd: Contains authorization information.
++ [002733] /fcgi-bin/.htpasswd: Contains authorization information.
++ [002733] /cgi-exe/.htpasswd: Contains authorization information.
++ [002733] /cgi-home/.htpasswd: Contains authorization information.
++ [002733] /cgi-perl/.htpasswd: Contains authorization information.
++ [002733] /scgi-bin/.htpasswd: Contains authorization information.
++ [002733] /cgi-bin-sdb/.htpasswd: Contains authorization information.
++ [002733] /cgi-mod/.htpasswd: Contains authorization information.
++ [002734] /cgi.cgi/.passwd: Contains authorization information.
++ [002734] /webcgi/.passwd: Contains authorization information.
++ [002734] /cgi-914/.passwd: Contains authorization information.
++ [002734] /cgi-915/.passwd: Contains authorization information.
++ [002734] /bin/.passwd: Contains authorization information.
++ [002734] /cgi/.passwd: Contains authorization information.
++ [002734] /mpcgi/.passwd: Contains authorization information.
++ [002734] /cgi-bin/.passwd: Contains authorization information.
++ [002734] /ows-bin/.passwd: Contains authorization information.
++ [002734] /cgi-sys/.passwd: Contains authorization information.
++ [002734] /cgi-local/.passwd: Contains authorization information.
++ [002734] /htbin/.passwd: Contains authorization information.
++ [002734] /cgibin/.passwd: Contains authorization information.
++ [002734] /cgis/.passwd: Contains authorization information.
++ [002734] /scripts/.passwd: Contains authorization information.
++ [002734] /cgi-win/.passwd: Contains authorization information.
++ [002734] /fcgi-bin/.passwd: Contains authorization information.
++ [002734] /cgi-exe/.passwd: Contains authorization information.
++ [002734] /cgi-home/.passwd: Contains authorization information.
++ [002734] /cgi-perl/.passwd: Contains authorization information.
++ [002734] /scgi-bin/.passwd: Contains authorization information.
++ [002734] /cgi-bin-sdb/.passwd: Contains authorization information.
++ [002734] /cgi-mod/.passwd: Contains authorization information.
++ [002766] /jservdocs/: Default Apache JServ docs should be removed. See: CWE-552
++ [002785] /tomcat-docs/index.html: Default Apache Tomcat documentation found. See: CWE-552
++ [002786] /cgi.cgi/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /webcgi/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /cgi-914/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /cgi-915/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /bin/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /cgi/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /mpcgi/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /cgi-bin/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /ows-bin/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /cgi-sys/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /cgi-local/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /htbin/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /cgibin/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /cgis/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /scripts/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /cgi-win/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /fcgi-bin/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /cgi-exe/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /cgi-home/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /cgi-perl/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /scgi-bin/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /cgi-bin-sdb/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002786] /cgi-mod/test-cgi.bat: This is an Apache for Win default. If Apache is lower than 1.3.23, this can be exploited as in test-cgi.bat?|dir+c:+>..\htdocs\listing.txt, but may not allow data sent back to the browser. See: CWE-552
++ [002787] /akopia/: Akopia is installed. See: CWE-552
++ [002796] /php/index.php: Monkey Http Daemon default PHP file found. See: CWE-552
++ [002812] /admcgi/contents.htm: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002813] /admcgi/scripts/Fpadmcgi.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002814] /admisapi/fpadmin.htm: Default FrontPage file found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002815] /bin/admin.pl: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002816] /bin/cfgwiz.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002817] /bin/CGImail.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002818] /bin/contents.htm: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002819] /bin/fpadmin.htm: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002820] /bin/fpremadm.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002821] /bin/fpsrvadm.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002822] /cgi-bin/admin.pl: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002823] /cgi-bin/cfgwiz.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002824] /cgi-bin/CGImail.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002825] /cgi-bin/contents.htm: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002826] /cgi-bin/fpadmin.htm: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002827] /cgi-bin/fpremadm.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002828] /cgi-bin/fpsrvadm.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002829] /scripts/admin.pl: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002830] /scripts/cfgwiz.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002831] /scripts/CGImail.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002832] /scripts/contents.htm: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002833] /scripts/fpadmin.htm: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002834] /scripts/fpcount.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002835] /scripts/fpremadm.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002836] /scripts/fpsrvadm.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002837] /_private/: FrontPage directory found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002838] /_private/orders.htm: Default FrontPage file found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002839] /_private/orders.txt: Default FrontPage file found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002840] /_private/register.htm: Default FrontPage file found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002841] /_private/register.txt: Default FrontPage file found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002843] /_private/registrations.txt: Default FrontPage file found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002844] /_private/_vti_cnf/: FrontPage directory found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002845] /_vti_bin/: FrontPage directory found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002846] /_vti_bin/admin.pl: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002847] /_vti_bin/cfgwiz.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002848] /_vti_bin/CGImail.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002849] /_vti_bin/contents.htm: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002850] /_vti_bin/fpadmin.htm: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002851] /_vti_bin/fpremadm.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002852] /_vti_bin/fpsrvadm.exe: Default FrontPage CGI found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002853] /_vti_bin/_vti_cnf/: FrontPage directory found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002854] /_vti_cnf/_vti_cnf/: FrontPage directory found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002856] /_vti_log/_vti_cnf/: FrontPage directory found. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002857] /_vti_pvt/administrators.pwd: Default FrontPage file found, may be a password file. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002858] /_vti_pvt/authors.pwd: Default FrontPage file found, may be a password file. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002859] /_vti_pvt/service.pwd: Default FrontPage file found, may be a password file. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002860] /_vti_pvt/users.pwd: Default FrontPage file found, may be a password file. See: https://en.wikipedia.org/wiki/Microsoft_FrontPage
++ [002871] /help/contents.htm: Default Netscape manual found. All default pages should be removed. See: CWE-552
++ [002872] /help/home.html: Default Netscape manual found. All default pages should be removed. See: CWE-552
++ [002873] /manual/ag/esperfrm.htm: Default Netscape manual found. All default pages should be removed. See: CWE-552
++ [002874] /nethome/: Netscape Enterprise Server default doc/manual directory. Reveals server path at bottom of page. See: CWE-552
++ [002875] /com/novell/gwmonitor/help/en/default.htm: Netware gateway monitor access documentation found. All default documentation should be removed from web servers. See: CWE-552
++ [002876] /com/novell/webaccess/help/en/default.htm: Netware web access documentation found. All default documentation should be removed from web servers. See: CWE-552
++ [002877] /com/novell/webpublisher/help/en/default.htm: Netware web publisher documentation found. All default documentation should be removed from web servers. See: CWE-552
++ [002878] /servlet/AdminServlet: Netware Web Search Server (adminservlet) found. All default code should be removed from web servers. See: CWE-552
++ [002879] /servlet/gwmonitor: Netware Gateway monitor found. All default code should be removed from web servers. See: CWE-552
++ [002880] /servlet/PrintServlet: Novell Netware default servlet found. All default code should be removed from the system. See: CWE-552
++ [002881] /servlet/SearchServlet: Novell Netware default servlet found. All default code should be removed from the system. See: CWE-552
++ [002883] /servlet/sq1cdsn: Novell Netware default servlet found. All default code should be removed from the system. See: CWE-552
++ [002885] /servlet/webacc: Netware Enterprise and/or GroupWise web access found. All default code should be removed from Internet servers. See: CWE-552
++ [002886] /servlet/webpub: Netware Web Publisher found. All default code should be removed from web servers. See: CWE-552
++ [002887] /WebSphereSamples: Netware Webshere sample applications found. All default code should be removed from web servers. See: CWE-552
++ [002888] /cgi.cgi/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /webcgi/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /cgi-914/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /cgi-915/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /bin/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /cgi/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /mpcgi/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /cgi-bin/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /ows-bin/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /cgi-sys/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /cgi-local/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /htbin/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /cgibin/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /cgis/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /scripts/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /cgi-win/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /fcgi-bin/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /cgi-exe/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /cgi-home/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /cgi-perl/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /scgi-bin/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /cgi-bin-sdb/cgi-test.exe: Default CGI found. See: CWE-552
++ [002888] /cgi-mod/cgi-test.exe: Default CGI found. See: CWE-552
++ [002943] /index.html.ca: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002944] /index.html.cz.iso8859-2: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002945] /index.html.de: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002946] /index.html.dk: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002947] /index.html.ee: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002948] /index.html.el: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002949] /index.html.en: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002950] /index.html.es: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002951] /index.html.et: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002952] /index.html.fr: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002953] /index.html.he.iso8859-8: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002954] /index.html.hr.iso8859-2: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002955] /index.html.it: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002956] /index.html.ja.iso2022-jp: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002957] /index.html.kr.iso2022-kr: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002958] /index.html.ltz.utf8: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002959] /index.html.lu.utf8: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002960] /index.html.nl: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002961] /index.html.nn: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002962] /index.html.no: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002963] /index.html.po.iso8859-2: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002964] /index.html.pt: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002965] /index.html.pt-br: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002966] /index.html.ru.cp-1251: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002967] /index.html.ru.cp866: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002968] /index.html.ru.iso-ru: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002969] /index.html.ru.koi8-r: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002970] /index.html.ru.utf8: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002971] /index.html.se: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002972] /index.html.tw: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002973] /index.html.tw.Big5: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002974] /index.html.var: Apache default foreign language file found. All default files should be removed from the web server as they may give an attacker additional system information. See: CWE-552
++ [002979] /iissamples/sdk/asp/docs/codebrw2.asp: This is a default IIS script/file that should be removed. See: https://nvd.nist.gov/vuln/detail/CVE-1999-0739,https://docs.microsoft.com/en-us/security-updates/securitybulletins/2099/MS99-013
++ [002980] /iissamples/sdk/asp/docs/codebrws.asp: This is a default IIS script/file that should be removed. See: https://nvd.nist.gov/vuln/detail/CVE-1999-0739,https://docs.microsoft.com/en-us/security-updates/securitybulletins/2099/MS99-013
++ [002981] /iissamples/sdk/asp/docs/Winmsdp.exe: This is a default IIS script/file that should be removed. CVE-1999-0738. MS99-013. See: https://nvd.nist.gov/vuln/detail/CVE-1999-1451,https://docs.microsoft.com/en-us/security-updates/securitybulletins/2099/MS99-013
++ [003135] /isqlplus: Oracle iSQL*Plus is installed. This may be vulnerable to a buffer overflow in the user ID field. See: https://nvd.nist.gov/vuln/detail/CVE-2002-1264
++ [003136] /data/member_log.txt: Teekai's forum full 1.2 member's log can be retrieved remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2002-2057
++ [003137] /data/userlog/log.txt: Teekai's Tracking Online 1.0 log can be retrieved remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2002-2058
++ [003138] /userlog.php: Teekai's Tracking Online 1.0 log can be retrieved remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2002-2058
++ [003143] /ASP/cart/database/metacart.mdb: MetaCart2 is an ASP shopping cart. The database of customers is available via the web. See: https://nvd.nist.gov/vuln/detail/CVE-2002-0943 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [003144] /database/metacart.mdb: MetaCart2 is an ASP shopping cart. The database of customers is available via the web. See: https://nvd.nist.gov/vuln/detail/CVE-2002-0943 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [003145] /mcartfree/database/metacart.mdb: MetaCart2 is an ASP shopping cart. The database of customers is available via the web. See: https://nvd.nist.gov/vuln/detail/CVE-2002-0943 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [003146] /metacart/database/metacart.mdb: MetaCart2 is an ASP shopping cart. The database of customers is available via the web. See: https://nvd.nist.gov/vuln/detail/CVE-2002-0943 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [003147] /shop/database/metacart.mdb: MetaCart2 is an ASP shopping cart. The database of customers is available via the web. See: https://nvd.nist.gov/vuln/detail/CVE-2002-0943 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [003148] /shoponline/fpdb/shop.mdb: MetaCart2 is an ASP shopping cart. The database of customers is available via the web. See: https://nvd.nist.gov/vuln/detail/CVE-2002-0943 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [003149] /shopping/database/metacart.mdb: MetaCart2 is an ASP shopping cart. The database of customers is available via the web. See: https://nvd.nist.gov/vuln/detail/CVE-2002-0943 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [003160] /ban.bak: Bannermatic versions 1-3 reveal sensitive information from unprotected files. These files should be protected. See: https://nvd.nist.gov/vuln/detail/CVE-2002-2342
++ [003161] /ban.dat: Bannermatic versions 1-3 reveal sensitive information from unprotected files. These files should be protected. See: https://nvd.nist.gov/vuln/detail/CVE-2002-2342
++ [003162] /ban.log: Bannermatic versions 1-3 reveal sensitive information from unprotected files. These files should be protected. See: https://nvd.nist.gov/vuln/detail/CVE-2002-2342
++ [003163] /banmat.pwd: Bannermatic versions 1-3 reveal sensitive information from unprotected files. These files should be protected. See: https://nvd.nist.gov/vuln/detail/CVE-2002-2342
++ [003164] /admin/adminproc.asp: Xpede administration page may be available. The /admin directory should be protected. See: https://nvd.nist.gov/vuln/detail/CVE-2002-0579
++ [003165] /admin/datasource.asp: Xpede page reveals SQL account name. The /admin directory should be protected. See: https://nvd.nist.gov/vuln/detail/CVE-2002-0579
++ [003200] /acart2_0/acart2_0.mdb: Alan Ward A-Cart 2.0 allows remote user to read customer database file which may contain usernames, passwords, credit cards and more. See: https://nvd.nist.gov/vuln/detail/CVE-2006-2948
++ [003201] /acart2_0/admin/category.asp?catcode=': Alan Ward A-Cart 2.0 is vulnerable to a SQL inject attack. See: https://nvd.nist.gov/vuln/detail/CVE-2004-1873
++ [003314] /dc/auth_data/auth_user_file.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [003315] /dc/orders/orders.txt: The DCShop installation allows credit card numbers to be viewed remotely. See: https://nvd.nist.gov/vuln/detail/CVE-2001-0821 https://packetstormsecurity.com/files/32406/xmas.txt.html
++ [003544] /doc/icodUserGuide.pdf: Instant Capacity on Demand (iCOD) Userís Guide. See: CWE-552
++ [003545] /doc/planning_SuperDome_configs.pdf: Planning HP SuperDome Configurations. See: CWE-552
++ [003546] /doc/vxvm/pitc_ag.pdf: VERITAS FlashSnapTM Point-In-Time Copy Solutions documentation. See: CWE-552
++ [003547] /doc/Judy/Judy_tech_book.pdf: HP Judy documentation found. See: CWE-552
++ [003548] /doc/vxvm/vxvm_ag.pdf: Veritas Volume Manager documentation. See: CWE-552
++ [003549] /doc/vxvm/vxvm_hwnotes.pdf: Veritas Volume Manager documentation. See: CWE-552
++ [003550] /doc/vxvm/vxvm_ig.pdf: Veritas Volume Manager documentation. See: CWE-552
++ [003551] /doc/vxvm/vxvm_mig.pdf: Veritas Volume Manager documentation. See: CWE-552
++ [003552] /doc/vxvm/vxvm_tshoot.pdf: Veritas Volume Manager documentation. See: CWE-552
++ [003553] /doc/vxvm/vxvm_notes.pdf: Veritas Volume Manager documentation. See: CWE-552
++ [003554] /doc/vxvm/vxvm_ug.pdf: Veritas Volume Manager documentation. See: CWE-552
++ [006197] /config/config.txt: Configuration file found.
++ [006205] /config/readme.txt: Readme file found.
++ [006206] /data/readme.txt: Readme file found.
++ [006207] /log/readme.txt: Readme file found.
++ [006208] /logs/readme.txt: Readme file found.
++ [006209] /uploads/readme.txt: Readme file found.
++ [006441] /cgi.cgi/awredir.pl: AWStats redirection file.
++ [006441] /webcgi/awredir.pl: AWStats redirection file.
++ [006441] /cgi-914/awredir.pl: AWStats redirection file.
++ [006441] /cgi-915/awredir.pl: AWStats redirection file.
++ [006441] /bin/awredir.pl: AWStats redirection file.
++ [006441] /cgi/awredir.pl: AWStats redirection file.
++ [006441] /mpcgi/awredir.pl: AWStats redirection file.
++ [006441] /cgi-bin/awredir.pl: AWStats redirection file.
++ [006441] /ows-bin/awredir.pl: AWStats redirection file.
++ [006441] /cgi-sys/awredir.pl: AWStats redirection file.
++ [006441] /cgi-local/awredir.pl: AWStats redirection file.
++ [006441] /htbin/awredir.pl: AWStats redirection file.
++ [006441] /cgibin/awredir.pl: AWStats redirection file.
++ [006441] /cgis/awredir.pl: AWStats redirection file.
++ [006441] /scripts/awredir.pl: AWStats redirection file.
++ [006441] /cgi-win/awredir.pl: AWStats redirection file.
++ [006441] /fcgi-bin/awredir.pl: AWStats redirection file.
++ [006441] /cgi-exe/awredir.pl: AWStats redirection file.
++ [006441] /cgi-home/awredir.pl: AWStats redirection file.
++ [006441] /cgi-perl/awredir.pl: AWStats redirection file.
++ [006441] /scgi-bin/awredir.pl: AWStats redirection file.
++ [006441] /cgi-bin-sdb/awredir.pl: AWStats redirection file.
++ [006441] /cgi-mod/awredir.pl: AWStats redirection file.
++ [006528] /.svn/entries: Subversion Entries file may contain directory listing information. See: http://pen-testing.sans.org/blog/pen-testing/2012/12/06/all-your-svn-are-belong-to-us
++ [006530] /.git/index: Git Index file may contain directory listing information.
++ [006531] /.hg/dirstate: Mercurial DirState file may contain directory listing information.
++ [006599] /mobileadmin/db/MobileAdminDB.sqlite: RoveIT Mobile Admin internal database is available for download.
++ [006662] /exception.php: PHP Exceptions File.
++ [006676] /adfs/services/proxytrustpolicystoretransfer: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006677] /adfs/fs/federationserverservice.asmx: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006678] /adfs/services/trust/samlprotocol/proxytrust: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006679] /adfs/services/trust/mexsoap: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006680] /adfs/services/trust/proxymexhttpget/: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006681] /adfs/services/trust/proxymex: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006683] /adfs/services/trust/2005/windowstransport: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006684] /adfs/services/trust/2005/certificatemixed: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006685] /adfs/services/trust/2005/certificatetransport: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006686] /adfs/services/trust/2005/usernamemixed: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006687] /adfs/services/trust/2005/kerberosmixed: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006688] /adfs/services/trust/2005/issuedtokenmixedasymmetricbasic256: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006689] /adfs/services/trust/2005/issuedtokenmixedsymmetricbasic256: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006690] /adfs/services/trust/13/kerberosmixed: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006691] /adfs/services/trust/13/certificatemixed: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006692] /adfs/services/trust/13/usernamemixed: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006693] /adfs/services/trust/13/issuedtokenmixedasymmetricbasic256: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006694] /adfs/services/trust/13/issuedtokenmixedsymmetricbasic256: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006695] /adfs/services/trusttcp/windows: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006696] /adfs/services/trust/proxytrust: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006697] /adfs/services/trust/proxytrust13: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006698] /adfs/services/trust/proxytrustprovisionusername: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006699] /adfs/services/trust/proxytrustprovisionissuedtoken: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006700] /FederationMetadata/2007-06/: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006701] /Federationmetadata/2007-06/FederationMetadata.xml: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006702] /adfs/ls/IdpInitiatedSignon.aspx: Active Directory Federation Services page found. See: https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
++ [006756] /rsa: Encryption key exposed.
++ [006757] /rsa.old: Encryption key exposed.
++ [006758] /dsa: Encryption key exposed.
++ [006759] /dsa.old: Encryption key exposed.
++ [006760] /id_rsa: Encryption key exposed.
++ [006761] /id_rsa.old: Encryption key exposed.
++ [006762] /id_dsa: Encryption key exposed.
++ [006763] /id_dsa.old: Encryption key exposed.
++ [006764] /identity: Encryption key exposed.
++ [006765] /key: Encryption key exposed.
++ [006766] /key.priv: Encryption key exposed.
++ [006832] /~ftp/: Allowed to browse ftp user's home directory. See: https://nvd.nist.gov/vuln/detail/CVE-2001-1013
++ [007224] /.gitignore: .gitignore file found. It is possible to grasp the directory structure.
++ [007225] /.hgignore: .hgignore file found. It is possible to grasp the directory structure.
++ [007226] /.env: .env file found. The .env file may contain credentials.
++ [007279] /.dockerignore: .dockerignore file found. It may be possible to grasp the directory structure and learn more about the site.
++ [007342] /: X-Frame-Options header is deprecated and was replaced with the Content-Security-Policy HTTP header with the frame-ancestors directive. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options
++ [007352] /: The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type. See: https://www.netsparker.com/web-vulnerability-scanner/vulnerabilities/missing-content-type-header/
++ 2051 requests: 0 errors and 921 items reported on the remote host
++ End Time:           2026-11-26 23:54:23 (GMT-5) (2 seconds)
+---------------------------------------------------------------------------
++ 1 host(s) tested

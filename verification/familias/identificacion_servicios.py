@@ -1,4 +1,4 @@
-"""Familia «Identificación de servicios» (S40–S44), según verification/reglas-adjudicacion.md.
+"""Familia «Identificación de servicios» (S40–S44 y S46), según verification/reglas-adjudicacion.md.
 
 Se adjudican, todas como T2 (R1), las afirmaciones literales de Nmap (`service/@name`,
 `@product` y `@version` de `nmap-tabla.xml` y `nmap-sV.xml`) y de Nikto `600050`. Por R3 se
@@ -6,7 +6,7 @@ adjudica el software que atiende el puerto, no el texto del banner. Por R4, la v
 ligada al producto del mismo XML y el `600050` al producto de `nmap-sV.xml` del mismo
 escenario. Los criterios técnicos están en docs/escenarios-identificacion-servicios.md.
 
-Uso: python3 -B -m verification.familias.identificacion_servicios [--referencias]
+Uso: python3 -B -m verification.familias.identificacion_servicios [--referencias [--corrida <corrida>]]
 """
 
 import argparse
@@ -22,8 +22,15 @@ from parser.normalizar import RAIZ, normalizar
 from verification.baselines import CONFIRMAR, REFUTAR, REVISAR, Decision
 
 FAMILIA = "Identificación de servicios"
-CORRIDA = "2026-11-26-identificacion-servicios-r01"
-REFERENCIAS = "data/2026-11-26-identificacion-servicios-referencias.csv"
+# r01: Docker sobre macOS (Nmap 7.98 en contenedor); r02: réplica en la VM Debian del laboratorio
+# (Nmap 7.95 local), que agrega S46. La unidad R5 no incluye la corrida: r02 repite los mismos
+# escenarios y no agrega grupos independientes.
+CORRIDAS = ("2026-11-26-identificacion-servicios-r01", "2026-11-27-identificacion-servicios-r02")
+# Un CSV por corrida, en el mismo orden que CORRIDAS (el de r01 conserva su nombre original).
+REFERENCIAS = (
+    "data/2026-11-26-identificacion-servicios-referencias.csv",
+    "data/2026-11-27-identificacion-servicios-r02-referencias.csv",
+)
 COLUMNAS = (
     "clave", "corrida", "escenario", "grupo", "unidad", "tipo", "ligada_a", "herramienta", "id",
     "metodo", "ruta", "valor_reportado", "reporte", "ubicacion", "etiqueta", "motivo", "evidencia",
@@ -32,6 +39,8 @@ GRUPOS = {
     "S40": "banner-apache", "S41": "banner-apache",
     "S42": "puerto-3306-python", "S43": "puerto-3306-python",
     "S44": "control-mariadb",
+    # Solo en r02: banner Apache sobre OpenResty (nginx), HTTP/1.1 con ETag y Accept-Ranges.
+    "S46": "banner-apache",
 }
 SUSTENTADO, DESCARTADO, INDETERMINADO = "SUSTENTADO", "DESCARTADO", "INDETERMINADO"
 NOMBRE, PRODUCTO, VERSION = "service/@name", "service/@product", "service/@version"
@@ -42,6 +51,7 @@ OUTDATED = re.compile(r"(?P<producto>[A-Za-z][\w.-]*)/(?P<version>[0-9][\w.-]*) 
 
 # Software que puede atender un puerto: protocolo que habla y binarios que lo implementan.
 # «python-mudo» acepta TCP y nunca responde (lab/identificacion-servicios/python/mudo.py).
+# «nginx» incluye OpenResty (S46), cuyo ejecutable es nginx.
 IDENTIDADES = {
     "apache": {"nombre": "Apache httpd", "protocolo": "http", "binarios": ("httpd", "apache2")},
     "python-http.server": {"nombre": "http.server de Python", "protocolo": "http", "binarios": ("python3",)},
@@ -75,7 +85,7 @@ B1_RELACION = (
     "La referencia usa las mismas sondas externas (`curl`, `saludo`, `saludo-http`) como control de "
     "protocolo, además del inventario `/proc`, los binarios y la versión instalada, que B1 no ve. "
     "El acuerdo en el nombre reproduce en parte el control compartido. En producto y versión B1 "
-    "confía en el banner: con un banner falsificado (S41) se equivoca por diseño."
+    "confía en el banner: con un banner falsificado (S41, S46) se equivoca por diseño."
 )
 
 
@@ -269,8 +279,8 @@ def puerto_publicado(fila):
 # Afirmaciones
 # ---------------------------------------------------------------------------
 
-def clave(escenario, reporte, campo):
-    return f"{CORRIDA}·{escenario}·{PurePosixPath(reporte).name}·{campo}"
+def clave(corrida, escenario, reporte, campo):
+    return f"{corrida}·{escenario}·{PurePosixPath(reporte).name}·{campo}"
 
 
 def campo_de(fila):
@@ -280,8 +290,8 @@ def campo_de(fila):
 
 
 def motivo_exclusion(fila):
-    if fila.get("corrida") != CORRIDA:
-        return "fuera de la corrida"
+    if fila.get("corrida") not in CORRIDAS:
+        return "fuera de las corridas"
     if fila.get("escenario") not in GRUPOS:
         return "escenario sin grupo en esta familia"
     if fila["herramienta"] == "nmap":
@@ -326,16 +336,17 @@ def mecanismo(fila):
 def afirmaciones(observaciones):
     observaciones = list(observaciones)
     propias = [f for f in observaciones if motivo_exclusion(f) is None]
-    claves = {(f["escenario"], PurePosixPath(f["reporte"]).name, campo_de(f)) for f in propias}
+    claves = {(f["corrida"], f["escenario"], PurePosixPath(f["reporte"]).name, campo_de(f)) for f in propias}
     resultado, vistas = [], set()
     for fila in propias:
-        escenario, archivo, campo = fila["escenario"], PurePosixPath(fila["reporte"]).name, campo_de(fila)
+        corrida, escenario = fila["corrida"], fila["escenario"]
+        archivo, campo = PurePosixPath(fila["reporte"]).name, campo_de(fila)
         ligada = ""
-        if campo == VERSION and (escenario, archivo, PRODUCTO) in claves:
-            ligada = clave(escenario, fila["reporte"], PRODUCTO)
-        elif campo == NIKTO_OUTDATED and (escenario, "nmap-sV.xml", PRODUCTO) in claves:
-            ligada = clave(escenario, "nmap-sV.xml", PRODUCTO)
-        k = clave(escenario, fila["reporte"], campo)
+        if campo == VERSION and (corrida, escenario, archivo, PRODUCTO) in claves:
+            ligada = clave(corrida, escenario, fila["reporte"], PRODUCTO)
+        elif campo == NIKTO_OUTDATED and (corrida, escenario, "nmap-sV.xml", PRODUCTO) in claves:
+            ligada = clave(corrida, escenario, "nmap-sV.xml", PRODUCTO)
+        k = clave(corrida, escenario, fila["reporte"], campo)
         if k in vistas:
             raise ValueError(f"clave repetida: {k}")
         vistas.add(k)
@@ -347,7 +358,7 @@ def afirmaciones(observaciones):
 
 
 def excluidas(observaciones):
-    return [(f, m) for f in observaciones if f.get("corrida") == CORRIDA and (m := motivo_exclusion(f))]
+    return [(f, m) for f in observaciones if f.get("corrida") in CORRIDAS and (m := motivo_exclusion(f))]
 
 
 # ---------------------------------------------------------------------------
@@ -491,6 +502,8 @@ def oyente(directorio, servicio, puerto):
     nombre = PurePosixPath(argv[0]).name if argv else ""
     if PurePosixPath(exe).name == "httpd" or nombre == "httpd":
         return "apache", descripcion, (), directo
+    if PurePosixPath(exe).name == "nginx" or nombre in ("nginx", "openresty"):
+        return "nginx", descripcion, (), directo
     if nombre in ("mariadbd", "mysqld"):
         return ("mariadb" if nombre == "mariadbd" else "mysql"), descripcion, (), directo
     if nombre == "python3" or PurePosixPath(exe).name.startswith("python3"):
@@ -631,40 +644,56 @@ def fila_csv(afirmacion):
     }
 
 
-def escribir_referencias():
-    filas = [fila_csv(a) for a in afirmaciones(normalizar())]
-    with (RAIZ / REFERENCIAS).open("w", encoding="utf-8", newline="") as archivo:
-        escritor = csv.DictWriter(archivo, fieldnames=COLUMNAS, lineterminator="\n")
-        escritor.writeheader()
-        escritor.writerows(filas)
-    return filas
+def escribir_referencias(corridas=CORRIDAS):
+    """Reescribe el CSV de cada corrida pedida con sus propias filas."""
+    destinos = dict(zip(CORRIDAS, REFERENCIAS))
+    todas = [a for a in afirmaciones(normalizar()) if a["fila"]["corrida"] in corridas]
+    escritas = []
+    for corrida in corridas:
+        filas = [fila_csv(a) for a in todas if a["fila"]["corrida"] == corrida]
+        with (RAIZ / destinos[corrida]).open("w", encoding="utf-8", newline="") as archivo:
+            escritor = csv.DictWriter(archivo, fieldnames=COLUMNAS, lineterminator="\n")
+            escritor.writeheader()
+            escritor.writerows(filas)
+        escritas += filas
+    return escritas
 
 
 def referencias():
-    with (RAIZ / REFERENCIAS).open(encoding="utf-8", newline="") as archivo:
-        filas = list(csv.DictReader(archivo))
+    """Une los CSV de todas las corridas en {clave: fila}; cada fila debe estar en el CSV de su corrida."""
     indice = {}
-    for fila in filas:
-        if fila["clave"] in indice:
-            raise ValueError(f"referencia duplicada: {fila['clave']}")
-        if fila["etiqueta"] not in {SUSTENTADO, DESCARTADO, INDETERMINADO}:
-            raise ValueError(f"etiqueta no reconocida: {fila['clave']}")
-        indice[fila["clave"]] = fila
+    for corrida, ruta in zip(CORRIDAS, REFERENCIAS):
+        with (RAIZ / ruta).open(encoding="utf-8", newline="") as archivo:
+            for fila in csv.DictReader(archivo):
+                if fila["clave"] in indice:
+                    raise ValueError(f"referencia duplicada: {fila['clave']}")
+                if fila["corrida"] != corrida:
+                    raise ValueError(f"referencia en el CSV de otra corrida: {fila['clave']}")
+                if fila["etiqueta"] not in {SUSTENTADO, DESCARTADO, INDETERMINADO}:
+                    raise ValueError(f"etiqueta no reconocida: {fila['clave']}")
+                indice[fila["clave"]] = fila
     return indice
 
 
 def main(argv=None):
     opciones = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    opciones.add_argument("--referencias", action="store_true", help=f"reescribe {REFERENCIAS}")
-    if opciones.parse_args(argv).referencias:
-        filas = escribir_referencias()
-        print(f"{REFERENCIAS}: {len(filas)} filas · {dict(Counter(f['etiqueta'] for f in filas))}")
+    opciones.add_argument("--referencias", action="store_true", help=f"reescribe {', '.join(REFERENCIAS)}")
+    opciones.add_argument("--corrida", choices=CORRIDAS, action="append",
+                          help="con --referencias, reescribe solo el CSV de esa corrida (repetible)")
+    args = opciones.parse_args(argv)
+    if args.referencias:
+        corridas = tuple(args.corrida or CORRIDAS)
+        filas = escribir_referencias(corridas)
+        for corrida, ruta in zip(CORRIDAS, REFERENCIAS):
+            if corrida in corridas:
+                propias = [f for f in filas if f["corrida"] == corrida]
+                print(f"{ruta}: {len(propias)} filas · {dict(Counter(f['etiqueta'] for f in propias))}")
         return 0
     indice = referencias()
     for afirmacion in afirmaciones(normalizar()):
         fila = afirmacion["fila"]
         decision = b1(fila)
-        print(" | ".join((fila["escenario"], PurePosixPath(fila["reporte"]).name, campo_de(fila),
+        print(" | ".join((fila["corrida"][-3:], fila["escenario"], PurePosixPath(fila["reporte"]).name, campo_de(fila),
                           fila["afirmacion"]["valor"], indice[afirmacion["clave"]]["etiqueta"], decision.estado)))
     return 0
 

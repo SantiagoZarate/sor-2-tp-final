@@ -1,0 +1,18 @@
+- Nikto v2.6.1
+---------------------------------------------------------------------------
++ Target IP:          127.0.0.1
++ Target Hostname:    127.0.0.1
++ Target Port:        18128
++ Platform:           Unknown
++ Start Time:         2026-11-26 23:54:07 (GMT-5)
+---------------------------------------------------------------------------
++ Server: nginx/1.30.7
++ [999990] OPTIONS: Allowed HTTP Methods: GET, HEAD, OPTIONS, PUT, DELETE .
++ [400001] HTTP method ('Allow' Header): 'PUT' method could allow clients to save files on the web server.
++ [400000] HTTP method ('Allow' Header): 'DELETE' may allow clients to remove files on the web server.
++ [999995] /nikto-test-ILFwOBB9.html: HTTP method 'PUT' allows clients to save files on the web server. See: https://portswigger.net/kb/issues/00100900_http-put-method-is-enabled
++ [999994] /nikto-test-ILFwOBB9.html: HTTP method 'DELETE' allows clients to delete files on the web server. See: https://cwe.mitre.org/data/definitions/650.html
++ 25 requests: 0 errors and 5 items reported on the remote host
++ End Time:           2026-11-26 23:54:17 (GMT-5) (10 seconds)
+---------------------------------------------------------------------------
++ 1 host(s) tested

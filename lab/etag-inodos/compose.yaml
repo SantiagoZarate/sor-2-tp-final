@@ -87,3 +87,13 @@ services:
     volumes:
       - *app-codigo
       - *app-portada
+
+  s45-app-compilacion-stat:
+    <<: *app
+    ports: ["127.0.0.1:18145:8080"]
+    environment:
+      ETAG_ESQUEMA: compilacion-stat
+      APP_COMPILACION: "2645"
+    volumes:
+      - *app-codigo
+      - *app-portada

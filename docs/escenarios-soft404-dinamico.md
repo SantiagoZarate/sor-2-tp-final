@@ -40,3 +40,25 @@ Los README son textos de laboratorio inocuos, sin credenciales ni datos personal
 Los avisos de un mismo escenario que el mismo mecanismo hace fallar no son casos independientes: comparten servidor, plantilla y causa. Para entrenar o evaluar, conviene agrupar por **mecanismo × escenario** (p. ej. `S36 · reserva con token`, `S38 · reserva con token`, `S38 · archivo real`, `S39 · archivo real`), elegir uno o pocos avisos representativos por grupo y validar con particiones por grupo, nunca por aviso. M1 no debe ver el escenario, el puerto ni los nombres de archivos internos.
 
 Script: [`scans/adquirir-soft404-dinamico.sh`](../scans/adquirir-soft404-dinamico.sh). Control: [`scans/lib/control-soft404.py`](../scans/lib/control-soft404.py).
+
+## Réplica r02 en la VM Debian
+
+`r02` repite los mismos cuatro escenarios (S36–S39) en la VM Debian del laboratorio, como las tandas anteriores. No agrega escenarios nuevos: el compose, la configuración de Nginx, `app.py`, los puertos, el alcance de Nikto y los GET del control son los de `r01`. Es una réplica del mismo grupo, no un grupo independiente: en `verification/familias/soft404_dinamico.py` la clave incluye la corrida y la unidad sigue siendo `<escenario>·<mecanismo>`. Cada corrida tiene su CSV de referencia (`data/2026-11-26-soft404-dinamico-referencias.csv` para `r01`, sin cambios, y `data/2026-11-27-soft404-dinamico-r02-referencias.csv`).
+
+Cambios en los scripts:
+
+- [`scans/adquirir-soft404-dinamico.sh`](../scans/adquirir-soft404-dinamico.sh) ahora funciona en macOS (Bash 3.2) y en Debian (Bash 5). Usa `timeout` si existe y, si no, `perl alarm`; usa `sha256sum` o `shasum -a 256`; detecta `stat -c` o `stat -f` y deja todo registrado en `entorno.txt`. Las rutas de Nikto salen de `NIKTO_BIN`, `NIKTO_EXECDIR`, `NIKTO_PLUGINDIR`, `NIKTO_TEMPLATEDIR` y `NIKTO_DBDIR`. Los valores por defecto son el prefijo de Homebrew en macOS y `~/.local/share/nikto-2.6.1/program` en los demás sistemas. Si `jq` no está instalado (la VM no lo tiene), `avisos-por-id` se calcula con `python3` en el mismo formato. Sobre los JSON de `r01`, el resultado fue byte a byte igual al de `jq`. `insumos` agrega el SHA-256 de `nikto.pl` cuando el ejecutable es un wrapper.
+- [`scans/lib/control-soft404.py`](../scans/lib/control-soft404.py) agrega al final del TSV la columna `sha_crudo_ausente`, con el SHA-256 del cuerpo crudo de la ruta aleatoria. No quita ni reordena columnas. También guarda `NNNN-ausente.cuerpo` cuando ese cuerpo crudo difiere del de la ruta informada. En `r01` faltaba ese dato, así que B1 no podía aplicar la parte «mismo cuerpo crudo → refutar» de su regla. En `r02` sí puede hacerlo. Igual se abstiene ante el token, porque el cuerpo crudo cambia de una solicitud a otra; eso era lo esperado.
+
+Diferencias de entorno (`r01` → `r02`):
+
+| Aspecto | `r01` | `r02` |
+| --- | --- | --- |
+| Anfitrión | macOS 15 (Darwin 24), Docker de OrbStack | Debian 13 arm64 (Linux 6.12), Docker 29.10.0, Compose v5.8.0 |
+| Bash, límite de tiempo, SHA-256 | 3.2, `perl alarm`, `sha256sum` | 5.2, `timeout` de GNU, `sha256sum` |
+| Nikto 2.6.1 | Homebrew (`/opt/homebrew/...`) | Tarball en `~/.local/share/nikto-2.6.1/program`, con un wrapper `bin/nikto` |
+| Insumos de Nikto | `db_tests`, `db_404_strings`, `nikto_core`, `nikto_tests` y `nikto_report_json` | Mismos SHA-256. `LW2.pm` cambia (`d3aa4ae9…` frente a `075baeb7…`) |
+| Perl, Python del anfitrión, curl | 5.34.1, 3.15.2, 8.7.1 | 5.40.1, 3.13.5, 8.14.1 |
+| Imágenes | Mismos digests de repositorio (`nginx@sha256:caf4e1e0…`, `python@sha256:5862d971…`) | Ídem; cambia el ID local de la imagen nginx/python (otro almacén de imágenes) |
+| Zona horaria de `nikto.stdout.txt` | GMT-3 | GMT-5 (las marcas `utc=` de `*.comando.txt` son UTC en ambas) |
+| Árbol de `/srv/sitio` (S38/S39) | `index.html`, `data/readme.txt`, `uploads/readme.txt` | Los mismos, más cinco archivos AppleDouble `._*` de 163 bytes. Llegaron a la VM con la copia inicial de `lab/`. Ninguna solicitud de Nikto los pidió (`acceso`), y ningún aviso los nombra |

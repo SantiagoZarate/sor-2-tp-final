@@ -1,0 +1,3 @@
+servicio=s37-nginx-estatica
+alcance=http://127.0.0.1:18137/
+nikto=-Tuning 2 -Plugins tests;report_json

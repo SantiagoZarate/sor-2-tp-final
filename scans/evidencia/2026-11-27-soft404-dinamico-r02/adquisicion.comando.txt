@@ -1,0 +1,4 @@
+host=Debian VM del laboratorio (ssh santiago@192.168.64.6)
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: PATH=/home/santiago/sor2-r02.hNo3hTQh/bin:$PATH bash scans/adquirir-soft404-dinamico.sh . scans/evidencia/2026-11-27-soft404-dinamico-r02
+nota: stdout y stderr combinados en adquisicion.stdout.txt

@@ -1,0 +1,223 @@
+name: sor2-2026-11-27-metodos-http-r02
+services:
+  s28-nginx-escritura:
+    command:
+      - sh
+      - -euc
+      - cp /sor2/index.html /usr/share/nginx/html/index.html && chown nginx:nginx
+        /usr/share/nginx/html/index.html && exec nginx -g 'daemon off;'
+    image: nginx:1.30.7-alpine
+    networks:
+      default: null
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /usr/share/nginx/html:uid=101,gid=101,mode=0755
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/metodos-http/nginx/default.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/metodos-http/nginx/index.html
+        target: /sor2/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/metodos-http/nginx/escritura.conf
+        target: /etc/nginx/sor2-metodos.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18128"
+        protocol: tcp
+  s29-nginx-solo-anuncio:
+    command:
+      - sh
+      - -euc
+      - cp /sor2/index.html /usr/share/nginx/html/index.html && chown nginx:nginx
+        /usr/share/nginx/html/index.html && exec nginx -g 'daemon off;'
+    image: nginx:1.30.7-alpine
+    networks:
+      default: null
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /usr/share/nginx/html:uid=101,gid=101,mode=0755
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/metodos-http/nginx/default.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/metodos-http/nginx/index.html
+        target: /sor2/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/metodos-http/nginx/solo-anuncio.conf
+        target: /etc/nginx/sor2-metodos.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18129"
+        protocol: tcp
+  s30-apache-escritura:
+    command:
+      - sh
+      - -euc
+      - cp /sor2/index.html /usr/local/apache2/htdocs/index.html && chown www-data:www-data
+        /usr/local/apache2/htdocs/index.html && exec httpd-foreground -c 'Include
+        conf/extra/sor2-registro.conf' -c 'Include conf/extra/sor2-metodos.conf'
+    image: httpd:2.4.71
+    networks:
+      default: null
+    tmpfs:
+      - /usr/local/apache2/htdocs:uid=33,gid=33,mode=0755
+      - /usr/local/apache2/var:uid=33,gid=33,mode=0755
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/metodos-http/apache/registro.conf
+        target: /usr/local/apache2/conf/extra/sor2-registro.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/metodos-http/apache/index.html
+        target: /sor2/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/metodos-http/apache/escritura.conf
+        target: /usr/local/apache2/conf/extra/sor2-metodos.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18130"
+        protocol: tcp
+  s31-apache-solo-anuncio:
+    command:
+      - sh
+      - -euc
+      - cp /sor2/index.html /usr/local/apache2/htdocs/index.html && chown www-data:www-data
+        /usr/local/apache2/htdocs/index.html && exec httpd-foreground -c 'Include
+        conf/extra/sor2-registro.conf' -c 'Include conf/extra/sor2-metodos.conf'
+    image: httpd:2.4.71
+    networks:
+      default: null
+    tmpfs:
+      - /usr/local/apache2/htdocs:uid=33,gid=33,mode=0755
+      - /usr/local/apache2/var:uid=33,gid=33,mode=0755
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/metodos-http/apache/registro.conf
+        target: /usr/local/apache2/conf/extra/sor2-registro.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/metodos-http/apache/index.html
+        target: /sor2/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/metodos-http/apache/solo-anuncio.conf
+        target: /usr/local/apache2/conf/extra/sor2-metodos.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18131"
+        protocol: tcp
+networks:
+  default:
+    name: sor2-2026-11-27-metodos-http-r02_default
+x-apache:
+  command:
+    - sh
+    - -euc
+    - cp /sor2/index.html /usr/local/apache2/htdocs/index.html && chown www-data:www-data
+      /usr/local/apache2/htdocs/index.html && exec httpd-foreground -c 'Include conf/extra/sor2-registro.conf'
+      -c 'Include conf/extra/sor2-metodos.conf'
+  image: httpd:2.4.71
+  tmpfs:
+    - /usr/local/apache2/htdocs:uid=33,gid=33,mode=0755
+    - /usr/local/apache2/var:uid=33,gid=33,mode=0755
+x-montajes:
+  apache-portada:
+    bind:
+      create_host_path: false
+    read_only: true
+    source: ./apache/index.html
+    target: /sor2/index.html
+    type: bind
+  apache-registro:
+    bind:
+      create_host_path: false
+    read_only: true
+    source: ./apache/registro.conf
+    target: /usr/local/apache2/conf/extra/sor2-registro.conf
+    type: bind
+  apache-variante:
+    bind:
+      create_host_path: false
+    read_only: true
+    target: /usr/local/apache2/conf/extra/sor2-metodos.conf
+    type: bind
+  nginx-config:
+    bind:
+      create_host_path: false
+    read_only: true
+    source: ./nginx/default.conf
+    target: /etc/nginx/conf.d/default.conf
+    type: bind
+  nginx-portada:
+    bind:
+      create_host_path: false
+    read_only: true
+    source: ./nginx/index.html
+    target: /sor2/index.html
+    type: bind
+  nginx-variante:
+    bind:
+      create_host_path: false
+    read_only: true
+    target: /etc/nginx/sor2-metodos.conf
+    type: bind
+x-nginx:
+  command:
+    - sh
+    - -euc
+    - cp /sor2/index.html /usr/share/nginx/html/index.html && chown nginx:nginx /usr/share/nginx/html/index.html
+      && exec nginx -g 'daemon off;'
+  image: nginx:1.30.7-alpine
+  read_only: true
+  tmpfs:
+    - /var/cache/nginx
+    - /var/run
+    - /usr/share/nginx/html:uid=101,gid=101,mode=0755

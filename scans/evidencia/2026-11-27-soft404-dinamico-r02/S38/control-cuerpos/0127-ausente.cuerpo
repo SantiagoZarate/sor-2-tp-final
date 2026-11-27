@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Huerta comunitaria</title>
+</head>
+<body>
+  <h1>Huerta comunitaria</h1>
+  <p>No encontramos esa página. Podés dejarnos un mensaje.</p>
+  <form method="post" action="/contacto">
+    <input type="hidden" name="csrf" value="ee6DfHAEN8hR5cmeiJqw9Bt3D4ThC4HN">
+    <textarea name="mensaje"></textarea>
+    <button>Enviar</button>
+  </form>
+</body>
+</html>

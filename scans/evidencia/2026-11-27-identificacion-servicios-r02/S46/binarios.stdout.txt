@@ -1,0 +1,6 @@
+AUSENTE httpd
+AUSENTE apache2
+/usr/local/openresty/nginx/sbin/nginx
+AUSENTE mysqld
+AUSENTE mariadbd
+AUSENTE python3

@@ -1,0 +1,7 @@
+NAME                                                                    IMAGE                                 COMMAND                  SERVICE                  CREATED         STATUS                   PORTS
+sor2-2026-11-27-identificacion-servicios-r02-s40-apache-real-1          httpd:2.4.49                          "httpd-foreground"       s40-apache-real          7 seconds ago   Up 7 seconds             127.0.0.1:18140->80/tcp
+sor2-2026-11-27-identificacion-servicios-r02-s41-apache-falso-1         python:3.13-alpine                    "python3 /srv/banner…"   s41-apache-falso         7 seconds ago   Up 6 seconds             127.0.0.1:18141->80/tcp
+sor2-2026-11-27-identificacion-servicios-r02-s42-http-en-3306-1         python:3.13-alpine                    "python3 -m http.ser…"   s42-http-en-3306         7 seconds ago   Up 6 seconds             127.0.0.1:18142->3306/tcp
+sor2-2026-11-27-identificacion-servicios-r02-s43-mudo-en-3306-1         python:3.13-alpine                    "python3 /srv/mudo.py"   s43-mudo-en-3306         7 seconds ago   Up 6 seconds             127.0.0.1:18143->3306/tcp
+sor2-2026-11-27-identificacion-servicios-r02-s44-mariadb-en-3306-1      mariadb:11.4                          "docker-entrypoint.s…"   s44-mariadb-en-3306      7 seconds ago   Up 6 seconds (healthy)   127.0.0.1:18144->3306/tcp
+sor2-2026-11-27-identificacion-servicios-r02-s46-apache-falso-nginx-1   openresty/openresty:1.27.1.2-alpine   "/usr/local/openrest…"   s46-apache-falso-nginx   7 seconds ago   Up 7 seconds             127.0.0.1:18146->80/tcp

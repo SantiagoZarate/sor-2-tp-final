@@ -1,7 +1,8 @@
 name: sor2-identificacion-servicios
 
-# Todo se publica solo en 127.0.0.1. Nmap escanea desde un contenedor unido a la
-# red por defecto de este proyecto, por nombre de servicio y puerto interno.
+# Todo se publica solo en 127.0.0.1. Nmap escanea el puerto interno en la red por
+# defecto de este proyecto: en macOS desde un contenedor unido a la red, por nombre
+# de servicio (r01); en Linux desde el host, por la IP del contenedor (r02).
 
 x-sitio: &sitio
   type: bind
@@ -76,3 +77,20 @@ services:
       interval: 3s
       timeout: 5s
       retries: 20
+
+  # Grupo «banner Apache 2.4.49», falsificación difícil (agregado en r02): HTTP/1.1
+  # con ETag, Accept-Ranges, Last-Modified y Content-Length, como Apache.
+  s46-apache-falso-nginx:
+    image: openresty/openresty:1.27.1.2-alpine
+    command: ["/usr/local/openresty/bin/openresty", "-g", "daemon off;"]
+    ports:
+      - "127.0.0.1:18146:80"
+    volumes:
+      - <<: *sitio
+        target: /srv/sitio
+      - type: bind
+        source: ./openresty/nginx.conf
+        target: /usr/local/openresty/nginx/conf/nginx.conf
+        read_only: true
+        bind:
+          create_host_path: false

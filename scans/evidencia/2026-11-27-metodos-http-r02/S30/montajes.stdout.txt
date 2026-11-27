@@ -1,0 +1,2 @@
+tmpfs /usr/local/apache2/htdocs tmpfs rw,nosuid,nodev,noexec,relatime,mode=755,uid=33,gid=33,inode64 0 0
+tmpfs /usr/local/apache2/var tmpfs rw,nosuid,nodev,noexec,relatime,mode=755,uid=33,gid=33,inode64 0 0

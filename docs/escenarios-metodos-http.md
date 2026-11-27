@@ -41,3 +41,21 @@ Detalles que condicionan la lectura:
 - El docroot es un `tmpfs` propiedad del usuario de trabajo en los cuatro escenarios: el rechazo de `S29` y `S31` no se debe a permisos del sistema de archivos.
 
 El [script de adquisición](../scans/adquirir-metodos-http.sh) archiva cabeceras, cuerpos, configuración efectiva, montajes, árbol, registros, el JSON nativo de Nikto y la salida normal y XML de Nmap según [`AGENTS.md`](../AGENTS.md). Nikto se ejecuta con una configuración propia (`UPDATES=no`) y `-Plugins "httpoptions;put_del_test;report_json"`; Nmap, desde la imagen `instrumentisto/nmap` fijada por digest, con `--network host`, `-sV --version-light` (sin detección de servicio el script no corre sobre puertos no estándar) y `--script http-methods`.
+
+## Réplica `r02` en la VM Debian
+
+La [corrida `2026-11-27-metodos-http-r02`](../scans/evidencia/2026-11-27-metodos-http-r02/) repite `S28`–`S31` sin cambios en `lab/metodos-http/` (los hashes de [`lab-insumos`](../scans/evidencia/2026-11-27-metodos-http-r02/lab-insumos.stdout.txt) coinciden con `r01`). No agrega escenarios: `r02` es una réplica del mismo escenario y no un grupo independiente, así que la unidad R5 sigue siendo `<escenario>·mecanismo` y las filas de `r01` y `r02` caen en las mismas seis unidades. Cada corrida tiene su CSV de referencia: [`r01`](../data/2026-11-26-metodos-http-referencias.csv) (sin cambios) y [`r02`](../data/2026-11-27-metodos-http-r02-referencias.csv).
+
+Diferencias de entorno ([`entorno.txt`](../scans/evidencia/2026-11-27-metodos-http-r02/entorno.txt)):
+
+| | `r01` | `r02` |
+| --- | --- | --- |
+| Sistema | macOS, OrbStack (Docker 29.8.2) | Debian 13 arm64, Docker Engine 29.10.0, Compose v5.8.0 |
+| Nikto 2.6.1 | Fórmula de Homebrew | Tarball en `~/.local/share/nikto-2.6.1/program`, por el wrapper `bin/nikto` |
+| Nmap | 7.98 en `instrumentisto/nmap` fijado por digest, `--network host` | 7.95 local (`/usr/bin/nmap`, paquete `7.95+dfsg-3`) |
+| Límite de tiempo y hash | `perl` con `alarm`, `shasum -a 256` | `timeout`, `sha256sum` |
+| Imágenes | `nginx:1.30.7-alpine` y `httpd:2.4.71` (Debian), `linux/arm64` | Los mismos `RepoDigests` (`nginx@sha256:caf4e1e0…`, `httpd@sha256:eef26a14…`), `linux/arm64` |
+
+- Ambas imágenes tienen variante `arm64`; `httpd:2.4.71` (Debian) se descargó en la VM durante `compose-up`. Docker Engine con el almacén de containerd informa como `Id` el digest del índice y Docker Desktop/OrbStack el de la configuración: por eso los `Id` de [`digests`](../scans/evidencia/2026-11-27-metodos-http-r02/digests.stdout.txt) difieren de `r01` aunque los `RepoDigests` sean iguales.
+- El kernel de la VM agrega `inode64` a las opciones de los `tmpfs`. El criterio «docroot escribible por el usuario del servidor» de `verification/familias/metodos_http.py` ahora compara el conjunto de opciones (`rw`, `uid`, `gid`) en lugar de exigir que `gid` sea la última; la etiqueta de `r01` no cambia.
+- El [script](../scans/adquirir-metodos-http.sh) funciona en Bash 3.2 (macOS) y Bash 5 (Debian): elige `timeout`/`sha256sum` o `perl alarm`/`shasum`, toma las rutas de Nikto de `NIKTO_BIN`, `NIKTO_PREFIX`, `NIKTO_PLUGINS`, `NIKTO_DB`, `NIKTO_TEMPLATES` y `NIKTO_DOCS` (con valores por defecto para Homebrew o para el tarball de Debian) y usa Nmap local si se fija `NMAP_BIN` o si el sistema no es macOS y hay `nmap` en `PATH`; si no, el contenedor de `NMAP_IMAGE`. Las peticiones, los agentes de usuario, los centinelas y los criterios de cobertura son los de `r01`.

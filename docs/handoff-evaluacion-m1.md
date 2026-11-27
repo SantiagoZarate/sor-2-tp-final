@@ -2,14 +2,12 @@
 
 **Estado:** las 23 afirmaciones adjudicadas antes de 2026-11-26 son `SUSTENTADO`. Las cuatro tandas nuevas (S28–S44: [métodos HTTP](../results/2026-11-26-metodos-http.md), [ETag](../results/2026-11-26-etag-inodos.md), [soft-404 dinámico](../results/2026-11-26-soft404-dinamico.md) e [identificación](../results/2026-11-26-identificacion-servicios.md)) produjeron los primeros `DESCARTADO`. Esas etiquetas son propuestas y todavía no están en `data/`. La regla para leer cada aviso está en [`verification/reglas-adjudicacion.md`](../verification/reglas-adjudicacion.md), y la [consulta al docente](consulta-profesor-m1.md), reescrita para validarla, queda pendiente de envío.
 
-El parser ya clasifica esos avisos. Cada familia tiene su módulo en [`verification/familias/`](../verification/familias/INTERFAZ.md), con la referencia (`data/2026-11-26-*-referencias.csv`) y la regla B1 correspondiente. La [comparación por familias](../results/comparacion-familias.md) se regenera con `python3 -B -m verification.comparar_familias > results/comparacion-familias.md`. En unidades T2 (26), B0 tiene precisión 0,69 (8 FP) y B1 0,95 (1 FP: el banner falso de S41), con 3 abstenciones (soft-404 con token y servicio mudo).
+El parser ya clasifica esos avisos. Cada familia tiene su módulo en [`verification/familias/`](../verification/familias/INTERFAZ.md), con la referencia (`data/2026-11-26-*-referencias.csv`) y la regla B1 correspondiente. La [comparación por familias](../results/comparacion-familias.md) se regenera con `python3 -B -m verification.comparar_familias > results/comparacion-familias.md`. Las cuatro familias se repitieron como r02 en la VM Debian (`2026-11-27-*-r02`): reproducen r01 y agregan dos negativos difíciles. `S45` es un ETag de compilación con tamaño y mtime reales, y `S46` es OpenResty con banner Apache. En las 30 unidades T2, B0 tiene precisión 0,67 (10 FP) y B1 0,87 (3 FP: los banners falsos de S41 y S46 y el ETag de S45), con 3 abstenciones (soft-404 con token y servicio mudo).
 
 Siguientes pasos:
 
 1. Esperar la respuesta del docente sobre la regla y ajustar las etiquetas si hace falta.
-2. Repetir las cuatro tandas como `r02` en la VM Debian. Las `r01` se adquirieron en Docker sobre macOS.
-3. Hacer menos evidentes los negativos fáciles de S34 y S41.
-4. Recién después, implementar M1.
+2. Implementar M1 con validación por grupos, que deje un grupo afuera por vez. El objetivo es ver si mejora a B1 en las 3 abstenciones y los 3 FP. Las copias a la VM se hacen con `COPYFILE_DISABLE=1 tar --no-xattrs`, para no arrastrar archivos `._*`.
 
 ## Cómo retomar
 

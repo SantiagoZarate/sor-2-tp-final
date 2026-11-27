@@ -1,0 +1,4 @@
+sistema=Linux
+nmap_modo=local
+sha256=sha256sum
+limite=timeout

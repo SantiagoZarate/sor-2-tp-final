@@ -1,0 +1,3 @@
+utc=2026-11-27T04:56:03Z
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: curl --noproxy \* --silent --show-error --retry 2 --retry-connrefused --max-time 10 --user-agent SOR2-Control-soft404 --dump-header - --output /home/santiago/sor2-r02.hNo3hTQh/scans/evidencia/2026-11-27-soft404-dinamico-r02/S39/curl-ausente-1.cuerpo http://127.0.0.1:18139/sor2-ausente-control-1.txt

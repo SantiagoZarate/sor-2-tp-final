@@ -1,7 +1,7 @@
 import unittest
 
 from parser.normalizar import normalizar
-from verification.comparar_familias import cargar_familias, evaluar, metricas, representativas
+from verification.comparar_familias import cargar_familias, corridas, evaluar, metricas, representativas
 
 
 class ComparacionFamilias(unittest.TestCase):
@@ -13,7 +13,8 @@ class ComparacionFamilias(unittest.TestCase):
     def test_unidades_t2_y_metricas_b0(self):
         unidades = []
         for familia in cargar_familias():
-            filas = [f for f in self.filas if f["fila"]["corrida"] == familia.CORRIDA and f["tipo"] == "T2"]
+            primera = corridas(familia)[0]  # r01: las cifras fijadas antes de la réplica
+            filas = [f for f in self.filas if f["fila"]["corrida"] == primera and f["tipo"] == "T2"]
             unidades += representativas(filas).values()
         m = metricas(unidades, "B0")
         self.assertEqual((m["n"], m["vp"], m["fp"]), (26, 18, 8))

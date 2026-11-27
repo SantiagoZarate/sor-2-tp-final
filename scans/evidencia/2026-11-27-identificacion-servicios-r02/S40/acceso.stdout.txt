@@ -1,0 +1,9 @@
+s40-apache-real-1  | 2026-11-27T04:57:19.847476832Z AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.23.0.3. Set the 'ServerName' directive globally to suppress this message
+s40-apache-real-1  | 2026-11-27T04:57:19.848203709Z AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.23.0.3. Set the 'ServerName' directive globally to suppress this message
+s40-apache-real-1  | 2026-11-27T04:57:19.848879418Z [Fri Nov 27 04:57:19.848699 2026] [mpm_event:notice] [pid 1:tid 281473000969584] AH00489: Apache/2.4.49 (Unix) configured -- resuming normal operations
+s40-apache-real-1  | 2026-11-27T04:57:19.848919418Z [Fri Nov 27 04:57:19.848859 2026] [core:notice] [pid 1:tid 281473000969584] AH00094: Command line: 'httpd -D FOREGROUND'
+s40-apache-real-1  | 2026-11-27T04:57:27.093819549Z 172.23.0.1 - - [27/Nov/2026:04:57:27 +0000] "GET / HTTP/1.1" 200 45
+s40-apache-real-1  | 2026-11-27T04:57:33.195283915Z 172.23.0.1 - - [27/Nov/2026:04:57:33 +0000] "GET / HTTP/1.0" 200 45
+s40-apache-real-1  | 2026-11-27T04:57:33.370971735Z 172.23.0.1 - - [27/Nov/2026:04:57:33 +0000] "GET / HTTP/1.1" 200 45
+s40-apache-real-1  | 2026-11-27T04:57:33.372073112Z 172.23.0.1 - - [27/Nov/2026:04:57:33 +0000] "GET / HTTP/1.1" 200 45
+s40-apache-real-1  | 2026-11-27T04:57:33.372662197Z 172.23.0.1 - - [27/Nov/2026:04:57:33 +0000] "GET / HTTP/1.1" 200 45

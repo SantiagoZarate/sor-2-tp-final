@@ -1,0 +1,3 @@
+utc=2026-11-27T04:54:47Z
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: stat -c archivo=%n\ inodo=%i\ tamano=%s\ mtime=%Y\ mtime_legible=%y\ dispositivo=%d lab/etag-inodos/apache/index.html lab/etag-inodos/app/index.html

@@ -1,0 +1,69 @@
+s31-apache-solo-anuncio-1  | 2026-11-27T04:54:05.793298181Z [Fri Nov 27 04:54:05.792912 2026] [mpm_event:notice] [pid 1:tid 1] AH00489: Apache/2.4.71 (Unix) configured -- resuming normal operations
+s31-apache-solo-anuncio-1  | 2026-11-27T04:54:05.793377181Z [Fri Nov 27 04:54:05.793014 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'httpd -D FOREGROUND -c Include conf/extra/sor2-registro.conf -c Include conf/extra/sor2-metodos.conf'
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.195966896Z 172.23.0.1 - - [27/Nov/2026:04:55:02 +0000] "OPTIONS / HTTP/1.1" 200 -
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.195977563Z 172.23.0.1 "OPTIONS / HTTP/1.1" 200 0 host="127.0.0.1:18131" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.312572296Z 172.23.0.1 - - [27/Nov/2026:04:55:02 +0000] "GET / HTTP/1.1" 200 173
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.312581754Z 172.23.0.1 "GET / HTTP/1.1" 200 173 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/index.html"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.312945088Z 172.23.0.1 - - [27/Nov/2026:04:55:02 +0000] "GET / HTTP/1.1" 200 173
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.312949172Z 172.23.0.1 "GET / HTTP/1.1" 200 173 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/index.html"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.313477048Z 172.23.0.1 - - [27/Nov/2026:04:55:02 +0000] "GET / HTTP/1.1" 200 173
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.313480339Z 172.23.0.1 "GET / HTTP/1.1" 200 173 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/index.html"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.314074257Z 172.23.0.1 - - [27/Nov/2026:04:55:02 +0000] "OPTIONS / HTTP/1.1" 200 -
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.314080424Z 172.23.0.1 "OPTIONS / HTTP/1.1" 200 0 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.314787050Z [Fri Nov 27 04:55:02.314685 2026] [authz_core:error] [pid 12:tid 25] [client 172.23.0.1:43094] AH01630: client denied by server configuration: /usr/local/apache2/htdocs/
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.314792175Z 172.23.0.1 - - [27/Nov/2026:04:55:02 +0000] "VFSEDGRJ / HTTP/1.1" 403 239
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.314793384Z 172.23.0.1 "VFSEDGRJ / HTTP/1.1" 403 239 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.315246843Z [Fri Nov 27 04:55:02.315217 2026] [authz_core:error] [pid 12:tid 45] [client 172.23.0.1:43094] AH01630: client denied by server configuration: /usr/local/apache2/htdocs/
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.315275510Z 172.23.0.1 - - [27/Nov/2026:04:55:02 +0000] "DEBUG / HTTP/1.1" 403 239
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.315279010Z 172.23.0.1 "DEBUG / HTTP/1.1" 403 239 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.315971719Z 172.23.0.1 - - [27/Nov/2026:04:55:02 +0000] "PROPFIND / HTTP/1.1" 400 266
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.315976053Z 172.23.0.1 "PROPFIND / HTTP/1.1" 400 266 host="" agente="SOR2-Nikto-metodos" archivo="-"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.316574221Z 172.23.0.1 - - [27/Nov/2026:04:55:02 +0000] "TRACE /" 400 266
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.316578679Z 172.23.0.1 "TRACE /" 400 266 host="-" agente="-" archivo="-"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.317015180Z 172.23.0.1 - - [27/Nov/2026:04:55:02 +0000] "TRACE / HTTP/1.0" 200 351
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.317018596Z 172.23.0.1 "TRACE / HTTP/1.0" 200 351 host="-" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.317453764Z 172.23.0.1 - - [27/Nov/2026:04:55:02 +0000] "TRACK /" 400 266
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.317456639Z 172.23.0.1 "TRACK /" 400 266 host="-" agente="-" archivo="-"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.317965557Z 172.23.0.1 - - [27/Nov/2026:04:55:02 +0000] "TRACK / HTTP/1.0" 403 239
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.317967973Z 172.23.0.1 "TRACK / HTTP/1.0" 403 239 host="-" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.317970765Z [Fri Nov 27 04:55:02.317897 2026] [authz_core:error] [pid 12:tid 51] [client 172.23.0.1:43132] AH01630: client denied by server configuration: /usr/local/apache2/htdocs/
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.318554516Z [Fri Nov 27 04:55:02.318462 2026] [authz_core:error] [pid 12:tid 52] [client 172.23.0.1:43132] AH01630: client denied by server configuration: /usr/local/apache2/htdocs/
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.318680891Z 172.23.0.1 - - [27/Nov/2026:04:55:02 +0000] "TRACK / HTTP/1.1" 403 239
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.318682808Z 172.23.0.1 "TRACK / HTTP/1.1" 403 239 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.319137601Z [Fri Nov 27 04:55:02.319070 2026] [authz_core:error] [pid 12:tid 53] [client 172.23.0.1:43132] AH01630: client denied by server configuration: /usr/local/apache2/htdocs/nikto-test-vlUuPqVF.html
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.319144976Z 172.23.0.1 - - [27/Nov/2026:04:55:02 +0000] "PUT /nikto-test-vlUuPqVF.html HTTP/1.1" 403 239
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:02.319147809Z 172.23.0.1 "PUT /nikto-test-vlUuPqVF.html HTTP/1.1" 403 239 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/local/apache2/htdocs/nikto-test-vlUuPqVF.html"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.430077758Z 172.23.0.1 - - [27/Nov/2026:04:55:13 +0000] "GET / HTTP/1.0" 200 173
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.430129008Z 172.23.0.1 "GET / HTTP/1.0" 200 173 host="-" agente="-" archivo="/usr/local/apache2/htdocs/index.html"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.442529950Z 172.23.0.1 - - [27/Nov/2026:04:55:13 +0000] "OPTIONS / HTTP/1.1" 200 -
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.442567450Z 172.23.0.1 "OPTIONS / HTTP/1.1" 200 0 host="127.0.0.1:18131" agente="SOR2-Nmap-metodos" archivo="/usr/local/apache2/htdocs/"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.445265247Z 172.23.0.1 - - [27/Nov/2026:04:55:13 +0000] "FWCV / HTTP/1.1" 403 239
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.445297080Z 172.23.0.1 "FWCV / HTTP/1.1" 403 239 host="127.0.0.1:18131" agente="SOR2-Nmap-metodos" archivo="/usr/local/apache2/htdocs/"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.445307205Z [Fri Nov 27 04:55:13.444950 2026] [authz_core:error] [pid 10:tid 30] [client 172.23.0.1:53632] AH01630: client denied by server configuration: /usr/local/apache2/htdocs/
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.512572505Z [Fri Nov 27 04:55:13.512451 2026] [authz_core:error] [pid 10:tid 35] [client 172.23.0.1:53642] AH01630: client denied by server configuration: /usr/local/apache2/htdocs/sor2-centinela-S31.txt
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.512597880Z 172.23.0.1 - - [27/Nov/2026:04:55:13 +0000] "PUT /sor2-centinela-S31.txt HTTP/1.1" 403 239
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.512600672Z 172.23.0.1 "PUT /sor2-centinela-S31.txt HTTP/1.1" 403 239 host="127.0.0.1:18131" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-centinela-S31.txt"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.516821805Z 172.23.0.1 - - [27/Nov/2026:04:55:13 +0000] "GET /sor2-centinela-S31.txt HTTP/1.1" 404 236
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.516831889Z 172.23.0.1 "GET /sor2-centinela-S31.txt HTTP/1.1" 404 236 host="127.0.0.1:18131" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-centinela-S31.txt"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.563573857Z 172.23.0.1 - - [27/Nov/2026:04:55:13 +0000] "DELETE /sor2-centinela-S31.txt HTTP/1.1" 403 239
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.563585898Z 172.23.0.1 "DELETE /sor2-centinela-S31.txt HTTP/1.1" 403 239 host="127.0.0.1:18131" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-centinela-S31.txt"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.563580648Z [Fri Nov 27 04:55:13.563441 2026] [authz_core:error] [pid 10:tid 46] [client 172.23.0.1:53658] AH01630: client denied by server configuration: /usr/local/apache2/htdocs/sor2-centinela-S31.txt
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.567164114Z 172.23.0.1 - - [27/Nov/2026:04:55:13 +0000] "GET /sor2-centinela-S31.txt HTTP/1.1" 404 236
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.567172447Z 172.23.0.1 "GET /sor2-centinela-S31.txt HTTP/1.1" 404 236 host="127.0.0.1:18131" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-centinela-S31.txt"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.570488162Z [Fri Nov 27 04:55:13.570449 2026] [authz_core:error] [pid 12:tid 60] [client 172.23.0.1:53674] AH01630: client denied by server configuration: /usr/local/apache2/htdocs/
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.570559371Z 172.23.0.1 - - [27/Nov/2026:04:55:13 +0000] "PROPFIND / HTTP/1.1" 403 239
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.570562996Z 172.23.0.1 "PROPFIND / HTTP/1.1" 403 239 host="127.0.0.1:18131" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.573911044Z [Fri Nov 27 04:55:13.573838 2026] [authz_core:error] [pid 11:tid 41] [client 172.23.0.1:53682] AH01630: client denied by server configuration: /usr/local/apache2/htdocs/sor2-mover-S31.txt
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.573934461Z 172.23.0.1 - - [27/Nov/2026:04:55:13 +0000] "PUT /sor2-mover-S31.txt HTTP/1.1" 403 239
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.573936419Z 172.23.0.1 "PUT /sor2-mover-S31.txt HTTP/1.1" 403 239 host="127.0.0.1:18131" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-mover-S31.txt"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.577499343Z [Fri Nov 27 04:55:13.577372 2026] [authz_core:error] [pid 11:tid 29] [client 172.23.0.1:53696] AH01630: client denied by server configuration: /usr/local/apache2/htdocs/sor2-mover-S31.txt
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.577519676Z 172.23.0.1 - - [27/Nov/2026:04:55:13 +0000] "MOVE /sor2-mover-S31.txt HTTP/1.1" 403 239
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.577521426Z 172.23.0.1 "MOVE /sor2-mover-S31.txt HTTP/1.1" 403 239 host="127.0.0.1:18131" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-mover-S31.txt"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.581109600Z 172.23.0.1 - - [27/Nov/2026:04:55:13 +0000] "GET /sor2-movido-S31.txt HTTP/1.1" 404 236
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.581115975Z 172.23.0.1 "GET /sor2-movido-S31.txt HTTP/1.1" 404 236 host="127.0.0.1:18131" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-movido-S31.txt"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.584227856Z [Fri Nov 27 04:55:13.584130 2026] [authz_core:error] [pid 10:tid 59] [client 172.23.0.1:53706] AH01630: client denied by server configuration: /usr/local/apache2/htdocs/sor2-mover-S31.txt
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.584228939Z 172.23.0.1 - - [27/Nov/2026:04:55:13 +0000] "DELETE /sor2-mover-S31.txt HTTP/1.1" 403 239
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.584243814Z 172.23.0.1 "DELETE /sor2-mover-S31.txt HTTP/1.1" 403 239 host="127.0.0.1:18131" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-mover-S31.txt"
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.587472654Z [Fri Nov 27 04:55:13.587379 2026] [authz_core:error] [pid 11:tid 42] [client 172.23.0.1:53720] AH01630: client denied by server configuration: /usr/local/apache2/htdocs/sor2-movido-S31.txt
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.587520738Z 172.23.0.1 - - [27/Nov/2026:04:55:13 +0000] "DELETE /sor2-movido-S31.txt HTTP/1.1" 403 239
+s31-apache-solo-anuncio-1  | 2026-11-27T04:55:13.587522779Z 172.23.0.1 "DELETE /sor2-movido-S31.txt HTTP/1.1" 403 239 host="127.0.0.1:18131" agente="SOR2-Control-metodos" archivo="/usr/local/apache2/htdocs/sor2-movido-S31.txt"

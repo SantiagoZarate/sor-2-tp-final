@@ -10,16 +10,16 @@ from parser.normalizar import RAIZ, normalizar
 from verification.baselines import CONFIRMAR, REFUTAR, REVISAR
 from verification.familias import metodos_http as familia
 
-CORRIDA = familia.CORRIDA
+R01, R02 = familia.CORRIDAS
 # B1 solo puede leer o citar los controles HTTP externos archivados.
 EXTERNO = re.compile(
-    rf"scans/evidencia/{CORRIDA}/S(28|29|30|31)/"
+    rf"scans/evidencia/({R01}|{R02})/S(28|29|30|31)/"
     r"(curl-options|control-(put|delete|move|propfind))\.(comando|stdout|exit)\.txt"
 )
 
 
-def clave(escenario, id_nikto):
-    return f"{CORRIDA}·{escenario}·nikto·{id_nikto}"
+def clave(escenario, id_nikto, corrida=R01):
+    return f"{corrida}·{escenario}·nikto·{id_nikto}"
 
 
 class FamiliaMetodosHttp(unittest.TestCase):
@@ -29,36 +29,75 @@ class FamiliaMetodosHttp(unittest.TestCase):
         cls.afirmaciones = {a["clave"]: a for a in familia.afirmaciones(cls.observaciones)}
         cls.referencias = familia.referencias()
 
-    def b1(self, escenario, id_nikto):
-        return familia.b1(self.afirmaciones[clave(escenario, id_nikto)]["fila"])
+    def b1(self, escenario, id_nikto, corrida=R01):
+        return familia.b1(self.afirmaciones[clave(escenario, id_nikto, corrida)]["fila"])
 
     def test_s29_put_descartado_y_refutado(self):
-        self.assertEqual(self.referencias[clave("S29", "400001")]["etiqueta"], "DESCARTADO")
-        self.assertEqual(self.b1("S29", "400001").estado, REFUTAR)
+        for corrida in familia.CORRIDAS:
+            with self.subTest(corrida=corrida):
+                self.assertEqual(self.referencias[clave("S29", "400001", corrida)]["etiqueta"], "DESCARTADO")
+                self.assertEqual(self.b1("S29", "400001", corrida).estado, REFUTAR)
 
     def test_s28_put_sustentado_y_confirmado(self):
-        self.assertEqual(self.referencias[clave("S28", "400001")]["etiqueta"], "SUSTENTADO")
-        self.assertEqual(self.b1("S28", "400001").estado, CONFIRMAR)
+        for corrida in familia.CORRIDAS:
+            with self.subTest(corrida=corrida):
+                self.assertEqual(self.referencias[clave("S28", "400001", corrida)]["etiqueta"], "SUSTENTADO")
+                self.assertEqual(self.b1("S28", "400001", corrida).estado, CONFIRMAR)
 
     def test_webdav_ligado_al_delete_del_mismo_escenario(self):
-        for escenario in ("S30", "S31"):
-            afirmacion = self.afirmaciones[clave(escenario, "999977")]
-            self.assertEqual(afirmacion["ligada_a"], clave(escenario, "400000"))
-            self.assertEqual(afirmacion["unidad"], f"{escenario}·anuncio-allow")
-            self.assertEqual(self.referencias[afirmacion["clave"]]["ligada_a"], afirmacion["ligada_a"])
-        self.assertEqual(self.referencias[clave("S31", "999977")]["etiqueta"], "DESCARTADO")
+        for corrida in familia.CORRIDAS:
+            for escenario in ("S30", "S31"):
+                with self.subTest(corrida=corrida, escenario=escenario):
+                    afirmacion = self.afirmaciones[clave(escenario, "999977", corrida)]
+                    self.assertEqual(afirmacion["ligada_a"], clave(escenario, "400000", corrida))
+                    self.assertEqual(afirmacion["unidad"], f"{escenario}·anuncio-allow")
+                    self.assertEqual(self.referencias[afirmacion["clave"]]["ligada_a"], afirmacion["ligada_a"])
+            self.assertEqual(self.referencias[clave("S31", "999977", corrida)]["etiqueta"], "DESCARTADO")
+
+    def test_r02_replica_las_etiquetas_y_unidades_de_r01(self):
+        por_corrida = {c: {} for c in familia.CORRIDAS}
+        for k, fila in self.referencias.items():
+            por_corrida[fila["corrida"]][(fila["escenario"], fila["id"])] = (fila["etiqueta"], fila["unidad"])
+        self.assertEqual(len(por_corrida[R02]), 18)
+        self.assertEqual(por_corrida[R01], por_corrida[R02])
+
+    def test_referencias_separadas_por_corrida(self):
+        self.assertEqual(len(familia.REFERENCIAS), len(familia.CORRIDAS))
+        self.assertEqual(familia.REFERENCIAS[0], "data/2026-11-26-metodos-http-referencias.csv")
+        for corrida, ruta in zip(familia.CORRIDAS, familia.REFERENCIAS):
+            with (RAIZ / ruta).open(encoding="utf-8") as entrada:
+                corridas = {linea.split(",", 2)[1] for linea in list(entrada)[1:]}
+            self.assertEqual(corridas, {corrida})
+
+    def test_montajes_con_opciones_extra_del_kernel(self):
+        # En la VM Debian el kernel agrega inode64 al final de las opciones del tmpfs.
+        for corrida in familia.CORRIDAS:
+            for escenario, grupo in (("S29", "nginx"), ("S31", "apache")):
+                with self.subTest(corrida=corrida, escenario=escenario):
+                    carpeta = RAIZ / "scans" / "evidencia" / corrida / escenario
+                    self.assertTrue(familia.docroot_escribible(carpeta, grupo))
+        carpeta = RAIZ / "scans" / "evidencia" / R02 / "S29"
+        leer_original = familia.leer
+        for sustituto in ("tmpfs /usr/share/nginx/html tmpfs ro,uid=101,gid=101,inode64 0 0\n",
+                          "tmpfs /usr/share/nginx/html tmpfs rw,mode=755,uid=0,gid=0,inode64 0 0\n",
+                          "tmpfs /usr/share/nginx/html/otro tmpfs rw,uid=101,gid=101 0 0\n"):
+            def alterar(path, sustituto=sustituto):
+                return sustituto if path.name == "montajes.stdout.txt" else leer_original(path)
+            with self.subTest(montajes=sustituto), mock.patch.object(familia, "leer", alterar):
+                self.assertFalse(familia.docroot_escribible(carpeta, "nginx"))
 
     def test_trace_excluido(self):
         excluidas = familia.excluidas(self.observaciones)
-        self.assertEqual(Counter(f["escenario"] for f, _ in excluidas if f["id_nikto"] == "000434"),
-                         {"S30": 1, "S31": 1})
+        self.assertEqual(Counter((f["corrida"], f["escenario"]) for f, _ in excluidas if f["id_nikto"] == "000434"),
+                         {(c, e): 1 for c in familia.CORRIDAS for e in ("S30", "S31")})
         self.assertFalse(any(a["fila"]["id_nikto"] == "000434" for a in self.afirmaciones.values()))
         self.assertTrue(all("TRACE" in motivo for f, motivo in excluidas if f["id_nikto"] == "000434"))
 
     def test_claves_unicas_y_csv_completo(self):
         lista = familia.afirmaciones(self.observaciones)
         self.assertEqual(len(lista), len({a["clave"] for a in lista}))
-        self.assertEqual(len(lista), 18)
+        self.assertEqual(len(lista), 36)
+        self.assertEqual(Counter(a["fila"]["corrida"] for a in lista), {c: 18 for c in familia.CORRIDAS})
         self.assertEqual(set(self.referencias), set(self.afirmaciones))
         for k, fila in self.referencias.items():
             with self.subTest(clave=k):

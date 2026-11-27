@@ -1,0 +1,6 @@
+AUSENTE httpd
+AUSENTE apache2
+AUSENTE nginx
+AUSENTE mysqld
+AUSENTE mariadbd
+/usr/local/bin/python3

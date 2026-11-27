@@ -1,0 +1,3 @@
+utc=2026-11-27T04:53:56Z
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: /home/santiago/sor2-r02.hNo3hTQh/bin/nikto -config /tmp/tmp.miRvfdFPTd/nikto.conf -nocheck -list-plugins

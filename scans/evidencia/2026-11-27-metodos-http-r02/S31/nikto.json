@@ -1,0 +1,47 @@
+[
+   {
+      "end_time" : "2026-11-26 23:55:02 -0500",
+      "host" : "127.0.0.1",
+      "ip" : "127.0.0.1",
+      "port" : 18131,
+      "server_banner" : null,
+      "start_time" : "2026-11-26 23:55:02 -0500",
+      "vulnerabilities" : [
+         {
+            "id" : "999990",
+            "method" : "OPTIONS",
+            "msg" : "OPTIONS: Allowed HTTP Methods: OPTIONS, GET, HEAD, POST, DELETE, TRACE, PROPFIND, PROPPATCH, COPY, MOVE, LOCK, UNLOCK .",
+            "references" : "",
+            "url" : "/"
+         },
+         {
+            "id" : "400000",
+            "method" : "GET",
+            "msg" : "HTTP method ('Allow' Header): 'DELETE' may allow clients to remove files on the web server.",
+            "references" : null,
+            "url" : "/"
+         },
+         {
+            "id" : "400002",
+            "method" : "GET",
+            "msg" : "HTTP method ('Allow' Header): 'MOVE' may allow clients to change file locations on the web server.",
+            "references" : null,
+            "url" : "/"
+         },
+         {
+            "id" : 999977,
+            "method" : "OPTIONS",
+            "msg" : "OPTIONS: WebDAV enabled (COPY LOCK PROPFIND PROPPATCH UNLOCK listed as allowed).",
+            "references" : "",
+            "url" : "/"
+         },
+         {
+            "id" : "000434",
+            "method" : "TRACE",
+            "msg" : "HTTP TRACE method is active and replies which suggests the host is vulnerable to XST.",
+            "references" : "https://owasp.org/www-community/attacks/Cross_Site_Tracing",
+            "url" : "/"
+         }
+      ]
+   }
+]

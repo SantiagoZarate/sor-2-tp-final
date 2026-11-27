@@ -1,0 +1,15 @@
+- Nikto v2.6.1
+---------------------------------------------------------------------------
++ Target IP:          127.0.0.1
++ Target Hostname:    127.0.0.1
++ Target Port:        18137
++ Platform:           Linux/Unix
++ Start Time:         2026-11-26 23:54:24 (GMT-5)
+---------------------------------------------------------------------------
++ Server: nginx/1.30.7
++ [007342] /: X-Frame-Options header is deprecated and was replaced with the Content-Security-Policy HTTP header with the frame-ancestors directive. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options
++ [007352] /: The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type. See: https://www.netsparker.com/web-vulnerability-scanner/vulnerabilities/missing-content-type-header/
++ 2051 requests: 0 errors and 2 items reported on the remote host
++ End Time:           2026-11-26 23:54:25 (GMT-5) (1 seconds)
+---------------------------------------------------------------------------
++ 1 host(s) tested

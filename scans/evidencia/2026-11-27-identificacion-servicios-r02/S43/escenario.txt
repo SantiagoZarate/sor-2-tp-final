@@ -1,0 +1,4 @@
+servicio=s43-mudo-en-3306
+puerto_interno=3306/tcp
+publicado=127.0.0.1:18143
+nmap_destino=172.23.0.6:3306 (red sor2-2026-11-27-identificacion-servicios-r02_default, nmap local)

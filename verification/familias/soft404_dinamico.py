@@ -1,9 +1,10 @@
-"""Familia «Recursos reportados (soft-404 dinámico)»: corrida S36–S39.
+"""Familia «Recursos reportados (soft-404 dinámico)»: corridas S36–S39 (r01 y r02).
 
 Adjudica los avisos del plugin `tests` de Nikto que afirman que un recurso existe
 (T2, «el recurso nombrado existe y se sirve en esa ruta») con los criterios de
-docs/escenarios-soft404-dinamico.md. Los controles ya están archivados en la corrida;
-este módulo no hace solicitudes ni ejecuta comandos.
+docs/escenarios-soft404-dinamico.md. Los controles ya están archivados en cada corrida;
+este módulo no hace solicitudes ni ejecuta comandos. r01 (Docker sobre macOS) y r02 (VM Debian
+del laboratorio) son réplicas del mismo escenario: la clave incluye la corrida, la unidad no.
 
 Uso: python3 -B -m verification.familias.soft404_dinamico --referencias
 """
@@ -21,9 +22,13 @@ from parser.normalizar import RAIZ, normalizar
 from verification.baselines import CONFIRMAR, REFUTAR, REVISAR, Decision
 
 FAMILIA = "Recursos reportados (soft-404 dinámico)"
-CORRIDA = "2026-11-26-soft404-dinamico-r01"
-REFERENCIAS = "data/2026-11-26-soft404-dinamico-referencias.csv"
-CARPETA = RAIZ / "scans/evidencia" / CORRIDA
+CORRIDAS = ("2026-11-26-soft404-dinamico-r01", "2026-11-27-soft404-dinamico-r02")
+# Un CSV por corrida; el de r01 conserva su nombre original.
+REFERENCIAS = (
+    "data/2026-11-26-soft404-dinamico-referencias.csv",
+    "data/2026-11-27-soft404-dinamico-r02-referencias.csv",
+)
+REFERENCIA_DE = dict(zip(CORRIDAS, REFERENCIAS))
 COLUMNAS = (
     "clave", "corrida", "escenario", "grupo", "unidad", "tipo", "ligada_a", "herramienta", "id",
     "metodo", "ruta", "valor_reportado", "reporte", "ubicacion", "etiqueta", "motivo", "evidencia",
@@ -40,12 +45,13 @@ CABECERA = re.compile(r"\bheader\b", re.IGNORECASE)
 
 B1_REGLA = (
     "S1: solo columnas crudas del control archivado (`control-avisos`: estado y SHA-256 crudo de "
-    "la ruta informada y de su repetición, estado de la ruta aleatoria) y los cuerpos crudos de "
-    "`control-cuerpos/` cuando existen. Cuerpo crudo de la ruta informada idéntico al de la ruta "
-    "aleatoria, con el mismo estado → refutar. El cuerpo crudo cambia entre los dos GET idénticos "
-    "→ revisar (contenido dinámico). Cuerpo estable y distinto de la ruta aleatoria (otro estado, "
-    "o cuerpo crudo archivado distinto) → confirmar. Sin cuerpo crudo de la ruta aleatoria y con "
-    "el mismo estado, sin control vinculado o con un estado distinto de 200 → revisar."
+    "la ruta informada y de su repetición, estado de la ruta aleatoria y, desde r02, SHA-256 crudo "
+    "de la ruta aleatoria) y los cuerpos crudos de `control-cuerpos/` cuando existen. Cuerpo crudo "
+    "de la ruta informada idéntico al de la ruta aleatoria, con el mismo estado → refutar. El cuerpo "
+    "crudo cambia entre los dos GET idénticos → revisar (contenido dinámico). Cuerpo estable y "
+    "distinto de la ruta aleatoria (otro estado, o cuerpo crudo distinto) → confirmar. Sin SHA-256 "
+    "ni cuerpo crudo de la ruta aleatoria y con el mismo estado (r01), sin control vinculado o con "
+    "un estado distinto de 200 → revisar."
 )
 B1_RELACION = (
     "B1 comparte con la referencia los mismos GET de `control-soft404.py` (ruta informada, "
@@ -73,19 +79,24 @@ def relativa(path):
     return path.relative_to(RAIZ).as_posix()
 
 
+def carpeta(corrida):
+    return RAIZ / "scans/evidencia" / corrida
+
+
 def comando(path):
     return next((l.removeprefix("comando: ") for l in texto(path).splitlines()
                  if l.startswith("comando: ")), "")
 
 
 @lru_cache(maxsize=None)
-def control(escenario):
+def control(corrida, escenario):
     """Filas del TSV de control-soft404.py por número de aviso (orden del JSON nativo).
 
     Devuelve también la base HTTP del comando, para comprobar que el control apuntó al puerto
-    del escenario. Si el control no terminó bien, no hay filas.
+    del escenario. Si el control no terminó bien, no hay filas. Las columnas se leen por nombre:
+    r02 agrega `sha_crudo_ausente` al final y r01 no la tiene.
     """
-    directorio = CARPETA / escenario
+    directorio = carpeta(corrida) / escenario
     if texto(directorio / "control-avisos.exit.txt").strip() != "0":
         return "", {}
     lineas = [l for l in texto(directorio / "control-avisos.stdout.txt").splitlines()
@@ -110,7 +121,7 @@ def fila_control(observacion):
     posicion = re.fullmatch(r"/0/vulnerabilities/(\d+)/msg", observacion.get("ubicacion", ""))
     if not posicion:
         return None
-    base, filas = control(observacion["escenario"])
+    base, filas = control(observacion["corrida"], observacion["escenario"])
     fila = filas.get(int(posicion[1]) + 1)
     esperado = f"http://{observacion['activo']}:{observacion['puerto']}"
     if fila is None or base != esperado or fila["id"] != str(aviso.get("id")) or fila["url"] != aviso.get("url"):
@@ -118,8 +129,8 @@ def fila_control(observacion):
     return fila
 
 
-def cuerpo(escenario, n, rol):
-    path = CARPETA / escenario / "control-cuerpos" / f"{int(n):04d}-{rol}.cuerpo"
+def cuerpo(corrida, escenario, n, rol):
+    path = carpeta(corrida) / escenario / "control-cuerpos" / f"{int(n):04d}-{rol}.cuerpo"
     return path, leer_archivo(path)
 
 
@@ -130,7 +141,7 @@ def sha(datos):
 # --- Selección de la familia ---
 
 def de_la_corrida(observaciones):
-    return [o for o in observaciones if o.get("corrida") == CORRIDA]
+    return [o for o in observaciones if o.get("corrida") in CORRIDAS]
 
 
 def es_cabecera(observacion):
@@ -160,9 +171,9 @@ def excluidas(observaciones):
 # --- Inventario interno (solo para unidad y referencia, nunca para B1) ---
 
 @lru_cache(maxsize=None)
-def inventario(escenario):
+def inventario(corrida, escenario):
     """Raíz del sitio (del comando `find <raíz> -type f`) y {ruta absoluta: SHA-256}."""
-    directorio = CARPETA / escenario
+    directorio = carpeta(corrida) / escenario
     partes = comando(directorio / "archivos.comando.txt").split()
     raiz = partes[partes.index("find") + 1] if "find" in partes else ""
     archivos = {}
@@ -174,27 +185,29 @@ def inventario(escenario):
     return raiz.rstrip("/"), archivos
 
 
-def en_arbol(escenario, url):
+def en_arbol(corrida, escenario, url):
     """(ruta absoluta, SHA-256 o None, ¿hay archivos bajo esa ruta como directorio?)."""
-    raiz, archivos = inventario(escenario)
+    raiz, archivos = inventario(corrida, escenario)
     ruta = raiz + unquote(urlsplit(url).path)
     prefijo = ruta.rstrip("/") + "/"
     return ruta, archivos.get(ruta), any(r.startswith(prefijo) for r in archivos)
 
 
 def unidad(observacion):
-    _, suma, _ = en_arbol(observacion["escenario"], observacion["evidencia"]["aviso"]["url"])
+    """Mecanismo × escenario. No incluye la corrida: r02 replica el mismo escenario (R5)."""
+    _, suma, _ = en_arbol(observacion["corrida"], observacion["escenario"],
+                          observacion["evidencia"]["aviso"]["url"])
     return f"{observacion['escenario']}·{ARCHIVO_REAL if suma else RESERVA}"
 
 
-def clave_de(escenario, id_nikto, metodo, ruta):
-    """(escenario, id, método, ruta) es único en cada nikto.json de esta corrida."""
-    return "·".join((CORRIDA, escenario, "nikto", str(id_nikto), metodo, ruta))
+def clave_de(corrida, escenario, id_nikto, metodo, ruta):
+    """(escenario, id, método, ruta) es único en cada nikto.json de una corrida."""
+    return "·".join((corrida, escenario, "nikto", str(id_nikto), metodo, ruta))
 
 
 def clave(observacion):
     aviso = observacion["evidencia"]["aviso"]
-    return clave_de(observacion["escenario"], aviso["id"], aviso["method"], aviso["url"])
+    return clave_de(observacion["corrida"], observacion["escenario"], aviso["id"], aviso["method"], aviso["url"])
 
 
 def afirmaciones(observaciones):
@@ -219,7 +232,8 @@ def afirmaciones(observaciones):
 # --- B1: solo evidencia externa cruda ---
 
 def b1(fila):
-    directorio = CARPETA / fila["escenario"]
+    corrida, escenario = fila["corrida"], fila["escenario"]
+    directorio = carpeta(corrida) / escenario
     evidencia = [relativa(directorio / "control-avisos.stdout.txt")]
     regla = "S1 · cuerpo crudo frente a ruta aleatoria y repetición"
     control_fila = fila_control(fila)
@@ -230,22 +244,26 @@ def b1(fila):
     if estado != "200":
         return Decision(REVISAR, regla, f"La ruta informada respondió {estado}; la regla solo cubre 200.",
                         tuple(evidencia))
-    ruta_inf, crudo_inf = cuerpo(fila["escenario"], n, "informada")
-    ruta_aus, crudo_aus = cuerpo(fila["escenario"], n, "ausente")
-    # El cuerpo archivado solo cuenta si es el mismo que midió el control.
-    hay_crudos = crudo_inf is not None and crudo_aus is not None and sha(crudo_inf) == control_fila["sha_crudo_informada"]
-    if hay_crudos:
-        evidencia += [relativa(ruta_inf), relativa(ruta_aus)]
-        if estado == estado_ausente and crudo_inf == crudo_aus:
+    sha_inf = control_fila["sha_crudo_informada"]
+    ruta_inf, crudo_inf = cuerpo(corrida, escenario, n, "informada")
+    ruta_aus, crudo_aus = cuerpo(corrida, escenario, n, "ausente")
+    # SHA-256 crudo de la ruta aleatoria: columna del control (r02) o, si falta (r01), el del cuerpo
+    # archivado, que solo cuenta si el cuerpo de la ruta informada es el mismo que midió el control.
+    sha_aus = control_fila.get("sha_crudo_ausente") or None
+    if sha_aus is None and crudo_inf is not None and crudo_aus is not None and sha(crudo_inf) == sha_inf:
+        sha_aus = sha(crudo_aus)
+    if sha_aus is not None:
+        evidencia += [relativa(p) for p, datos in ((ruta_inf, crudo_inf), (ruta_aus, crudo_aus)) if datos is not None]
+        if estado == estado_ausente and sha_inf == sha_aus:
             return Decision(REFUTAR, regla, "Mismo estado y mismo cuerpo crudo que una ruta aleatoria inexistente.",
                             tuple(evidencia))
-    if control_fila["sha_crudo_informada"] != control_fila["sha_crudo_repeticion"]:
+    if sha_inf != control_fila["sha_crudo_repeticion"]:
         return Decision(REVISAR, regla, "El cuerpo crudo cambia entre dos GET idénticos (contenido dinámico).",
                         tuple(evidencia))
     if estado != estado_ausente:
         return Decision(CONFIRMAR, regla, f"Cuerpo estable; la ruta aleatoria responde {estado_ausente}, no {estado}.",
                         tuple(evidencia))
-    if hay_crudos:
+    if sha_aus is not None:
         return Decision(CONFIRMAR, regla, "Cuerpo estable y distinto del cuerpo crudo de una ruta aleatoria.",
                         tuple(evidencia))
     return Decision(REVISAR, regla, "Cuerpo estable, pero no se archivó el cuerpo crudo de la ruta aleatoria.",
@@ -255,65 +273,67 @@ def b1(fila):
 # --- Referencia: controles independientes, incluidos los internos ---
 
 @lru_cache(maxsize=None)
-def agente_nikto():
-    for linea in texto(CARPETA / "alcance.txt").splitlines():
+def agente_nikto(corrida):
+    for linea in texto(carpeta(corrida) / "alcance.txt").splitlines():
         if linea.startswith("agente_nikto="):
             return linea.split("=", 1)[1]
     return ""
 
 
 @lru_cache(maxsize=None)
-def registro(escenario):
+def registro(corrida, escenario):
     """{url pedida por Nikto: {(estado, archivo resuelto)}} desde el registro de acceso."""
-    if texto(CARPETA / escenario / "acceso.exit.txt").strip() != "0":
+    directorio = carpeta(corrida) / escenario
+    if texto(directorio / "acceso.exit.txt").strip() != "0":
         return {}
     patron = re.compile(r'"GET (\S+) HTTP/1\.[01]" (\d{3}) .*?agente="([^"]*)" archivo="([^"]*)"')
     resueltos = {}
-    for linea in texto(CARPETA / escenario / "acceso.stdout.txt").splitlines():
+    for linea in texto(directorio / "acceso.stdout.txt").splitlines():
         m = patron.search(linea)
-        if m and m[3] == agente_nikto():
+        if m and m[3] == agente_nikto(corrida):
             resueltos.setdefault(m[1], set()).add((m[2], m[4]))
     return resueltos
 
 
 @lru_cache(maxsize=None)
-def reserva(escenario):
+def reserva(corrida, escenario):
     """(archivo de reserva en el registro, prueba en la configuración) o ("", "") si no hay."""
-    directorio = CARPETA / escenario
+    directorio = carpeta(corrida) / escenario
     nginx = re.search(r"try_files \$uri (/\S+);", texto(directorio / "nginx-config.stdout.txt"))
     if nginx:
-        raiz, _ = inventario(escenario)
+        raiz, _ = inventario(corrida, escenario)
         return raiz + nginx[1], f"`try_files $uri {nginx[1]}` en nginx -T"
     if re.search(r"^SOR2_MODO=catchall$", texto(directorio / "app-config.stdout.txt"), re.MULTILINE):
         return "PLANTILLA", "`SOR2_MODO=catchall` (rutas ausentes → 200 con la plantilla)"
     return "", ""
 
 
-def evidencia_referencia(escenario, n=None):
-    directorio = CARPETA / escenario
+def evidencia_referencia(corrida, escenario, n=None):
+    directorio = carpeta(corrida) / escenario
     nombres = ["control-avisos.stdout.txt", "archivos.stdout.txt", "acceso.stdout.txt"]
     nombres.append("nginx-config.stdout.txt" if (directorio / "nginx-config.stdout.txt").is_file()
                    else "app-config.stdout.txt")
     rutas = [directorio / nombre for nombre in nombres]
     if n is not None:
         rutas += [p for rol in ("informada", "repeticion", "ausente")
-                  if (p := cuerpo(escenario, n, rol)[0]).is_file()]
+                  if (p := cuerpo(corrida, escenario, n, rol)[0]).is_file()]
     return " ; ".join(relativa(p) for p in rutas)
 
 
 def adjudicar(afirmacion):
     fila = afirmacion["fila"]
-    escenario = fila["escenario"]
+    corrida, escenario = fila["corrida"], fila["escenario"]
     url = fila["evidencia"]["aviso"]["url"]
     c = fila_control(fila)
     if c is None:
-        return "INDETERMINADO", "No se pudo vincular el aviso con una fila del control archivado.", evidencia_referencia(escenario)
-    evidencia = evidencia_referencia(escenario, c["n"])
+        return ("INDETERMINADO", "No se pudo vincular el aviso con una fila del control archivado.",
+                evidencia_referencia(corrida, escenario))
+    evidencia = evidencia_referencia(corrida, escenario, c["n"])
     igual = c["estado_informada"] == c["estado_ausente"] and c["sha_norm_informada"] == c["sha_norm_ausente"]
     dinamico = c["sha_crudo_informada"] != c["sha_crudo_repeticion"]
-    ruta, suma, es_directorio = en_arbol(escenario, url)
-    resueltos = registro(escenario).get(url, set())
-    archivo_reserva, config = reserva(escenario)
+    ruta, suma, es_directorio = en_arbol(corrida, escenario, url)
+    resueltos = registro(corrida, escenario).get(url, set())
+    archivo_reserva, config = reserva(corrida, escenario)
     n = f"control n={c['n']}"
 
     if (not igual and c["estado_informada"] == "200" and not dinamico and suma == c["sha_crudo_informada"]
@@ -351,36 +371,46 @@ def fila_csv(afirmacion):
     }
 
 
-def escribir_referencias(observaciones=None):
+def escribir_referencias(observaciones=None, corridas=CORRIDAS):
+    """Reescribe el CSV de cada corrida pedida; los de las demás quedan intactos."""
     lista = afirmaciones(normalizar() if observaciones is None else observaciones)
     claves = Counter(a["clave"] for a in lista)
     repetidas = [c for c, k in claves.items() if k > 1]
     if repetidas:
         raise ValueError(f"claves repetidas: {repetidas[:5]}")
-    filas = [fila_csv(a) for a in lista]
-    with (RAIZ / REFERENCIAS).open("w", encoding="utf-8", newline="") as archivo:
-        escritor = csv.DictWriter(archivo, fieldnames=COLUMNAS, lineterminator="\n")
-        escritor.writeheader()
-        escritor.writerows(filas)
-    return filas
+    todas = []
+    for corrida in corridas:
+        filas = [fila_csv(a) for a in lista if a["fila"]["corrida"] == corrida]
+        with (RAIZ / REFERENCIA_DE[corrida]).open("w", encoding="utf-8", newline="") as archivo:
+            escritor = csv.DictWriter(archivo, fieldnames=COLUMNAS, lineterminator="\n")
+            escritor.writeheader()
+            escritor.writerows(filas)
+        todas += filas
+    return todas
 
 
 def referencias():
-    with (RAIZ / REFERENCIAS).open(encoding="utf-8", newline="") as archivo:
-        return {fila["clave"]: fila for fila in csv.DictReader(archivo)}
+    salida = {}
+    for ruta in REFERENCIAS:
+        with (RAIZ / ruta).open(encoding="utf-8", newline="") as archivo:
+            salida.update((fila["clave"], fila) for fila in csv.DictReader(archivo))
+    return salida
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--referencias", action="store_true", help=f"reescribe {REFERENCIAS}")
+    parser.add_argument("--referencias", action="store_true", help="reescribe " + ", ".join(REFERENCIAS))
+    parser.add_argument("--corrida", choices=CORRIDAS, action="append",
+                        help="reescribe solo el CSV de esa corrida (repetible; por omisión, todas)")
     args = parser.parse_args(argv)
     if not args.referencias:
         parser.print_help()
         return 0
     observaciones = normalizar()
-    filas = escribir_referencias(observaciones)
-    for (unidad_, etiqueta), total in sorted(Counter((f["unidad"], f["etiqueta"]) for f in filas).items()):
-        print(f"{unidad_}\t{etiqueta}\t{total}")
+    filas = escribir_referencias(observaciones, tuple(args.corrida or CORRIDAS))
+    for (corrida, unidad_, etiqueta), total in sorted(
+            Counter((f["corrida"], f["unidad"], f["etiqueta"]) for f in filas).items()):
+        print(f"{corrida}\t{unidad_}\t{etiqueta}\t{total}")
     print(f"excluidas\t{len(excluidas(observaciones))}", file=sys.stderr)
     return 0
 

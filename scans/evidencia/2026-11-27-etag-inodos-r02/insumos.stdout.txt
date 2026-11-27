@@ -1,0 +1,14 @@
+86bdbfdd997a2543542f1e8ebcd3e00e2a03cf8b5cd4eb124463c06cf65159d0  /home/santiago/sor2-r02.hNo3hTQh/bin/nikto
+e2e823e0f608d620a5e993dc30924862751d28451dfb358ade22f82314696440  /tmp/tmp.YUflbLPmnB/nikto.conf
+3da3f6a1f5ceb4eb69ff889ed1f2b43a30c6337203cb494ae5a44b441a0e8091  /home/santiago/.local/share/nikto-2.6.1/program/nikto.pl
+bd5bcd59e07905e902338a58e2c10e9f0749f690da9360beba02ed23163e554f  /home/santiago/.local/share/nikto-2.6.1/program/nikto.conf.default
+d0d6d598f888a13f3cb80aa767c57a2982e40eab544f85aa5e76424dbe6dc9f7  /home/santiago/.local/share/nikto-2.6.1/program/plugins/nikto_headers.plugin
+f55da52c2f0c6a16aeaaf9bd13ba0e58ad85628976cf0df61692ec70eb02784f  /home/santiago/.local/share/nikto-2.6.1/program/plugins/nikto_core.plugin
+6f978efed2ac39ffc75c2fb07148928fd1050cd8d0ce12d4fac36e12c418417e  /home/santiago/.local/share/nikto-2.6.1/program/plugins/nikto_report_json.plugin
+2394560b81da8f42486d95ea47cdc55d411250e9213b2b9f0689c22fc4395f9c  lab/etag-inodos/compose.yaml
+88599380ca80ee953483e18c82cffdec7311c41fd003a4c744d34bd142761bc4  lab/etag-inodos/apache/etag-inodo.conf
+4ce2e05cd3f6274016784ae909ce6fef944f0c278c4f029cdfcf9cd24792f780  lab/etag-inodos/apache/etag-predeterminado.conf
+7d41111848f2267f1e5bca282a198fd48db37a836d3248126d7d2bc81133cb62  lab/etag-inodos/apache/index.html
+e0c9ccd85837ce2321fd29f71b800858aa3b8b4fe6559b2ea1b9b36d05c2faa4  lab/etag-inodos/apache/registro.conf
+79ccb428dd7f9b3c285ae8d7bfd1b01f4b83119369e65cdbe67e14d404da0b08  lab/etag-inodos/app/index.html
+04446f3f8ffaf650ee4a5f558afaa5e087fbd45c3d495882a33b6a2f6b9c83e5  lab/etag-inodos/app/servidor.py

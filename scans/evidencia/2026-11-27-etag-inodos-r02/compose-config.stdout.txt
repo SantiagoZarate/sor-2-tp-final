@@ -1,0 +1,221 @@
+name: sor2-2026-11-27-etag-inodos-r02
+services:
+  s32-apache-inodo:
+    command:
+      - httpd-foreground
+      - -c
+      - Include conf/extra/sor2-registro.conf
+      - -c
+      - Include conf/extra/sor2-etag.conf
+    image: httpd:2.4.71-alpine
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/etag-inodos/apache/registro.conf
+        target: /usr/local/apache2/conf/extra/sor2-registro.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/etag-inodos/apache/index.html
+        target: /usr/local/apache2/htdocs/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/etag-inodos/apache/etag-inodo.conf
+        target: /usr/local/apache2/conf/extra/sor2-etag.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18132"
+        protocol: tcp
+  s33-apache-predeterminado:
+    command:
+      - httpd-foreground
+      - -c
+      - Include conf/extra/sor2-registro.conf
+      - -c
+      - Include conf/extra/sor2-etag.conf
+    image: httpd:2.4.71-alpine
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/etag-inodos/apache/registro.conf
+        target: /usr/local/apache2/conf/extra/sor2-registro.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/etag-inodos/apache/index.html
+        target: /usr/local/apache2/htdocs/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/etag-inodos/apache/etag-predeterminado.conf
+        target: /usr/local/apache2/conf/extra/sor2-etag.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18133"
+        protocol: tcp
+  s34-app-compilacion:
+    command:
+      - python
+      - -I
+      - -u
+      - /opt/app/servidor.py
+    environment:
+      APP_COMPILACION: "2611"
+      ETAG_ESQUEMA: compilacion
+    image: python:3.14-alpine
+    networks:
+      default: null
+    read_only: true
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/etag-inodos/app/servidor.py
+        target: /opt/app/servidor.py
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/etag-inodos/app/index.html
+        target: /srv/sitio/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8080
+        published: "18134"
+        protocol: tcp
+  s35-app-inodo:
+    command:
+      - python
+      - -I
+      - -u
+      - /opt/app/servidor.py
+    environment:
+      ETAG_ESQUEMA: inodo
+    image: python:3.14-alpine
+    networks:
+      default: null
+    read_only: true
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/etag-inodos/app/servidor.py
+        target: /opt/app/servidor.py
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/etag-inodos/app/index.html
+        target: /srv/sitio/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8080
+        published: "18135"
+        protocol: tcp
+  s45-app-compilacion-stat:
+    command:
+      - python
+      - -I
+      - -u
+      - /opt/app/servidor.py
+    environment:
+      APP_COMPILACION: "2645"
+      ETAG_ESQUEMA: compilacion-stat
+    image: python:3.14-alpine
+    networks:
+      default: null
+    read_only: true
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/etag-inodos/app/servidor.py
+        target: /opt/app/servidor.py
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/etag-inodos/app/index.html
+        target: /srv/sitio/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8080
+        published: "18145"
+        protocol: tcp
+networks:
+  default:
+    name: sor2-2026-11-27-etag-inodos-r02_default
+x-apache:
+  command:
+    - httpd-foreground
+    - -c
+    - Include conf/extra/sor2-registro.conf
+    - -c
+    - Include conf/extra/sor2-etag.conf
+  image: httpd:2.4.71-alpine
+x-app:
+  command:
+    - python
+    - -I
+    - -u
+    - /opt/app/servidor.py
+  image: python:3.14-alpine
+  read_only: true
+x-montajes:
+  apache-portada:
+    bind:
+      create_host_path: false
+    read_only: true
+    source: ./apache/index.html
+    target: /usr/local/apache2/htdocs/index.html
+    type: bind
+  apache-registro:
+    bind:
+      create_host_path: false
+    read_only: true
+    source: ./apache/registro.conf
+    target: /usr/local/apache2/conf/extra/sor2-registro.conf
+    type: bind
+  apache-variante:
+    bind:
+      create_host_path: false
+    read_only: true
+    target: /usr/local/apache2/conf/extra/sor2-etag.conf
+    type: bind
+  app-codigo:
+    bind:
+      create_host_path: false
+    read_only: true
+    source: ./app/servidor.py
+    target: /opt/app/servidor.py
+    type: bind
+  app-portada:
+    bind:
+      create_host_path: false
+    read_only: true
+    source: ./app/index.html
+    target: /srv/sitio/index.html
+    type: bind

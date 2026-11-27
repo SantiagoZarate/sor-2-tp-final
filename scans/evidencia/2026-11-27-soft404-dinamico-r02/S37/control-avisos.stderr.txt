@@ -1,0 +1,1 @@
+# avisos=2 iguales_a_ausente=2 distintos=0
