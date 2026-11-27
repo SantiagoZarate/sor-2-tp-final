@@ -9,7 +9,7 @@ python3 -B -m parser.normalizar
 python3 -B -m unittest discover -s parser -v
 ```
 
-La salida es JSON Lines, una observación por línea. Los dos primeros comandos permiten inspeccionar un ejemplo de cada formato. [`reportes.csv`](reportes.csv) fija los originales incluidos y su orden: los seis JSON de cabeceras de Nikto, cinco XML de Nmap y los seis JSON de cada piloto (listado de directorios e identificación de recursos públicos). No selecciona intentos fallidos ni recorre directorios buscando reportes. No se abre ninguna conexión.
+La salida es JSON Lines, una observación por línea. Los dos primeros comandos permiten inspeccionar un ejemplo de cada formato. [`reportes.csv`](reportes.csv) fija los originales incluidos y su orden: los seis JSON de cabeceras de Nikto, cinco XML de Nmap, los seis JSON de cada piloto (listado de directorios e identificación de recursos públicos) y los reportes de las tandas S28–S44 (métodos HTTP, ETag, soft-404 dinámico e identificación de servicios). La columna opcional `campos_nmap` indica qué atributos de `service` se tratan como afirmaciones; si está vacía, solo `product` y `version`. En S40–S44 incluye también `name`, para evaluar el nombre deducido de la tabla de puertos (`method="table"`). No selecciona intentos fallidos ni recorre directorios buscando reportes. No se abre ninguna conexión.
 
 ## Esquema
 
@@ -17,7 +17,8 @@ La salida es JSON Lines, una observación por línea. Los dos primeros comandos 
 | --- | --- |
 | `corrida`, `escenario`, `herramienta` | Identidad y procedencia, declaradas en el manifiesto. |
 | `activo`, `servicio`, `puerto`, `transporte`, `fecha_utc` | Contexto si está disponible. En Nikto, `servicio: http` viene del alcance `http://…/` documentado de la corrida (se marca `origen_servicio: manifiesto`), no del JSON. |
-| `categoria`, `tipo_observacion` | Clasificación local: identificación de producto o versión, ausencia de cabecera, listado de directorio (`003012`), identificación de README (`007302`) u otro aviso sin clasificar. |
+| `categoria`, `tipo_observacion` | Clasificación local por ID nativo (tabla `AVISOS_NIKTO` en [`normalizar.py`](normalizar.py)): identificación de servicio, producto o versión, ausencia de cabecera, listado (`003012`), README (`007302`), ETag (`999984`), métodos anunciados o probados (`999990`, `400000`–`400002`, `999977`, `999995`/`999994`, `000434`), versión obsoleta (`600050`) u otro aviso sin clasificar. Qué se adjudica de cada uno lo fija [`reglas-adjudicacion.md`](../verification/reglas-adjudicacion.md). |
+| `id_nikto` | ID del aviso como cadena de seis dígitos; el JSON nativo puede traerlo como número. |
 | `afirmacion` | Par `campo`/`valor` exacto del XML o JSON. |
 | `evidencia` | Campos nativos que sustentan la observación del escáner, no la verificación independiente. En Nikto conserva, si existen, ID, método, ruta y referencias del aviso. |
 | `cabecera` | Nombre normalizado de la cabecera si el texto coincide con el patrón de la comprobación adaptada. |

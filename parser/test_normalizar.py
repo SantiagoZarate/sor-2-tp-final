@@ -61,9 +61,27 @@ class ReportesReales(unittest.TestCase):
             with self.subTest(escenario=escenario):
                 self.assertEqual(normalizar(escenario=escenario), [])
 
+    def test_avisos_nuevos_por_id(self):
+        tipos = {f["id_nikto"]: f["tipo_observacion"] for f in normalizar(escenario="S31")}
+        self.assertEqual(tipos["999977"], "webdav_anunciado")  # el JSON lo trae como número
+        self.assertEqual(tipos["400000"], "metodo_anunciado")
+        self.assertEqual(tipos["999990"], "metodos_anunciados")
+        fila, = (f for f in normalizar(escenario="S34") if f["tipo_observacion"] == "etag_inodo")
+        self.assertIn("inode: 9745", fila["afirmacion"]["valor"])
+        fila, = (f for f in normalizar(escenario="S41") if f["herramienta"] == "nikto")
+        self.assertEqual(fila["tipo_observacion"], "version_obsoleta")
+
+    def test_nmap_nombre_por_tabla(self):
+        filas = [f for f in normalizar(escenario="S43") if f["herramienta"] == "nmap"]
+        self.assertEqual({f["tipo_observacion"] for f in filas}, {"servicio_reportado"})
+        self.assertEqual({f["afirmacion"]["valor"] for f in filas}, {"mysql"})
+        self.assertEqual({f["evidencia"]["service"]["method"] for f in filas}, {"table"})
+        tipos = {f["tipo_observacion"] for f in normalizar(escenario="S44") if f["reporte"].endswith("nmap-sV.xml")}
+        self.assertEqual(tipos, {"servicio_reportado", "producto_reportado", "version_reportada"})
+
     def test_manifiesto_trazabilidad(self):
         filas = normalizar()
-        self.assertEqual(len(filas), 29)
+        self.assertEqual(len(filas), 1940)
         self.assertEqual(len({(f["reporte"], f["ubicacion"]) for f in filas}), len(filas))
         for fila in filas:
             with self.subTest(escenario=fila["escenario"], ubicacion=fila["ubicacion"]):

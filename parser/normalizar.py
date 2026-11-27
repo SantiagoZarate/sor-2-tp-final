@@ -13,6 +13,27 @@ from xml.etree import ElementTree as ET
 RAIZ = Path(__file__).resolve().parents[1]
 MANIFIESTO = RAIZ / "parser/reportes.csv"
 CABECERA_NIKTO = re.compile(r"Suggested security header missing: ([a-zA-Z0-9-]+)\.")
+CAMPOS_NMAP = {
+    "name": "servicio_reportado",
+    "product": "producto_reportado",
+    "version": "version_reportada",
+}
+# Clasificación por ID nativo de Nikto 2.6.1. No interpreta aplicabilidad: eso lo fija
+# verification/reglas-adjudicacion.md. El JSON puede traer el ID como número (999977).
+AVISOS_NIKTO = {
+    "003012": ("listado_directorios", "listado_directorio"),
+    "007302": ("identificacion_recurso_http", "recurso_publico_reportado"),
+    "999984": ("etag", "etag_inodo"),
+    "999990": ("metodos_http", "metodos_anunciados"),
+    "400000": ("metodos_http", "metodo_anunciado"),
+    "400001": ("metodos_http", "metodo_anunciado"),
+    "400002": ("metodos_http", "metodo_anunciado"),
+    "999977": ("metodos_http", "webdav_anunciado"),
+    "999995": ("metodos_http", "metodo_probado"),
+    "999994": ("metodos_http", "metodo_probado"),
+    "000434": ("metodos_http", "trace_activo"),
+    "600050": ("identificacion_servicio", "version_obsoleta"),
+}
 
 
 @dataclass(frozen=True)
@@ -22,6 +43,11 @@ class Fuente:
     herramienta: str
     reporte: str
     servicio_contexto: str = ""
+    campos_nmap: str = ""
+
+    def campos(self):
+        """Atributos de `service` que se tratan como afirmaciones; por defecto, producto y versión."""
+        return tuple((self.campos_nmap or "product version").split())
 
     def base(self):
         return {
@@ -36,7 +62,7 @@ def presentes(datos, *campos):
     return {campo: datos[campo] for campo in campos if datos.get(campo) is not None}
 
 
-def normalizar_nmap(archivo, base):
+def normalizar_nmap(archivo, base, campos=("product", "version")):
     xml = ET.parse(archivo).getroot()
     if xml.tag != "nmaprun" or xml.get("scanner") != "nmap":
         raise ValueError("no es un XML nativo de Nmap")
@@ -68,7 +94,8 @@ def normalizar_nmap(archivo, base):
             cpe = [item.text for item in servicio.findall("cpe") if item.text is not None]
             if cpe:
                 evidencia["cpe"] = cpe
-            for atributo, tipo in (("product", "producto_reportado"), ("version", "version_reportada")):
+            for atributo in campos:
+                tipo = CAMPOS_NMAP[atributo]
                 if not servicio.get(atributo):
                     continue
                 yield {
@@ -103,14 +130,15 @@ def normalizar_nikto(archivo, base, servicio_contexto=""):
             if not isinstance(aviso, dict) or not isinstance(aviso.get("msg"), str) or not aviso["msg"]:
                 raise ValueError(f"aviso sin mensaje en /{i}/vulnerabilities/{j}")
             cabecera = CABECERA_NIKTO.fullmatch(aviso["msg"])
+            id_nikto = None if aviso.get("id") is None else str(aviso["id"]).zfill(6)
             categoria, tipo, detalle = "sin_clasificar", "aviso_nikto", {}
+            if id_nikto is not None:
+                detalle["id_nikto"] = id_nikto
             if cabecera:
                 categoria, tipo = "cabeceras_http", "ausencia_cabecera"
-                detalle = {"cabecera": cabecera[1].lower()}
-            elif aviso.get("id") == "003012" and aviso["msg"] == "Directory indexing found.":
-                categoria, tipo = "listado_directorios", "listado_directorio"
-            elif aviso.get("id") == "007302" and aviso["msg"] == "Readme Found.":
-                categoria, tipo = "identificacion_recurso_http", "recurso_publico_reportado"
+                detalle["cabecera"] = cabecera[1].lower()
+            elif id_nikto in AVISOS_NIKTO:
+                categoria, tipo = AVISOS_NIKTO[id_nikto]
             yield {
                 **base, **contexto, **detalle,
                 "categoria": categoria,
@@ -141,7 +169,7 @@ def normalizar(manifiesto=MANIFIESTO, escenario=None):
             raise ValueError(f"reporte fuera de scans/evidencia: {fuente.reporte}")
         try:
             if fuente.herramienta == "nmap":
-                observaciones.extend(normalizar_nmap(archivo, fuente.base()))
+                observaciones.extend(normalizar_nmap(archivo, fuente.base(), fuente.campos()))
             elif fuente.herramienta == "nikto":
                 observaciones.extend(normalizar_nikto(archivo, fuente.base(), fuente.servicio_contexto))
             else:
