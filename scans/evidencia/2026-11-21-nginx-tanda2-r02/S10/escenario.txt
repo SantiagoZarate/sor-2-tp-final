@@ -1,0 +1,2 @@
+servicio=s10-tls13
+origen=https://localhost:18090/

@@ -1,0 +1,2 @@
+servicio=s07-banner-completo
+origen=http://127.0.0.1:18087/

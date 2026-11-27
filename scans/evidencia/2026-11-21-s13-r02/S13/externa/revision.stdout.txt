@@ -1,0 +1,13 @@
+{
+  "escenario": "S13",
+  "puerto": 18093,
+  "pregunta": "¿El producto de Nmap es el programa que recibe la conexión HTTP?",
+  "alcance": "revision_externa_sin_inventario",
+  "producto_nmap": "Apache httpd",
+  "server_http": [
+    "Apache/2.4.71 (Unix)"
+  ],
+  "revision_externa": "INDETERMINADO",
+  "afirmacion_b0": "El frontal HTTP es Apache httpd.",
+  "motivo": "El XML y las cabeceras HTTP no identifican de forma independiente el tramo que recibe la conexión. El producto observado puede corresponder al frontal o a un backend."
+}

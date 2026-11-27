@@ -1,0 +1,32 @@
+# Normalización de reportes archivados
+
+Desde la raíz del repositorio, con Python 3.10+ y sin dependencias externas:
+
+```sh
+python3 -B -m parser.normalizar --escenario S08
+python3 -B -m parser.normalizar --escenario S01
+python3 -B -m parser.normalizar
+python3 -B -m unittest discover -s parser -v
+```
+
+La salida es JSON Lines, una observación por línea. Los dos primeros comandos permiten inspeccionar un ejemplo de cada formato. [`reportes.csv`](reportes.csv) fija los originales incluidos y su orden: los seis JSON nativos de Nikto `r03` y cinco XML de Nmap. No selecciona intentos fallidos ni recorre directorios buscando reportes. No se abre ninguna conexión.
+
+## Esquema
+
+| Campo | Contenido |
+| --- | --- |
+| `corrida`, `escenario`, `herramienta` | Identidad y procedencia, declaradas en el manifiesto. |
+| `activo`, `servicio`, `puerto`, `transporte`, `fecha_utc` | Contexto si está disponible. En Nikto, `servicio: http` viene del alcance `http://…/` documentado de la corrida (se marca `origen_servicio: manifiesto`), no del JSON. |
+| `categoria`, `tipo_observacion` | Clasificación local: identificación de producto o versión, aviso de ausencia de cabecera u otro aviso sin clasificar. |
+| `afirmacion` | Par `campo`/`valor` exacto del XML o JSON. |
+| `evidencia` | Campos nativos que sustentan la observación del escáner, no la verificación independiente. En Nikto conserva, si existen, ID, método, ruta y referencias del aviso. |
+| `cabecera` | Nombre normalizado de la cabecera si el texto coincide con el patrón de la comprobación adaptada. |
+| `reporte`, `ubicacion` | Ruta relativa a la raíz y selector exacto: XPath de Nmap (desde 1) o JSON Pointer de Nikto (desde 0). El par identifica una observación dentro de este conjunto. |
+
+Los campos faltantes o nulos se omiten; una cadena vacía que conste en la evidencia nativa no equivale a un negativo. Nmap aporta solo afirmaciones explícitas de producto o versión: `name`, estado de puerto, atributos de servicio y CPE dan contexto, sin producir avisos ni CVE. En S08 hay una observación de producto, no una observación negativa de versión. Nikto aporta una fila por aviso nativo de la comprobación adaptada de `GET /`; el parser no interpreta su aplicabilidad.
+
+## Comparación y duplicados
+
+- El ID de Nikto no identifica unívocamente un aviso: `013587` se usa para varias cabeceras. Para cotejar referencias se considera corrida, escenario, puerto, ID, método, ruta y cabecera. Un puerto compartido o un ID idéntico no bastan para fusionar observaciones. Para Nmap se distingue el campo y se coteja también el reporte y su valor.
+- Se mantienen todos los avisos y sus localizadores; la comparación muestra por separado los contrastes y las repeticiones de fondo. Los pares de configuraciones y la familia de proxy no se tratan como observaciones independientes para evaluar un modelo.
+- Las condiciones verificadas sin aviso y las atribuciones derivadas al frontal no son observaciones del parser. La [comparación B0/B1](../results/comparacion-b0-b1.md) las mantiene separadas de las afirmaciones literales del escáner.

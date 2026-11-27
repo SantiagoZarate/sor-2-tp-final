@@ -1,0 +1,3 @@
+utc=2026-11-21T03:44:38Z
+cwd=/home/santiago/sor2-tanda2.nXQDDw
+comando: docker compose -f lab/nginx-identificacion/compose.yaml exec -T s07-banner-completo nginx -v

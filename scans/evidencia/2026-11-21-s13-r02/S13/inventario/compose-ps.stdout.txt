@@ -1,0 +1,3 @@
+NAME                                    IMAGE                 COMMAND                  SERVICE       CREATED          STATUS          PORTS
+sor2-evidencia-limitada-s13-frontal-1   nginx:1.30.7-alpine   "/docker-entrypoint.…"   s13-frontal   51 seconds ago   Up 50 seconds   127.0.0.1:18093->80/tcp
+sor2-evidencia-limitada-s13-origen-1    httpd:2.4.71-alpine   "httpd-foreground"       s13-origen    51 seconds ago   Up 50 seconds   80/tcp

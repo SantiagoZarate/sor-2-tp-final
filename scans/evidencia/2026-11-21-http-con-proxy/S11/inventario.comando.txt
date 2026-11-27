@@ -1,0 +1,3 @@
+utc=2026-11-21T03:58:14Z
+cwd=/home/santiago/sor2-proxy.fW0zqY
+comando: docker compose -f lab/http-con-proxy/compose.yaml exec -T s11-apache-directo httpd -S

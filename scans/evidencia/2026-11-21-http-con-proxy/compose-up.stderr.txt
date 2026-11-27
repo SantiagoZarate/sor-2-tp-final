@@ -1,0 +1,70 @@
+ Image httpd:2.4.71-alpine Pulling 
+ 4a2d6e834209 Pulling fs layer 0B
+ 25f6819cd3e3 Pulling fs layer 0B
+ b90627b8f429 Pulling fs layer 0B
+ 0e61ed8d3f65 Pulling fs layer 0B
+ 2c0ae929b1a4 Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ fb7ad2d63c94 Pulling fs layer 0B
+ b90627b8f429 Already exists 0B
+ 4a2d6e834209 Downloading 286B
+ 4a2d6e834209 Download complete 0B
+ 2c0ae929b1a4 Downloading 1.049MB
+ 2c0ae929b1a4 Downloading 1.049MB
+ 4f4fb700ef54 Download complete 0B
+ 25f6819cd3e3 Download complete 0B
+ 2c0ae929b1a4 Downloading 2.097MB
+ 2c0ae929b1a4 Downloading 3.146MB
+ 0e61ed8d3f65 Download complete 0B
+ 2c0ae929b1a4 Downloading 3.146MB
+ 0e61ed8d3f65 Extracting 1B
+ 2c0ae929b1a4 Downloading 4.194MB
+ 0e61ed8d3f65 Extracting 1B
+ 2c0ae929b1a4 Downloading 4.194MB
+ 0e61ed8d3f65 Pull complete 0B
+ 2c0ae929b1a4 Downloading 5.243MB
+ 4f4fb700ef54 Pull complete 0B
+ 25f6819cd3e3 Pull complete 0B
+ 2c0ae929b1a4 Downloading 6.291MB
+ 2c0ae929b1a4 Downloading 7.34MB
+ fb7ad2d63c94 Downloading 1.049MB
+ fb7ad2d63c94 Downloading 1.049MB
+ 2c0ae929b1a4 Downloading 7.34MB
+ fb7ad2d63c94 Downloading 1.049MB
+ 2c0ae929b1a4 Downloading 8.389MB
+ 2c0ae929b1a4 Downloading 9.437MB
+ fb7ad2d63c94 Downloading 1.049MB
+ 2c0ae929b1a4 Downloading 10.49MB
+ fb7ad2d63c94 Downloading 1.049MB
+ 2c0ae929b1a4 Download complete 0B
+ fb7ad2d63c94 Downloading 2.097MB
+ 2c0ae929b1a4 Extracting 1B
+ fb7ad2d63c94 Downloading 2.097MB
+ 2c0ae929b1a4 Extracting 1B
+ 6f8aa4128326 Downloading 1.183MB
+ fb7ad2d63c94 Downloading 2.097MB
+ 2c0ae929b1a4 Pull complete 0B
+ fb7ad2d63c94 Downloading 3.146MB
+ 6f8aa4128326 Download complete 0B
+ fb7ad2d63c94 Downloading 3.146MB
+ 0bb6ad037b21 Download complete 0B
+ fb7ad2d63c94 Downloading 3.146MB
+ fb7ad2d63c94 Downloading 4.194MB
+ fb7ad2d63c94 Downloading 4.194MB
+ fb7ad2d63c94 Downloading 4.194MB
+ fb7ad2d63c94 Downloading 5.243MB
+ fb7ad2d63c94 Download complete 0B
+ fb7ad2d63c94 Extracting 1B
+ 4a2d6e834209 Pull complete 0B
+ fb7ad2d63c94 Pull complete 0B
+ Image httpd:2.4.71-alpine Pulled 
+ Network sor2-proxy_default Creating 
+ Network sor2-proxy_default Created 
+ Container sor2-proxy-s11-apache-directo-1 Creating 
+ Container sor2-proxy-s11-apache-directo-1 Created 
+ Container sor2-proxy-s12-nginx-proxy-1 Creating 
+ Container sor2-proxy-s12-nginx-proxy-1 Created 
+ Container sor2-proxy-s11-apache-directo-1 Starting 
+ Container sor2-proxy-s11-apache-directo-1 Started 
+ Container sor2-proxy-s12-nginx-proxy-1 Starting 
+ Container sor2-proxy-s12-nginx-proxy-1 Started 

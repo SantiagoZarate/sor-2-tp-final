@@ -1,0 +1,6 @@
+subject=CN=localhost
+notBefore=Nov 21 03:42:30 2026 GMT
+notAfter=Nov 21 03:42:30 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:localhost
+sha256 Fingerprint=38:7A:DD:C9:C1:E0:BF:6D:6F:33:FE:0B:5F:24:96:1C:18:86:13:35:DD:C4:6E:84:E9:10:04:ED:3C:B6:A4:B8

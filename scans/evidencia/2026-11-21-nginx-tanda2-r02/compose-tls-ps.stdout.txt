@@ -1,0 +1,3 @@
+NAME                        IMAGE                 COMMAND                  SERVICE          CREATED         STATUS         PORTS
+sor2-tls-s09-tls12-y-13-1   nginx:1.30.7-alpine   "/docker-entrypoint.…"   s09-tls12-y-13   2 minutes ago   Up 2 minutes   80/tcp, 127.0.0.1:18089->443/tcp
+sor2-tls-s10-tls13-1        nginx:1.30.7-alpine   "/docker-entrypoint.…"   s10-tls13        2 minutes ago   Up 2 minutes   80/tcp, 127.0.0.1:18090->443/tcp

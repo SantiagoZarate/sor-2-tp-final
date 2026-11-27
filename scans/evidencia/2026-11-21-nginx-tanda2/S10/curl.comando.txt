@@ -1,0 +1,3 @@
+utc=2026-11-21T03:42:53Z
+cwd=/home/santiago/sor2-tanda2.nXQDDw
+comando: curl --noproxy \* --fail --silent --show-error --retry 2 --retry-connrefused --max-time 10 --dump-header - --output /dev/null --cacert lab/nginx-tls/certs/localhost.crt --resolve localhost:18090:127.0.0.1 https://localhost:18090/

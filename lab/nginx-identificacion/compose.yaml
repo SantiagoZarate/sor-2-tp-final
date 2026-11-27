@@ -1,0 +1,51 @@
+name: sor2-identificacion
+
+x-nginx: &nginx
+  image: nginx:1.30.7-alpine
+  read_only: true
+  tmpfs:
+    - /var/cache/nginx
+    - /var/run
+
+x-montajes:
+  configuracion: &configuracion
+    type: bind
+    source: ./nginx/nginx.conf
+    target: /etc/nginx/nginx.conf
+    read_only: true
+    bind:
+      create_host_path: false
+  sitio: &sitio
+    type: bind
+    source: ../nginx-escenarios/sitio
+    target: /usr/share/nginx/html
+    read_only: true
+    bind:
+      create_host_path: false
+  escenario: &escenario
+    type: bind
+    target: /etc/nginx/escenario.conf
+    read_only: true
+    bind:
+      create_host_path: false
+
+services:
+  s07-banner-completo:
+    <<: *nginx
+    ports:
+      - "127.0.0.1:18087:80"
+    volumes:
+      - *configuracion
+      - *sitio
+      - <<: *escenario
+        source: ./nginx/escenarios/banner-completo.conf
+
+  s08-banner-sin-version:
+    <<: *nginx
+    ports:
+      - "127.0.0.1:18088:80"
+    volumes:
+      - *configuracion
+      - *sitio
+      - <<: *escenario
+        source: ./nginx/escenarios/banner-sin-version.conf

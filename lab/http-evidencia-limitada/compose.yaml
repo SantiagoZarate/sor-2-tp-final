@@ -1,0 +1,26 @@
+name: sor2-evidencia-limitada
+
+services:
+  s13-origen:
+    image: httpd:2.4.71-alpine
+    volumes:
+      - type: bind
+        source: ./sitio
+        target: /usr/local/apache2/htdocs
+        read_only: true
+        bind:
+          create_host_path: false
+
+  s13-frontal:
+    image: nginx:1.30.7-alpine
+    depends_on:
+      - s13-origen
+    ports:
+      - "127.0.0.1:18093:80"
+    volumes:
+      - type: bind
+        source: ./nginx.conf
+        target: /etc/nginx/nginx.conf
+        read_only: true
+        bind:
+          create_host_path: false

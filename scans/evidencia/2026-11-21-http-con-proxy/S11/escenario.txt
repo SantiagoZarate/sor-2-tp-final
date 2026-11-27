@@ -1,0 +1,2 @@
+servicio=s11-apache-directo
+origen=http://127.0.0.1:18091/

@@ -1,0 +1,2 @@
+servicio=s09-tls12-y-13
+origen=https://localhost:18089/

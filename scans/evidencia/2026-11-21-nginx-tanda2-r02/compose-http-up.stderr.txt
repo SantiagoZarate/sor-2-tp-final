@@ -1,0 +1,2 @@
+ Container sor2-identificacion-s07-banner-completo-1 Running 
+ Container sor2-identificacion-s08-banner-sin-version-1 Running 

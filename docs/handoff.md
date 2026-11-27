@@ -111,13 +111,11 @@ Para acceder desde macOS con esa publicación local, usar el [túnel SSH documen
 
 ## Plan recomendado para continuar
 
-1. Completar el registro preliminar de `X-Content-Type-Options` si sigue disponible la evidencia necesaria.
-2. Usar la [corrida verificada de los seis escenarios](../results/2026-11-21-cabeceras.md) como referencia de configuración y HTTP; repetir las comprobaciones si cambia la configuración.
-3. Mantener separadas las adquisiciones de cada herramienta y conservar comandos y salidas originales. La auditoría HTTP propia no sustituye Nmap ni Nikto para el entregable.
-4. Etiquetar los hallazgos observados con su evidencia y razón. Los ejemplos sintéticos no son observaciones reales.
-5. Evaluar si hace falta más diversidad de escenarios para tener contrastes útiles entre etiquetas.
-6. Implementar normalización y B0/B1 antes de ML.
-7. Evaluar un clasificador sencillo si hay datos suficientes; regresión logística es una opción inicial, no una decisión cerrada.
+1. Usar el [reporte validado de la segunda tanda](../results/2026-11-21-nginx-tanda2.md) como referencia para `S07`–`S10`. Los contenedores se levantaron en Debian; `r02` dio tres afirmaciones de Nmap sustentadas y confirmó las dos políticas TLS mediante comprobación directa.
+2. Mantener las condiciones verificadas por separado de los avisos que se puedan adjudicar. Conservar las salidas originales por corrida y escenario.
+3. Incorporar la normalización común de los XML de Nmap y los reportes de Nikto. La auditoría HTTP propia no sustituye esas herramientas para el entregable.
+4. Etiquetar solo los hallazgos observados con su evidencia y razón. Los ejemplos sintéticos no son observaciones reales. Conservar `S01`–`S06` como piloto.
+5. Implementar B0/B1 antes de ML y reservar configuraciones completas para prueba. Evaluar un clasificador sencillo si hay datos suficientes.
 
 ## Cuidados metodológicos esenciales
 

@@ -1,0 +1,3 @@
+utc=2026-11-21T03:58:14Z
+cwd=/home/santiago/sor2-proxy.fW0zqY
+comando: sha256sum /home/santiago/sor2-proxy.fW0zqY/2026-11-21-http-con-proxy/S11/curl.cuerpo.html

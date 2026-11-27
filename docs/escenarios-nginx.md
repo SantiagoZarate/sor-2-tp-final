@@ -21,6 +21,8 @@ La tabla describe la **configuración esperada**, no lo que efectivamente report
 
 Los resultados observados en la VM quedaron en la [primera auditoría HTTP](../results/2026-11-21-cabeceras.md) y en la [corrida de Nikto limitada a `GET /`](../results/2026-11-21-nikto-cabeceras.md). La [documentación del primer etiquetado](primer-etiquetado.md) explica cómo se usó esa evidencia para asignar las etiquetas.
 
+La [segunda tanda](escenarios-nginx-segunda-tanda.md) mantiene estos escenarios como piloto y agrega dos pares de identificación de servicio y TLS.
+
 ## Comprobar el primer par en la VM
 
 Los comandos se ejecutan desde la raíz del repositorio **dentro de Debian**, una vez que estén disponibles los archivos del laboratorio:

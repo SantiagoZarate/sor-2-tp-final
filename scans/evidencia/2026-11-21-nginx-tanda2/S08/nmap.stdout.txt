@@ -1,0 +1,9 @@
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-11-20 22:42 EST
+Nmap scan report for 127.0.0.1
+Host is up (0.000052s latency).
+
+PORT      STATE SERVICE VERSION
+18088/tcp open  http    nginx
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 11.10 seconds

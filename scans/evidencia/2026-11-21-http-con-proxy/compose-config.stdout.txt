@@ -1,0 +1,43 @@
+name: sor2-proxy
+services:
+  s11-apache-directo:
+    image: httpd:2.4.71-alpine
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-proxy.fW0zqY/lab/http-con-proxy/sitio
+        target: /usr/local/apache2/htdocs
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18091"
+        protocol: tcp
+  s12-nginx-proxy:
+    image: nginx:1.30.7-alpine
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-proxy.fW0zqY/lab/http-con-proxy/nginx.conf
+        target: /etc/nginx/nginx.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      s11-apache-directo:
+        condition: service_started
+        required: true
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18092"
+        protocol: tcp
+networks:
+  default:
+    name: sor2-proxy_default

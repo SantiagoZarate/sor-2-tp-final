@@ -1,0 +1,3 @@
+utc=2026-11-21T04:45:31Z
+cwd=/home/santiago/sor2-s13.zIH9yk
+comando: docker compose -f lab/http-evidencia-limitada/compose.yaml port s13-frontal 80

@@ -1,0 +1,1 @@
+Se conserva el certificado existente: /home/santiago/sor2-tanda2.nXQDDw/lab/nginx-tls/certs/localhost.crt

@@ -1,0 +1,13 @@
+s07-banner-completo-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+s07-banner-completo-1  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+s07-banner-completo-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+s07-banner-completo-1  | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+s07-banner-completo-1  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+s07-banner-completo-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+s07-banner-completo-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+s07-banner-completo-1  | /docker-entrypoint.sh: Configuration complete; ready for start up
+s07-banner-completo-1  | 172.19.0.1 - - [21/Nov/2026:03:42:31 +0000] "GET / HTTP/1.1" 403 153 "-" "curl/8.14.1"
+s07-banner-completo-1  | 2026/11/21 03:42:31 [error] 21#21: *1 "/usr/share/nginx/html/index.html" is forbidden (13: Permission denied), client: 172.19.0.1, server: _, request: "GET / HTTP/1.1", host: "127.0.0.1:18087"
+s07-banner-completo-1  | 172.19.0.1 - - [21/Nov/2026:03:42:42 +0000] "" 400 0 "-" "-"
+s07-banner-completo-1  | 2026/11/21 03:42:42 [error] 21#21: *4 "/usr/share/nginx/html/index.html" is forbidden (13: Permission denied), client: 172.19.0.1, server: _, request: "GET / HTTP/1.0"
+s07-banner-completo-1  | 172.19.0.1 - - [21/Nov/2026:03:42:42 +0000] "GET / HTTP/1.0" 403 153 "-" "-"

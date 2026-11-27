@@ -1,0 +1,2 @@
+servicio=s08-banner-sin-version
+origen=http://127.0.0.1:18088/

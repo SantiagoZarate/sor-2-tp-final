@@ -1,0 +1,3 @@
+utc=2026-11-21T03:58:26Z
+cwd=/home/santiago/sor2-proxy.fW0zqY
+comando: docker compose -f lab/http-con-proxy/compose.yaml port s12-nginx-proxy 80

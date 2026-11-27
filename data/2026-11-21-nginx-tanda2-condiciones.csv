@@ -1,0 +1,9 @@
+corrida,escenario,puerto,condicion,estado_observado,deteccion_nmap,evidencia
+2026-11-21-nginx-tanda2-r02,S07,18087,producto_instalado,nginx,si,scans/evidencia/2026-11-21-nginx-tanda2-r02/S07/nginx-version.stderr.txt
+2026-11-21-nginx-tanda2-r02,S07,18087,version_instalada,1.30.7,si,scans/evidencia/2026-11-21-nginx-tanda2-r02/S07/nginx-version.stderr.txt
+2026-11-21-nginx-tanda2-r02,S08,18088,producto_instalado,nginx,si,scans/evidencia/2026-11-21-nginx-tanda2-r02/S08/nginx-version.stderr.txt
+2026-11-21-nginx-tanda2-r02,S08,18088,version_instalada,1.30.7,no,scans/evidencia/2026-11-21-nginx-tanda2-r02/S08/nginx-version.stderr.txt
+2026-11-21-nginx-tanda2-r02,S09,18089,acepta_tls_1_2,si,no_evaluada,scans/evidencia/2026-11-21-nginx-tanda2-r02/S09/tls1_2.stderr.txt
+2026-11-21-nginx-tanda2-r02,S09,18089,acepta_tls_1_3,si,no_evaluada,scans/evidencia/2026-11-21-nginx-tanda2-r02/S09/tls1_3.stderr.txt
+2026-11-21-nginx-tanda2-r02,S10,18090,acepta_tls_1_2,no,no_evaluada,scans/evidencia/2026-11-21-nginx-tanda2-r02/S10/tls1_2.stderr.txt
+2026-11-21-nginx-tanda2-r02,S10,18090,acepta_tls_1_3,si,no_evaluada,scans/evidencia/2026-11-21-nginx-tanda2-r02/S10/tls1_3.stderr.txt

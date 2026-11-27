@@ -8,6 +8,8 @@ HTTP define las solicitudes y respuestas: método y ruta del lado de la solicitu
 - En **HTTPS**, un intermediario que solo reenvía la conexión TLS no puede modificar la respuesta sin que el cliente detecte el fallo de integridad.
 - Si un **proxy inverso termina TLS**, es el extremo HTTPS que ve el cliente. Puede modificar cabeceras antes de enviarlas por TLS. El certificado no demuestra qué software ni qué configuración hay detrás del proxy.
 
+Un proxy también puede conservar una cabecera del backend. En [S11–S12](../escenarios-http-con-proxy.md), tanto el acceso directo como el acceso a través de Nginx devuelven el `Server` de Apache. El banner ayuda a reconocer quién generó la respuesta, pero no identifica por sí solo quién recibió la conexión del cliente.
+
 ## Las cinco sugerencias de Nikto
 
 Nginx no agrega automáticamente estas cinco cabeceras en su configuración predeterminada. Las puede enviar el servidor, la aplicación o un proxy. El **navegador** es quien aplica la política que recibe; algunos comportamientos tienen un valor por defecto aunque la cabecera no esté presente.

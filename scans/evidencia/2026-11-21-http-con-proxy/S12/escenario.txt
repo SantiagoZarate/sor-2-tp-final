@@ -1,0 +1,2 @@
+servicio=s12-nginx-proxy
+origen=http://127.0.0.1:18092/

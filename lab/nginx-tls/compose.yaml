@@ -1,0 +1,56 @@
+name: sor2-tls
+
+x-nginx: &nginx
+  image: nginx:1.30.7-alpine
+
+x-montajes:
+  configuracion: &configuracion
+    type: bind
+    source: ./nginx/nginx.conf
+    target: /etc/nginx/nginx.conf
+    read_only: true
+    bind:
+      create_host_path: false
+  certificados: &certificados
+    type: bind
+    source: ./certs
+    target: /etc/nginx/certs
+    read_only: true
+    bind:
+      create_host_path: false
+  sitio: &sitio
+    type: bind
+    source: ../nginx-escenarios/sitio
+    target: /usr/share/nginx/html
+    read_only: true
+    bind:
+      create_host_path: false
+  protocolos: &protocolos
+    type: bind
+    target: /etc/nginx/protocolos.conf
+    read_only: true
+    bind:
+      create_host_path: false
+
+services:
+  s09-tls12-y-13:
+    <<: *nginx
+    ports:
+      - "127.0.0.1:18089:443"
+    volumes:
+      - *configuracion
+      - *certificados
+      - *sitio
+      - <<: *protocolos
+        source: ./nginx/escenarios/tls12-y-13.conf
+
+  s10-tls13:
+    <<: *nginx
+    ports:
+      - "127.0.0.1:18090:443"
+    volumes:
+      - *configuracion
+      - *certificados
+      - *sitio
+      - <<: *protocolos
+        source: ./nginx/escenarios/tls13.conf

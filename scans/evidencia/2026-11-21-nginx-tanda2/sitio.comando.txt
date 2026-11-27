@@ -1,0 +1,1 @@
+stat -c '%a %n' lab/nginx-escenarios/sitio lab/nginx-escenarios/sitio/index.html

@@ -1,0 +1,12 @@
+corrida,escenario,herramienta,reporte,servicio_contexto
+2026-11-21-nikto-cabeceras-r03,S01,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S01/nikto.json,http
+2026-11-21-nikto-cabeceras-r03,S02,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S02/nikto.json,http
+2026-11-21-nikto-cabeceras-r03,S03,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S03/nikto.json,http
+2026-11-21-nikto-cabeceras-r03,S04,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S04/nikto.json,http
+2026-11-21-nikto-cabeceras-r03,S05,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S05/nikto.json,http
+2026-11-21-nikto-cabeceras-r03,S06,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S06/nikto.json,http
+2026-11-21-nginx-tanda2-r02,S07,nmap,scans/evidencia/2026-11-21-nginx-tanda2-r02/S07/nmap.xml,
+2026-11-21-nginx-tanda2-r02,S08,nmap,scans/evidencia/2026-11-21-nginx-tanda2-r02/S08/nmap.xml,
+2026-11-21-http-con-proxy,S11,nmap,scans/evidencia/2026-11-21-http-con-proxy/S11/nmap.xml,
+2026-11-21-http-con-proxy,S12,nmap,scans/evidencia/2026-11-21-http-con-proxy/S12/nmap.xml,
+2026-11-21-s13-r02,S13,nmap,scans/evidencia/2026-11-21-s13-r02/S13/externa/nmap.xml,

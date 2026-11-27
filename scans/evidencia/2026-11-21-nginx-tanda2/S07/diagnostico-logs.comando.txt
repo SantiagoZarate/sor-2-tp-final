@@ -1,0 +1,1 @@
+docker compose -f lab/nginx-identificacion/compose.yaml logs --no-color s07-banner-completo

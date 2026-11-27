@@ -1,0 +1,2 @@
+700 lab/nginx-escenarios/sitio
+600 lab/nginx-escenarios/sitio/index.html

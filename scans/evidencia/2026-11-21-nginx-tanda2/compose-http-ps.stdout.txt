@@ -1,0 +1,3 @@
+NAME                                           IMAGE                 COMMAND                  SERVICE                  CREATED        STATUS                  PORTS
+sor2-identificacion-s07-banner-completo-1      nginx:1.30.7-alpine   "/docker-entrypoint.…"   s07-banner-completo      1 second ago   Up Less than a second   127.0.0.1:18087->80/tcp
+sor2-identificacion-s08-banner-sin-version-1   nginx:1.30.7-alpine   "/docker-entrypoint.…"   s08-banner-sin-version   1 second ago   Up Less than a second   127.0.0.1:18088->80/tcp
