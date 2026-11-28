@@ -198,6 +198,9 @@ def generar():
            "que deben leerse: las métricas por afirmación repiten casos dependientes y se muestran solo "
            "como descripción. Ninguna cifra compara M1.")
     yield ""
+    yield ("Todas las cifras parten de los avisos: un problema presente que el escáner no reportó no aparece "
+           "aquí. La detección frente a las condiciones sembradas está en [`omisiones.md`](omisiones.md).")
+    yield ""
     reservadas_todas = sorted({c for familia, _, _ in evaluadas for c in reservadas(familia)})
     yield ("Las métricas de las secciones «Métricas» y «Unidades» son de **desarrollo**: excluyen las corridas "
            "reservadas (" + ", ".join(f"`{c}`" for c in reservadas_todas) + "), adquiridas después de congelar "
