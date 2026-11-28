@@ -8,7 +8,7 @@ Hay que verificar los avisos de Nmap y Nikto con evidencia independiente, etique
 
 ## Estado
 
-- **Rama:** `ampliacion-escenarios-refutables`, por delante de `main` (ver `git log main..HEAD`). El árbol de trabajo está limpio, la rama no está subida y no hay PR.
+- **Repositorio:** se trabaja en `main`. El remoto es `SantiagoZarate/sor-2-tp-final` (privado), con push por el alias SSH `github.com-personal`. Para `gh`, usar el token de esa cuenta: `GH_TOKEN=$(gh auth token --user SantiagoZarate)`, porque la cuenta activa es otra. El PR #1 (S14–S48, M1 y Actividad 8) ya está mergeado.
 - **Escenarios:** el laboratorio tiene S01–S48. S47 y S48 son los escenarios **reservados** de la Actividad 8 (ver abajo). Hasta S27 todos los avisos adjudicados (23) son `SUSTENTADO`. Las tandas S28–S46 se diseñaron para que la **heurística del escáner** falle en un escenario y acierte en su par, y son las que dan los primeros `DESCARTADO`.
 
   | Familia | Escenarios | Mecanismo del error |
@@ -32,6 +32,7 @@ Hay que verificar los avisos de Nmap y Nikto con evidencia independiente, etique
   - **Abstenciones:** `S36` y `S38` (reserva con token) y `S43` (servicio mudo en 3306).
   - **Por qué importan:** esos seis casos son donde M1 tiene que mostrar si aporta algo. M1 no corrige ninguno de los tres errores (ver [M1: estado](#m1-estado)).
 - **M1:** hecho y congelado; ver [M1: estado](#m1-estado).
+- **Actividad 7:** completa; ver [Actividad 7](#actividad-7-completa).
 - **Actividad 8:** hecha; ver [Actividad 8](#actividad-8-hecha). `informe/` sigue vacío. La comparación vieja de S01–S27 ([`comparacion-b0-b1.md`](../results/comparacion-b0-b1.md), generada por `verification/comparar.py`) todavía no está integrada con `comparar_familias.py`.
 
 ## Reproducir
@@ -44,9 +45,10 @@ python3 -B -m unittest discover -s verification
 python3 -B -m parser.normalizar | wc -l                      # 3870 observaciones (8 de r03)
 python3 -B -m verification.comparar_familias > results/comparacion-familias.md
 python3 -B -m verification.comparar > results/comparacion-b0-b1.md
+python3 -B -m verification.omisiones > results/omisiones.md
 ```
 
-M1 necesita scikit-learn, instalado con uv (`pyproject.toml`, `uv.lock`, Python 3.12 fijado en `.python-version`):
+M1 y los gráficos necesitan scikit-learn y matplotlib, instalados con uv (`pyproject.toml`, `uv.lock`, Python 3.12 fijado en `.python-version`):
 
 ```sh
 uv run python -B -m unittest discover -s ml
@@ -55,6 +57,7 @@ uv run python -B -m ml.m1 > results/comparacion-m1.md
 uv run python -B -m ml.congelado                             # reescribe ml/modelo-m1.json (no cambia si el dataset no cambia)
 uv run python -B -m unittest discover -s reports
 uv run python -B -m reports.generar 2026-11-27-metodos-http-r03 S47   # y S48: reports/<corrida>-<escenario>.md
+uv run python -B -m ml.graficos                              # results/graficos.md y results/graficos/*.svg
 ```
 
 Lo único que cambia entre corridas son las columnas de tiempo de `comparacion-familias.md` y `comparacion-m1.md`.
@@ -70,6 +73,8 @@ Lo único que cambia entre corridas son las columnas de tiempo de `comparacion-f
 - **Corridas reservadas:** una familia puede declarar `RESERVADAS` (hoy solo `metodos_http`, con r03). `comparar_familias` las saca de las métricas de desarrollo y las muestra aparte; `ml/dataset.construir()` las excluye y `construir(reservadas=True)` las devuelve para evaluar.
 - **M1:** [`ml/rasgos.py`](../ml/rasgos.py) calcula 30 rasgos externos reutilizando los lectores de B1; [`ml/dataset.py`](../ml/dataset.py) arma una fila por unidad con pliegue familia × grupo; [`ml/m1.py`](../ml/m1.py) entrena, valida y genera el reporte, con la sección de reservados. [`ml/congelado.py`](../ml/congelado.py) guarda y aplica [`ml/modelo-m1.json`](../ml/modelo-m1.json) sin scikit-learn. [`ml/test_m1.py`](../ml/test_m1.py) audita columnas prohibidas, archivos leídos y la exclusión de r03.
 - **Reportes:** [`reports/generar.py`](../reports/generar.py) arma el reporte técnico de una corrida y un escenario (Actividad 8).
+- **Omisiones:** [`verification/omisiones.py`](../verification/omisiones.py) cruza el inventario [`data/condiciones-sembradas.csv`](../data/condiciones-sembradas.csv), donde se anota a mano si la condición está presente, con los reportes normalizados, de donde sale si se reportó. En las familias, además, comprueba el inventario contra la referencia.
+- **Gráficos:** [`ml/graficos.py`](../ml/graficos.py) dibuja los datos de las comparaciones. Los SVG son deterministas y un test exige que los del repo coincidan con una regeneración: si cambian los datos, hay que regenerarlos.
 
 ## M1: estado
 
@@ -81,7 +86,7 @@ Primera versión en [`results/comparacion-m1.md`](../results/comparacion-m1.md).
 - **No se agregaron rasgos para el banner falso:** S41 y S46 están en el mismo pliegue, así que al probarlo el entrenamiento no tiene ningún banner falso. Agregar rasgos después de ver los fallos sería ajustar sobre la prueba. Queda como trabajo futuro, y requiere otro grupo independiente de banner falso.
 - **`INDETERMINADO` no entra al entrenamiento:** M1 es binario y un caso `INDETERMINADO` no tiene verdad conocida. Cargarlo como DESCARTADO viola la Actividad 5, y un modelo de tres clases con tan pocos casos aprendería a reconocer escenarios raros. `ml/dataset.py` y `comparar_familias.metricas()` ya lo excluyen.
   - **No es obligatorio tener casos:** la consigna pide asignar una de las tres etiquetas a cada caso, no que haya de las tres. La "fracción indeterminada" de la Actividad 7 es la abstención de los métodos (`REVISAR` de B1), que ya se mide.
-  - **Estado actual:** S28–S46 no produjo ninguno. El único del proyecto es la atribución del frontal en S13 (`data/2026-11-21-s13-atribucion-revision.csv`), que no entra a la comparación. Si no se agregan casos, documentarlo en las limitaciones del informe.
+  - **Estado actual:** S28–S46 no produjo ninguno. En la comparación, el único es S47 (corrida reservada, Actividad 8). Fuera de ella está la atribución del frontal en S13 (`data/2026-11-21-s13-atribucion-revision.csv`), que no entra a la comparación. Si no se agregan casos, documentarlo en las limitaciones del informe.
   - **Para qué servirían:** solo para la evaluación. B0 los confirmaría, B1 debería abstenerse y M1 decidiría igual porque no tiene abstención. Si se agrega una zona de abstención a M1 (por ejemplo, P entre 0,4 y 0,6), mostrarían si la usa bien.
 
 Resultado sobre las 25 unidades de prueba:
@@ -99,6 +104,14 @@ Resultado sobre las 25 unidades de prueba:
 - **Decide las abstenciones de S38 y S43:** las acierta, pero en S43 es por una correlación con las reservas de soft-404, no por el caso.
 - **Agrega FN:** S38 y S39 `archivo-real` y S42·banner, por el sesgo de los pocos ejemplos de cada familia en entrenamiento.
 - **Sin B1 empeora:** el aporte de M1 viene sobre todo de copiar la regla.
+
+## Actividad 7 (completa)
+
+Detalle, punto por punto de la consigna, en [`actividad-7-comparacion.md`](actividad-7-comparacion.md). Se cerraron tres huecos:
+
+- **Matriz de errores** en las dos comparaciones. Muestra que las abstenciones de B1 caen solo sobre avisos DESCARTADO.
+- **Omisiones del escáner** en [`results/omisiones.md`](../results/omisiones.md): 14 VP, **0 omisiones**, 6 avisos falsos y 12 VN. Es un resultado del diseño, no un mérito del escáner, porque cada problema se sembró donde Nikto mira.
+- **Cinco gráficos** en [`results/graficos.md`](../results/graficos.md).
 
 ## Actividad 8 (hecha)
 
@@ -121,13 +134,15 @@ En S47, M1 da una probabilidad que parece segura sobre un caso sin verdad conoci
 
 ## Siguiente paso
 
-- **Informe y README:** el informe académico (`informe/`) y el `README.md` con instalación y reproducción (entregables de la Fase 1, página 5). El README puede partir de la sección [Reproducir](#reproducir).
+- **Informe (`informe/`):** el usuario agregó la plantilla [`TPFinal_SOR2_S2_Plantilla.docx.pdf`](TPFinal_SOR2_S2_Plantilla.docx.pdf), que todavía no está en git. Las bases son [`actividad-7-comparacion.md`](actividad-7-comparacion.md), [`actividad-8-escenarios-reservados.md`](actividad-8-escenarios-reservados.md), los documentos de escenarios y [`results/graficos.md`](../results/graficos.md).
+- **README.md:** está desactualizado (todavía dice que faltan avisos refutados). Tiene que cubrir instalación, ejecución y reproducción, y puede partir de la sección [Reproducir](#reproducir).
 - **Revisión pendiente del usuario:** las acciones recomendadas de `reports/generar.py` (`ACCIONES`, `ACCIONES_T1`) las escribió el asistente y el usuario todavía no las revisó.
-- **S01–S27:** integrar `comparar.py` con `comparar_familias.py`.
 - **Opcionales:**
+  - integrar S01–S27 (`comparar.py`) con `comparar_familias.py`;
   - M1 con S01–S27 como positivos, solo en entrenamiento;
   - una zona de abstención para M1, que habría que decidir **sin** mirar r03;
-  - extender la «confirmación empírica» del generador a las otras familias.
+  - extender la «confirmación empírica» del generador a las otras familias;
+  - escenarios con un problema fuera de la cobertura del escáner, para medir omisiones reales (el usuario eligió no hacerlo por ahora).
 
 ## Laboratorio y VM
 
