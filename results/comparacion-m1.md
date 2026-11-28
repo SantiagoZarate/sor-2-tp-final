@@ -21,6 +21,21 @@ Generado con `uv run python -B -m ml.m1`. Dataset: [m1-dataset.csv](../data/m1-d
 | Todos los pliegues | M1 | 25 | 13 | 3 | 3 | 6 | 0 | 0.81 | 0.81 | 0.81 | 0.00 |
 | Todos los pliegues | M1-sin-B1 | 25 | 13 | 6 | 3 | 3 | 0 | 0.68 | 0.81 | 0.74 | 0.00 |
 
+### Matriz de errores sobre las 25 unidades de prueba
+
+Filas: etiqueta de referencia. Columnas: decisión del método. SUSTENTADO × CONFIRMAR = VP; SUSTENTADO × REFUTAR = FN; SUSTENTADO × REVISAR = FN por abstención (el aviso real queda sin confirmar); DESCARTADO × CONFIRMAR = FP; DESCARTADO × REFUTAR = VN; DESCARTADO × REVISAR = abstención sin error, que solo cuesta una revisión manual.
+
+| Método | Referencia | CONFIRMAR | REFUTAR | REVISAR | Total |
+| --- | --- | ---: | ---: | ---: | ---: |
+| B0 | SUSTENTADO | 16 | 0 | 0 | 16 |
+| B0 | DESCARTADO | 9 | 0 | 0 | 9 |
+| B1 | SUSTENTADO | 16 | 0 | 0 | 16 |
+| B1 | DESCARTADO | 3 | 4 | 2 | 9 |
+| M1 | SUSTENTADO | 13 | 3 | 0 | 16 |
+| M1 | DESCARTADO | 3 | 6 | 0 | 9 |
+| M1-sin-B1 | SUSTENTADO | 13 | 3 | 0 | 16 |
+| M1-sin-B1 | DESCARTADO | 6 | 3 | 0 | 9 |
+
 ### Por pliegue
 
 | Conjunto | Baseline | n | VP | FP | FN | VN | Abst. | Precisión | Recall | F1 | Fracción abst. |
@@ -56,17 +71,17 @@ Calcular los rasgos de las 30 unidades lleva 3.7 ms, una sola vez. El tiempo de 
 
 | Pliegue | Variante | Entrenamiento | Predicción |
 | --- | --- | ---: | ---: |
-| etag·app-python | M1 | 2.3 ms | 0.08 ms |
+| etag·app-python | M1 | 7.1 ms | 0.09 ms |
 | etag·app-python | M1-sin-B1 | 1.0 ms | 0.06 ms |
 | ident·banner-apache | M1 | 0.8 ms | 0.06 ms |
-| ident·banner-apache | M1-sin-B1 | 0.8 ms | 0.06 ms |
+| ident·banner-apache | M1-sin-B1 | 0.8 ms | 0.05 ms |
 | ident·puerto-3306-python | M1 | 0.8 ms | 0.05 ms |
-| ident·puerto-3306-python | M1-sin-B1 | 0.9 ms | 0.05 ms |
-| metodos·apache | M1 | 0.8 ms | 0.05 ms |
+| ident·puerto-3306-python | M1-sin-B1 | 0.8 ms | 0.05 ms |
+| metodos·apache | M1 | 0.8 ms | 0.04 ms |
 | metodos·apache | M1-sin-B1 | 0.8 ms | 0.05 ms |
 | metodos·nginx | M1 | 0.8 ms | 0.05 ms |
-| metodos·nginx | M1-sin-B1 | 0.8 ms | 0.04 ms |
-| soft404·python | M1 | 0.9 ms | 0.05 ms |
+| metodos·nginx | M1-sin-B1 | 0.8 ms | 0.05 ms |
+| soft404·python | M1 | 0.8 ms | 0.04 ms |
 | soft404·python | M1-sin-B1 | 0.8 ms | 0.05 ms |
 
 ## Decisiones por unidad

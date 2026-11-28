@@ -13,7 +13,7 @@ from ml import congelado as m1_congelado
 from ml.dataset import SALIDA, construir
 from ml.rasgos import COLUMNAS, RASGOS_B1, rasgos
 from verification.baselines import CONFIRMAR, REFUTAR
-from verification.comparar_familias import fmt, link, metricas, renglon, tabla_metricas
+from verification.comparar_familias import fmt, link, metricas, renglon, tabla_matriz, tabla_metricas
 
 VARIANTES = {
     "M1": COLUMNAS,
@@ -132,6 +132,8 @@ def generar():
     yield ""
     conjuntos = [("Todos los pliegues", con_decisiones(probadas, decisiones))]
     yield from tabla_metricas(f"Agregado sobre las {len(probadas)} unidades de prueba", conjuntos, METODOS)
+    yield from tabla_matriz(f"Matriz de errores sobre las {len(probadas)} unidades de prueba", conjuntos[0][1],
+                            METODOS)
     yield from tabla_metricas("Por pliegue", [(p, con_decisiones(fs, decisiones)) for p, fs in mixtos.items()],
                               METODOS)
     yield "### Tiempo"

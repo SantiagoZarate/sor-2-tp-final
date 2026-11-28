@@ -1,9 +1,9 @@
 import unittest
 
 from parser.normalizar import normalizar
-from verification.baselines import CONFIRMAR, REVISAR
-from verification.comparar_familias import (cargar_familias, corridas, de_desarrollo, evaluar, generar, metricas,
-                                           representativas, reservadas)
+from verification.baselines import CONFIRMAR, REFUTAR, REVISAR
+from verification.comparar_familias import (cargar_familias, corridas, de_desarrollo, evaluar, generar,
+                                           matriz_errores, metricas, representativas, reservadas)
 
 
 class ComparacionFamilias(unittest.TestCase):
@@ -20,6 +20,17 @@ class ComparacionFamilias(unittest.TestCase):
             unidades += representativas(filas).values()
         m = metricas(unidades, "B0")
         self.assertEqual((m["n"], m["vp"], m["fp"]), (26, 18, 8))
+
+    def test_matriz_coincide_con_metricas(self):
+        unidades = list(representativas([f for f in self.filas if f["tipo"] == "T2"]).values())
+        for metodo in ("B0", "B1"):
+            c, m = matriz_errores(unidades, metodo), metricas(unidades, metodo)
+            self.assertEqual(sum(c.values()), m["n"])
+            self.assertEqual(c["SUSTENTADO", CONFIRMAR], m["vp"])
+            self.assertEqual(c["DESCARTADO", CONFIRMAR], m["fp"])
+            self.assertEqual(c["SUSTENTADO", REFUTAR] + c["SUSTENTADO", REVISAR], m["fn"])
+            self.assertEqual(c["DESCARTADO", REFUTAR], m["vn"])
+            self.assertEqual(c["SUSTENTADO", REVISAR] + c["DESCARTADO", REVISAR], m["abstencion"])
 
     def test_ligadas_no_son_unidades(self):
         ligadas = [f for f in self.filas if f["ligada_a"]]

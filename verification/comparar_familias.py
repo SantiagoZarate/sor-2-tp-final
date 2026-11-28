@@ -91,7 +91,7 @@ def metricas(filas, baseline):
     vp = fp = fn = vn = abstenciones = 0
     for fila in filas:
         # B0 → fila["b0"]; B1 → Decision en fila["b1"]; otros métodos (M1) → fila[nombre en minúsculas].
-        decision = fila["b1"].estado if baseline == "B1" else fila[baseline.lower()]
+        decision = decision_de(fila, baseline)
         etiqueta = fila["ref"]["etiqueta"]
         if etiqueta == "INDETERMINADO":
             continue
@@ -114,6 +114,39 @@ def metricas(filas, baseline):
         "precision": precision, "recall": recall, "f1": f1,
         "frac_abstencion": abstenciones / adjudicadas if adjudicadas else None,
     }
+
+
+def decision_de(fila, metodo):
+    return fila["b1"].estado if metodo == "B1" else fila[metodo.lower()]
+
+
+def matriz_errores(filas, metodo):
+    """Conteos referencia × decisión sobre filas adjudicadas (sin INDETERMINADO)."""
+    conteos = Counter()
+    for fila in filas:
+        etiqueta = fila["ref"]["etiqueta"]
+        if etiqueta != "INDETERMINADO":
+            conteos[etiqueta, decision_de(fila, metodo)] += 1
+    return conteos
+
+
+def tabla_matriz(titulo, filas, metodos=("B0", "B1")):
+    """Matriz de errores por método: filas = referencia, columnas = decisión."""
+    yield f"### {titulo}"
+    yield ""
+    yield ("Filas: etiqueta de referencia. Columnas: decisión del método. "
+           "SUSTENTADO × CONFIRMAR = VP; SUSTENTADO × REFUTAR = FN; SUSTENTADO × REVISAR = FN por abstención "
+           "(el aviso real queda sin confirmar); DESCARTADO × CONFIRMAR = FP; DESCARTADO × REFUTAR = VN; "
+           "DESCARTADO × REVISAR = abstención sin error, que solo cuesta una revisión manual.")
+    yield ""
+    yield "| Método | Referencia | CONFIRMAR | REFUTAR | REVISAR | Total |"
+    yield "| --- | --- | ---: | ---: | ---: | ---: |"
+    for metodo in metodos:
+        conteos = matriz_errores(filas, metodo)
+        for etiqueta in ("SUSTENTADO", "DESCARTADO"):
+            celdas = [conteos[etiqueta, d] for d in (CONFIRMAR, REFUTAR, REVISAR)]
+            yield renglon(metodo, etiqueta, *celdas, sum(celdas))
+    yield ""
 
 
 def fmt(valor):
@@ -185,6 +218,7 @@ def generar():
     yield "## Métricas"
     yield ""
     yield from tabla_metricas("Por unidad (lectura principal)", [("T2", unidades_t2), ("T1", unidades_t1)])
+    yield from tabla_matriz(f"Matriz de errores por unidad T2 ({len(unidades_t2)} unidades)", unidades_t2)
     por_familia = []
     for familia, filas, _ in evaluadas:
         rep = list(representativas([x for x in filas if x["tipo"] == "T2"]).values())
