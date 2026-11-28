@@ -1,0 +1,3 @@
+utc=2026-11-27T03:02:46Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: docker compose -p sor2-2026-11-26-soft404-dinamico-r01 -f lab/soft404-dinamico/compose.yaml exec -T s38-python-catchall ls -laR /srv/sitio

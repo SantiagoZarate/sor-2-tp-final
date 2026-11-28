@@ -1,12 +1,78 @@
-corrida,escenario,herramienta,reporte,servicio_contexto
-2026-11-21-nikto-cabeceras-r03,S01,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S01/nikto.json,http
-2026-11-21-nikto-cabeceras-r03,S02,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S02/nikto.json,http
-2026-11-21-nikto-cabeceras-r03,S03,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S03/nikto.json,http
-2026-11-21-nikto-cabeceras-r03,S04,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S04/nikto.json,http
-2026-11-21-nikto-cabeceras-r03,S05,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S05/nikto.json,http
-2026-11-21-nikto-cabeceras-r03,S06,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S06/nikto.json,http
-2026-11-21-nginx-tanda2-r02,S07,nmap,scans/evidencia/2026-11-21-nginx-tanda2-r02/S07/nmap.xml,
-2026-11-21-nginx-tanda2-r02,S08,nmap,scans/evidencia/2026-11-21-nginx-tanda2-r02/S08/nmap.xml,
-2026-11-21-http-con-proxy,S11,nmap,scans/evidencia/2026-11-21-http-con-proxy/S11/nmap.xml,
-2026-11-21-http-con-proxy,S12,nmap,scans/evidencia/2026-11-21-http-con-proxy/S12/nmap.xml,
-2026-11-21-s13-r02,S13,nmap,scans/evidencia/2026-11-21-s13-r02/S13/externa/nmap.xml,
+corrida,escenario,herramienta,reporte,servicio_contexto,campos_nmap
+2026-11-21-nikto-cabeceras-r03,S01,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S01/nikto.json,http,
+2026-11-21-nikto-cabeceras-r03,S02,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S02/nikto.json,http,
+2026-11-21-nikto-cabeceras-r03,S03,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S03/nikto.json,http,
+2026-11-21-nikto-cabeceras-r03,S04,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S04/nikto.json,http,
+2026-11-21-nikto-cabeceras-r03,S05,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S05/nikto.json,http,
+2026-11-21-nikto-cabeceras-r03,S06,nikto,scans/evidencia/2026-11-21-nikto-cabeceras-r03/S06/nikto.json,http,
+2026-11-21-nginx-tanda2-r02,S07,nmap,scans/evidencia/2026-11-21-nginx-tanda2-r02/S07/nmap.xml,,
+2026-11-21-nginx-tanda2-r02,S08,nmap,scans/evidencia/2026-11-21-nginx-tanda2-r02/S08/nmap.xml,,
+2026-11-21-http-con-proxy,S11,nmap,scans/evidencia/2026-11-21-http-con-proxy/S11/nmap.xml,,
+2026-11-21-http-con-proxy,S12,nmap,scans/evidencia/2026-11-21-http-con-proxy/S12/nmap.xml,,
+2026-11-21-s13-r02,S13,nmap,scans/evidencia/2026-11-21-s13-r02/S13/externa/nmap.xml,,
+2026-11-27-listado-directorios-r02,S14,nikto,scans/evidencia/2026-11-27-listado-directorios-r02/S14/nikto.json,http,
+2026-11-27-listado-directorios-r02,S15,nikto,scans/evidencia/2026-11-27-listado-directorios-r02/S15/nikto.json,http,
+2026-11-27-listado-directorios-r02,S16,nikto,scans/evidencia/2026-11-27-listado-directorios-r02/S16/nikto.json,http,
+2026-11-27-listado-directorios-r02,S17,nikto,scans/evidencia/2026-11-27-listado-directorios-r02/S17/nikto.json,http,
+2026-11-27-listado-directorios-r02,S18,nikto,scans/evidencia/2026-11-27-listado-directorios-r02/S18/nikto.json,http,
+2026-11-27-listado-directorios-r02,S19,nikto,scans/evidencia/2026-11-27-listado-directorios-r02/S19/nikto.json,http,
+2026-11-27-recursos-publicos-r02,S20,nikto,scans/evidencia/2026-11-27-recursos-publicos-r02/S20/nikto.json,http,
+2026-11-27-recursos-publicos-r02,S21,nikto,scans/evidencia/2026-11-27-recursos-publicos-r02/S21/nikto.json,http,
+2026-11-27-recursos-publicos-r02,S22,nikto,scans/evidencia/2026-11-27-recursos-publicos-r02/S22/nikto.json,http,
+2026-11-27-recursos-publicos-r02,S23,nikto,scans/evidencia/2026-11-27-recursos-publicos-r02/S23/nikto.json,http,
+2026-11-27-recursos-publicos-r02,S24,nikto,scans/evidencia/2026-11-27-recursos-publicos-r02/S24/nikto.json,http,
+2026-11-27-recursos-publicos-r02,S25,nikto,scans/evidencia/2026-11-27-recursos-publicos-r02/S25/nikto.json,http,
+2026-11-26-metodos-http-r01,S28,nikto,scans/evidencia/2026-11-26-metodos-http-r01/S28/nikto.json,http,
+2026-11-26-metodos-http-r01,S29,nikto,scans/evidencia/2026-11-26-metodos-http-r01/S29/nikto.json,http,
+2026-11-26-metodos-http-r01,S30,nikto,scans/evidencia/2026-11-26-metodos-http-r01/S30/nikto.json,http,
+2026-11-26-metodos-http-r01,S31,nikto,scans/evidencia/2026-11-26-metodos-http-r01/S31/nikto.json,http,
+2026-11-26-etag-inodos-r01,S32,nikto,scans/evidencia/2026-11-26-etag-inodos-r01/S32/nikto.json,http,
+2026-11-26-etag-inodos-r01,S33,nikto,scans/evidencia/2026-11-26-etag-inodos-r01/S33/nikto.json,http,
+2026-11-26-etag-inodos-r01,S34,nikto,scans/evidencia/2026-11-26-etag-inodos-r01/S34/nikto.json,http,
+2026-11-26-etag-inodos-r01,S35,nikto,scans/evidencia/2026-11-26-etag-inodos-r01/S35/nikto.json,http,
+2026-11-26-soft404-dinamico-r01,S36,nikto,scans/evidencia/2026-11-26-soft404-dinamico-r01/S36/nikto.json,http,
+2026-11-26-soft404-dinamico-r01,S37,nikto,scans/evidencia/2026-11-26-soft404-dinamico-r01/S37/nikto.json,http,
+2026-11-26-soft404-dinamico-r01,S38,nikto,scans/evidencia/2026-11-26-soft404-dinamico-r01/S38/nikto.json,http,
+2026-11-26-soft404-dinamico-r01,S39,nikto,scans/evidencia/2026-11-26-soft404-dinamico-r01/S39/nikto.json,http,
+2026-11-26-identificacion-servicios-r01,S40,nmap,scans/evidencia/2026-11-26-identificacion-servicios-r01/S40/nmap-tabla.xml,,name product version
+2026-11-26-identificacion-servicios-r01,S40,nmap,scans/evidencia/2026-11-26-identificacion-servicios-r01/S40/nmap-sV.xml,,name product version
+2026-11-26-identificacion-servicios-r01,S40,nikto,scans/evidencia/2026-11-26-identificacion-servicios-r01/S40/nikto.json,http,
+2026-11-26-identificacion-servicios-r01,S41,nmap,scans/evidencia/2026-11-26-identificacion-servicios-r01/S41/nmap-tabla.xml,,name product version
+2026-11-26-identificacion-servicios-r01,S41,nmap,scans/evidencia/2026-11-26-identificacion-servicios-r01/S41/nmap-sV.xml,,name product version
+2026-11-26-identificacion-servicios-r01,S41,nikto,scans/evidencia/2026-11-26-identificacion-servicios-r01/S41/nikto.json,http,
+2026-11-26-identificacion-servicios-r01,S42,nmap,scans/evidencia/2026-11-26-identificacion-servicios-r01/S42/nmap-tabla.xml,,name product version
+2026-11-26-identificacion-servicios-r01,S42,nmap,scans/evidencia/2026-11-26-identificacion-servicios-r01/S42/nmap-sV.xml,,name product version
+2026-11-26-identificacion-servicios-r01,S43,nmap,scans/evidencia/2026-11-26-identificacion-servicios-r01/S43/nmap-tabla.xml,,name product version
+2026-11-26-identificacion-servicios-r01,S43,nmap,scans/evidencia/2026-11-26-identificacion-servicios-r01/S43/nmap-sV.xml,,name product version
+2026-11-26-identificacion-servicios-r01,S44,nmap,scans/evidencia/2026-11-26-identificacion-servicios-r01/S44/nmap-tabla.xml,,name product version
+2026-11-26-identificacion-servicios-r01,S44,nmap,scans/evidencia/2026-11-26-identificacion-servicios-r01/S44/nmap-sV.xml,,name product version
+2026-11-27-etag-inodos-r02,S32,nikto,scans/evidencia/2026-11-27-etag-inodos-r02/S32/nikto.json,http,
+2026-11-27-etag-inodos-r02,S33,nikto,scans/evidencia/2026-11-27-etag-inodos-r02/S33/nikto.json,http,
+2026-11-27-etag-inodos-r02,S34,nikto,scans/evidencia/2026-11-27-etag-inodos-r02/S34/nikto.json,http,
+2026-11-27-etag-inodos-r02,S35,nikto,scans/evidencia/2026-11-27-etag-inodos-r02/S35/nikto.json,http,
+2026-11-27-etag-inodos-r02,S45,nikto,scans/evidencia/2026-11-27-etag-inodos-r02/S45/nikto.json,http,
+2026-11-27-metodos-http-r02,S28,nikto,scans/evidencia/2026-11-27-metodos-http-r02/S28/nikto.json,http,
+2026-11-27-metodos-http-r02,S29,nikto,scans/evidencia/2026-11-27-metodos-http-r02/S29/nikto.json,http,
+2026-11-27-metodos-http-r02,S30,nikto,scans/evidencia/2026-11-27-metodos-http-r02/S30/nikto.json,http,
+2026-11-27-metodos-http-r02,S31,nikto,scans/evidencia/2026-11-27-metodos-http-r02/S31/nikto.json,http,
+2026-11-27-metodos-http-r03,S47,nikto,scans/evidencia/2026-11-27-metodos-http-r03/S47/nikto.json,http,
+2026-11-27-metodos-http-r03,S48,nikto,scans/evidencia/2026-11-27-metodos-http-r03/S48/nikto.json,http,
+2026-11-27-soft404-dinamico-r02,S36,nikto,scans/evidencia/2026-11-27-soft404-dinamico-r02/S36/nikto.json,http,
+2026-11-27-soft404-dinamico-r02,S37,nikto,scans/evidencia/2026-11-27-soft404-dinamico-r02/S37/nikto.json,http,
+2026-11-27-soft404-dinamico-r02,S38,nikto,scans/evidencia/2026-11-27-soft404-dinamico-r02/S38/nikto.json,http,
+2026-11-27-soft404-dinamico-r02,S39,nikto,scans/evidencia/2026-11-27-soft404-dinamico-r02/S39/nikto.json,http,
+2026-11-27-identificacion-servicios-r02,S40,nmap,scans/evidencia/2026-11-27-identificacion-servicios-r02/S40/nmap-tabla.xml,,name product version
+2026-11-27-identificacion-servicios-r02,S40,nmap,scans/evidencia/2026-11-27-identificacion-servicios-r02/S40/nmap-sV.xml,,name product version
+2026-11-27-identificacion-servicios-r02,S40,nikto,scans/evidencia/2026-11-27-identificacion-servicios-r02/S40/nikto.json,http,
+2026-11-27-identificacion-servicios-r02,S41,nmap,scans/evidencia/2026-11-27-identificacion-servicios-r02/S41/nmap-tabla.xml,,name product version
+2026-11-27-identificacion-servicios-r02,S41,nmap,scans/evidencia/2026-11-27-identificacion-servicios-r02/S41/nmap-sV.xml,,name product version
+2026-11-27-identificacion-servicios-r02,S41,nikto,scans/evidencia/2026-11-27-identificacion-servicios-r02/S41/nikto.json,http,
+2026-11-27-identificacion-servicios-r02,S42,nmap,scans/evidencia/2026-11-27-identificacion-servicios-r02/S42/nmap-tabla.xml,,name product version
+2026-11-27-identificacion-servicios-r02,S42,nmap,scans/evidencia/2026-11-27-identificacion-servicios-r02/S42/nmap-sV.xml,,name product version
+2026-11-27-identificacion-servicios-r02,S43,nmap,scans/evidencia/2026-11-27-identificacion-servicios-r02/S43/nmap-tabla.xml,,name product version
+2026-11-27-identificacion-servicios-r02,S43,nmap,scans/evidencia/2026-11-27-identificacion-servicios-r02/S43/nmap-sV.xml,,name product version
+2026-11-27-identificacion-servicios-r02,S44,nmap,scans/evidencia/2026-11-27-identificacion-servicios-r02/S44/nmap-tabla.xml,,name product version
+2026-11-27-identificacion-servicios-r02,S44,nmap,scans/evidencia/2026-11-27-identificacion-servicios-r02/S44/nmap-sV.xml,,name product version
+2026-11-27-identificacion-servicios-r02,S46,nmap,scans/evidencia/2026-11-27-identificacion-servicios-r02/S46/nmap-tabla.xml,,name product version
+2026-11-27-identificacion-servicios-r02,S46,nmap,scans/evidencia/2026-11-27-identificacion-servicios-r02/S46/nmap-sV.xml,,name product version
+2026-11-27-identificacion-servicios-r02,S46,nikto,scans/evidencia/2026-11-27-identificacion-servicios-r02/S46/nikto.json,http,

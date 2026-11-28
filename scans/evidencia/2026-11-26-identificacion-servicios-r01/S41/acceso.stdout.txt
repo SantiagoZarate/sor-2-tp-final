@@ -1,0 +1,57 @@
+s41-apache-falso-1  | 2026-11-27T03:03:08.096525331Z 192.168.148.1 - - [27/Nov/2026 03:03:08] "GET / HTTP/1.1" 200 -
+s41-apache-falso-1  | 2026-11-27T03:03:08.779384356Z ----------------------------------------
+s41-apache-falso-1  | 2026-11-27T03:03:08.780158528Z Exception occurred during processing of request from ('192.168.148.7', 47836)
+s41-apache-falso-1  | 2026-11-27T03:03:08.807048201Z Traceback (most recent call last):
+s41-apache-falso-1  | 2026-11-27T03:03:08.817290392Z   File "/usr/local/lib/python3.13/socketserver.py", line 697, in process_request_thread
+s41-apache-falso-1  | 2026-11-27T03:03:08.817311101Z     self.finish_request(request, client_address)
+s41-apache-falso-1  | 2026-11-27T03:03:08.817314851Z     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+s41-apache-falso-1  | 2026-11-27T03:03:08.817316018Z   File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+s41-apache-falso-1  | 2026-11-27T03:03:08.817317226Z     self.RequestHandlerClass(request, client_address, self)
+s41-apache-falso-1  | 2026-11-27T03:03:08.817318476Z     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+s41-apache-falso-1  | 2026-11-27T03:03:08.817319518Z   File "/usr/local/lib/python3.13/http/server.py", line 687, in __init__
+s41-apache-falso-1  | 2026-11-27T03:03:08.817320643Z     super().__init__(*args, **kwargs)
+s41-apache-falso-1  | 2026-11-27T03:03:08.817321643Z     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+s41-apache-falso-1  | 2026-11-27T03:03:08.817322643Z   File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+s41-apache-falso-1  | 2026-11-27T03:03:08.817323726Z     self.handle()
+s41-apache-falso-1  | 2026-11-27T03:03:08.817324726Z     ~~~~~~~~~~~^^
+s41-apache-falso-1  | 2026-11-27T03:03:08.817325684Z   File "/usr/local/lib/python3.13/http/server.py", line 451, in handle
+s41-apache-falso-1  | 2026-11-27T03:03:08.817326726Z     self.handle_one_request()
+s41-apache-falso-1  | 2026-11-27T03:03:08.817327726Z     ~~~~~~~~~~~~~~~~~~~~~~~^^
+s41-apache-falso-1  | 2026-11-27T03:03:08.817328809Z   File "/usr/local/lib/python3.13/http/server.py", line 419, in handle_one_request
+s41-apache-falso-1  | 2026-11-27T03:03:08.817329851Z     self.raw_requestline = self.rfile.readline(65537)
+s41-apache-falso-1  | 2026-11-27T03:03:08.817330893Z                            ~~~~~~~~~~~~~~~~~~~^^^^^^^
+s41-apache-falso-1  | 2026-11-27T03:03:08.817331934Z   File "/usr/local/lib/python3.13/socket.py", line 723, in readinto
+s41-apache-falso-1  | 2026-11-27T03:03:08.817332976Z     return self._sock.recv_into(b)
+s41-apache-falso-1  | 2026-11-27T03:03:08.817333976Z            ~~~~~~~~~~~~~~~~~~~~^^^
+s41-apache-falso-1  | 2026-11-27T03:03:08.817334976Z ConnectionResetError: [Errno 104] Connection reset by peer
+s41-apache-falso-1  | 2026-11-27T03:03:08.817579186Z ----------------------------------------
+s41-apache-falso-1  | 2026-11-27T03:03:09.657353140Z ----------------------------------------
+s41-apache-falso-1  | 2026-11-27T03:03:09.657387140Z Exception occurred during processing of request from ('192.168.148.7', 47848)
+s41-apache-falso-1  | 2026-11-27T03:03:09.657585641Z Traceback (most recent call last):
+s41-apache-falso-1  | 2026-11-27T03:03:09.657894102Z   File "/usr/local/lib/python3.13/socketserver.py", line 697, in process_request_thread
+s41-apache-falso-1  | 2026-11-27T03:03:09.657905185Z     self.finish_request(request, client_address)
+s41-apache-falso-1  | 2026-11-27T03:03:09.657907602Z     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+s41-apache-falso-1  | 2026-11-27T03:03:09.657909268Z   File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+s41-apache-falso-1  | 2026-11-27T03:03:09.657917810Z     self.RequestHandlerClass(request, client_address, self)
+s41-apache-falso-1  | 2026-11-27T03:03:09.657929935Z     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+s41-apache-falso-1  | 2026-11-27T03:03:09.657932977Z   File "/usr/local/lib/python3.13/http/server.py", line 687, in __init__
+s41-apache-falso-1  | 2026-11-27T03:03:09.657934852Z     super().__init__(*args, **kwargs)
+s41-apache-falso-1  | 2026-11-27T03:03:09.657936519Z     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+s41-apache-falso-1  | 2026-11-27T03:03:09.657938185Z   File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+s41-apache-falso-1  | 2026-11-27T03:03:09.657939935Z     self.handle()
+s41-apache-falso-1  | 2026-11-27T03:03:09.657941560Z     ~~~~~~~~~~~^^
+s41-apache-falso-1  | 2026-11-27T03:03:09.657943060Z   File "/usr/local/lib/python3.13/http/server.py", line 451, in handle
+s41-apache-falso-1  | 2026-11-27T03:03:09.657944769Z     self.handle_one_request()
+s41-apache-falso-1  | 2026-11-27T03:03:09.657946394Z     ~~~~~~~~~~~~~~~~~~~~~~~^^
+s41-apache-falso-1  | 2026-11-27T03:03:09.657950185Z   File "/usr/local/lib/python3.13/http/server.py", line 419, in handle_one_request
+s41-apache-falso-1  | 2026-11-27T03:03:09.657953352Z     self.raw_requestline = self.rfile.readline(65537)
+s41-apache-falso-1  | 2026-11-27T03:03:09.657956519Z                            ~~~~~~~~~~~~~~~~~~~^^^^^^^
+s41-apache-falso-1  | 2026-11-27T03:03:09.657958102Z   File "/usr/local/lib/python3.13/socket.py", line 723, in readinto
+s41-apache-falso-1  | 2026-11-27T03:03:09.657959769Z     return self._sock.recv_into(b)
+s41-apache-falso-1  | 2026-11-27T03:03:09.657961310Z            ~~~~~~~~~~~~~~~~~~~~^^^
+s41-apache-falso-1  | 2026-11-27T03:03:09.658045103Z ConnectionResetError: [Errno 104] Connection reset by peer
+s41-apache-falso-1  | 2026-11-27T03:03:09.658057311Z ----------------------------------------
+s41-apache-falso-1  | 2026-11-27T03:03:15.714980097Z 192.168.148.7 - - [27/Nov/2026 03:03:15] "GET / HTTP/1.0" 200 -
+s41-apache-falso-1  | 2026-11-27T03:03:16.056371839Z 192.168.148.1 - - [27/Nov/2026 03:03:16] "GET / HTTP/1.1" 200 -
+s41-apache-falso-1  | 2026-11-27T03:03:16.057716681Z 192.168.148.1 - - [27/Nov/2026 03:03:16] "GET / HTTP/1.1" 200 -
+s41-apache-falso-1  | 2026-11-27T03:03:16.058477269Z 192.168.148.1 - - [27/Nov/2026 03:03:16] "GET / HTTP/1.1" 200 -

@@ -1,0 +1,19 @@
+/srv/sitio:
+total 4
+drwxr-xr-x    1 nobody   nobody         160 Nov 27 03:00 .
+drwxr-xr-x    1 root     root            10 Nov 27 03:02 ..
+drwxr-xr-x    1 nobody   nobody          96 Nov 27 03:00 data
+-rw-r--r--    1 nobody   nobody         214 Nov 27 03:00 index.html
+drwxr-xr-x    1 nobody   nobody          96 Nov 27 03:00 uploads
+
+/srv/sitio/data:
+total 4
+drwxr-xr-x    1 nobody   nobody          96 Nov 27 03:00 .
+drwxr-xr-x    1 nobody   nobody         160 Nov 27 03:00 ..
+-rw-r--r--    1 nobody   nobody         197 Nov 27 03:00 readme.txt
+
+/srv/sitio/uploads:
+total 4
+drwxr-xr-x    1 nobody   nobody          96 Nov 27 03:00 .
+drwxr-xr-x    1 nobody   nobody         160 Nov 27 03:00 ..
+-rw-r--r--    1 nobody   nobody         199 Nov 27 03:00 readme.txt

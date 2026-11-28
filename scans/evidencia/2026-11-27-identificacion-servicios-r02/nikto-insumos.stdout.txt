@@ -1,0 +1,8 @@
+86bdbfdd997a2543542f1e8ebcd3e00e2a03cf8b5cd4eb124463c06cf65159d0  /home/santiago/sor2-r02.hNo3hTQh/bin/nikto
+3da3f6a1f5ceb4eb69ff889ed1f2b43a30c6337203cb494ae5a44b441a0e8091  /home/santiago/.local/share/nikto-2.6.1/program/nikto.pl
+fdf47b2a00052e26228caafa9fc874fecb4a2139969cc2f540c038e30838bb80  /tmp/tmp.oeInjbAK3o/nikto.conf
+0e16e68c84337f2204aa05eda81328f245501bff47bc9d470f96675fb43fdcac  /home/santiago/.local/share/nikto-2.6.1/program/databases/db_outdated
+f55da52c2f0c6a16aeaaf9bd13ba0e58ad85628976cf0df61692ec70eb02784f  /home/santiago/.local/share/nikto-2.6.1/program/plugins/nikto_core.plugin
+128dccd8cbb458628fd1931b26a79cb995f645b0d886bde1cf31f279f571af88  /home/santiago/.local/share/nikto-2.6.1/program/plugins/nikto_outdated.plugin
+6f978efed2ac39ffc75c2fb07148928fd1050cd8d0ce12d4fac36e12c418417e  /home/santiago/.local/share/nikto-2.6.1/program/plugins/nikto_report_json.plugin
+075baeb701934a45439f23533ed69f9a088c5a4dc338018b2b13fbde3188e099  /home/santiago/.local/share/nikto-2.6.1/program/plugins/LW2.pm

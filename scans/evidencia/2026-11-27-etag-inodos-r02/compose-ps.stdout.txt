@@ -1,0 +1,6 @@
+NAME                                                          IMAGE                 COMMAND                  SERVICE                     CREATED        STATUS                  PORTS
+sor2-2026-11-27-etag-inodos-r02-s32-apache-inodo-1            httpd:2.4.71-alpine   "httpd-foreground -c…"   s32-apache-inodo            1 second ago   Up Less than a second   127.0.0.1:18132->80/tcp
+sor2-2026-11-27-etag-inodos-r02-s33-apache-predeterminado-1   httpd:2.4.71-alpine   "httpd-foreground -c…"   s33-apache-predeterminado   1 second ago   Up Less than a second   127.0.0.1:18133->80/tcp
+sor2-2026-11-27-etag-inodos-r02-s34-app-compilacion-1         python:3.14-alpine    "python -I -u /opt/a…"   s34-app-compilacion         1 second ago   Up Less than a second   127.0.0.1:18134->8080/tcp
+sor2-2026-11-27-etag-inodos-r02-s35-app-inodo-1               python:3.14-alpine    "python -I -u /opt/a…"   s35-app-inodo               1 second ago   Up Less than a second   127.0.0.1:18135->8080/tcp
+sor2-2026-11-27-etag-inodos-r02-s45-app-compilacion-stat-1    python:3.14-alpine    "python -I -u /opt/a…"   s45-app-compilacion-stat    1 second ago   Up 1 second             127.0.0.1:18145->8080/tcp

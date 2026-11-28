@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Date: Fri, 27 Nov 2026 04:55:01 GMT
+Server: Apache/2.4.71 (Unix)
+Last-Modified: Fri, 27 Nov 2026 04:55:01 GMT
+ETag: W/"46-6613adcdd5f68"
+Accept-Ranges: bytes
+Content-Length: 70
+Content-Type: text/plain
+

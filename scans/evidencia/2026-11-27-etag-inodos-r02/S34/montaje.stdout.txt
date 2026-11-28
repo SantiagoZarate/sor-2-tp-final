@@ -1,0 +1,1 @@
+/dev/vda3 /srv/sitio/index.html ext4 ro,relatime,errors=remount-ro 0 0

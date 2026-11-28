@@ -1,0 +1,6 @@
+/usr/share/nginx/html:
+total 8
+drwxr-xr-x    1 root     root            36 Nov 18 16:34 .
+drwxr-xr-x    1 root     root             8 Nov 18 16:34 ..
+-rw-r--r--    1 root     root           497 Nov 11 20:39 50x.html
+-rw-r--r--    1 root     root           332 Nov 27 03:00 index.html

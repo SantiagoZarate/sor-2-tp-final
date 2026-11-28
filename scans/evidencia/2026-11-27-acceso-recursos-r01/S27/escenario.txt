@@ -1,0 +1,2 @@
+servicio=s27-recurso-protegido
+peticion=GET http://127.0.0.1:18107/README.md

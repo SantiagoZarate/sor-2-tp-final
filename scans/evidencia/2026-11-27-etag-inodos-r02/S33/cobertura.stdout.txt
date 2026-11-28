@@ -1,0 +1,5 @@
+s33-apache-predeterminado-1  | 2026-11-27T04:54:50.230067929Z 172.25.0.1 "GET / HTTP/1.1" 200 250 host="127.0.0.1" agente="SOR2-Nikto-etag" archivo="/usr/local/apache2/htdocs/index.html" etag=\"fa-661394355f1c0\"
+s33-apache-predeterminado-1  | 2026-11-27T04:54:50.230606680Z 172.25.0.1 "GET / HTTP/1.1" 200 250 host="127.0.0.1" agente="SOR2-Nikto-etag" archivo="/usr/local/apache2/htdocs/index.html" etag=\"fa-661394355f1c0\"
+s33-apache-predeterminado-1  | 2026-11-27T04:54:50.234938272Z 172.25.0.1 "GET / HTTP/1.0" 200 250 host="-" agente="SOR2-Nikto-etag" archivo="/usr/local/apache2/htdocs/index.html" etag=\"fa-661394355f1c0\"
+s33-apache-predeterminado-1  | 2026-11-27T04:54:50.246432587Z 172.25.0.1 "GET / HTTP/1.1" 200 250 host="127.0.0.1" agente="SOR2-Nikto-etag" archivo="/usr/local/apache2/htdocs/index.html" etag=\"fa-661394355f1c0\"
+peticiones_nikto_con_etag=4

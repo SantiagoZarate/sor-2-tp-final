@@ -1,0 +1,3 @@
+utc=2026-11-27T02:37:01Z
+cwd=/home/santiago/sor2-acceso.JbQF5CbF
+comando: nmap -n -Pn -sT -p 18107 --script +http-auth --script-args http-auth.path=/README.md --script-timeout 15s --host-timeout 30s -oX /home/santiago/sor2-acceso.JbQF5CbF/2026-11-27-acceso-recursos-r01/S27/nmap.xml 127.0.0.1

@@ -1,0 +1,6 @@
+conectado=127.0.0.1:18143
+saludo_bytes=0 fin=sin más datos (timeout) segundos=6.0
+saludo=b''
+enviado='GET / HTTP/1.0\\r\\n\\r\\n'
+respuesta_bytes=0 fin=sin más datos (timeout) segundos=6.0
+respuesta=b''

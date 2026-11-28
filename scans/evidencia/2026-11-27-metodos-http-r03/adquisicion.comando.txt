@@ -1,0 +1,5 @@
+utc=2026-11-27T23:05:39Z
+host=Debian VM del laboratorio (ssh santiago@192.168.64.6)
+cwd=/home/santiago/sor2-r03.uqdjmt09
+comando: PATH=/home/santiago/sor2-r03.uqdjmt09/bin:$PATH bash scans/adquirir-metodos-http.sh . scans/evidencia/2026-11-27-metodos-http-r03 S47 S48
+nota: stdout y stderr combinados en adquisicion.stdout.txt

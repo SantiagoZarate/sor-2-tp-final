@@ -1,0 +1,279 @@
+ Image httpd:2.4.71 Pulling 
+ Image httpd:2.4.71 Pulling 
+ b671abafbda5 Pulling fs layer 0B
+ 48fb00926fe4 Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ bd4533941ed3 Pulling fs layer 0B
+ a842205e64a8 Pulling fs layer 0B
+ 535309d9664e Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ b671abafbda5 Pulling fs layer 0B
+ bd4533941ed3 Pulling fs layer 0B
+ 535309d9664e Pulling fs layer 0B
+ a842205e64a8 Pulling fs layer 0B
+ 48fb00926fe4 Pulling fs layer 0B
+ 4f4fb700ef54 Already exists 0B
+ 4f4fb700ef54 Already exists 0B
+ 48fb00926fe4 Downloading 1.049MB
+ 48fb00926fe4 Downloading 1.049MB
+ b671abafbda5 Download complete 0B
+ 48fb00926fe4 Downloading 1.049MB
+ 48fb00926fe4 Downloading 1.049MB
+ b671abafbda5 Download complete 0B
+ 48fb00926fe4 Downloading 2.097MB
+ 48fb00926fe4 Downloading 2.097MB
+ 48fb00926fe4 Downloading 2.097MB
+ 48fb00926fe4 Downloading 2.097MB
+ 48fb00926fe4 Downloading 2.097MB
+ 535309d9664e Downloading 1.049MB
+ 48fb00926fe4 Downloading 2.097MB
+ 535309d9664e Downloading 1.049MB
+ 48fb00926fe4 Downloading 3.146MB
+ 535309d9664e Downloading 1.049MB
+ 48fb00926fe4 Downloading 3.146MB
+ 535309d9664e Downloading 1.049MB
+ 535309d9664e Downloading 1.049MB
+ 48fb00926fe4 Downloading 3.146MB
+ 535309d9664e Downloading 1.049MB
+ 48fb00926fe4 Downloading 3.146MB
+ 535309d9664e Downloading 2.097MB
+ 48fb00926fe4 Downloading 3.146MB
+ 48fb00926fe4 Downloading 3.146MB
+ 535309d9664e Downloading 2.097MB
+ 535309d9664e Downloading 2.097MB
+ 48fb00926fe4 Downloading 4.194MB
+ 535309d9664e Downloading 2.097MB
+ 48fb00926fe4 Downloading 4.194MB
+ 535309d9664e Downloading 2.097MB
+ 48fb00926fe4 Downloading 4.194MB
+ 48fb00926fe4 Downloading 4.194MB
+ 535309d9664e Downloading 2.097MB
+ 535309d9664e Downloading 3.146MB
+ 48fb00926fe4 Downloading 5.243MB
+ 535309d9664e Downloading 3.146MB
+ 48fb00926fe4 Downloading 5.243MB
+ 48fb00926fe4 Downloading 5.243MB
+ 535309d9664e Downloading 3.146MB
+ 48fb00926fe4 Downloading 5.243MB
+ 535309d9664e Downloading 3.146MB
+ 535309d9664e Downloading 3.146MB
+ 48fb00926fe4 Downloading 6.291MB
+ 535309d9664e Downloading 3.146MB
+ 48fb00926fe4 Downloading 6.291MB
+ 535309d9664e Downloading 4.194MB
+ 48fb00926fe4 Downloading 6.291MB
+ 48fb00926fe4 Downloading 6.291MB
+ 535309d9664e Downloading 4.194MB
+ 535309d9664e Downloading 4.194MB
+ 48fb00926fe4 Downloading 6.291MB
+ 48fb00926fe4 Downloading 6.291MB
+ 535309d9664e Downloading 4.194MB
+ 48fb00926fe4 Downloading 7.34MB
+ 535309d9664e Downloading 5.243MB
+ 535309d9664e Downloading 5.243MB
+ 48fb00926fe4 Downloading 7.34MB
+ 48fb00926fe4 Downloading 7.34MB
+ 535309d9664e Downloading 5.243MB
+ 535309d9664e Downloading 5.243MB
+ 48fb00926fe4 Downloading 7.34MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 5.243MB
+ 48fb00926fe4 Downloading 8.389MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 5.243MB
+ 48fb00926fe4 Downloading 8.389MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 6.291MB
+ 48fb00926fe4 Downloading 8.389MB
+ 48fb00926fe4 Downloading 8.389MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 6.291MB
+ 48fb00926fe4 Downloading 8.389MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 6.291MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 6.291MB
+ 48fb00926fe4 Downloading 8.389MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 7.34MB
+ 48fb00926fe4 Downloading 9.437MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 7.34MB
+ 48fb00926fe4 Downloading 9.437MB
+ 48fb00926fe4 Downloading 9.437MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 7.34MB
+ 48fb00926fe4 Downloading 9.437MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 7.34MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 8.389MB
+ 48fb00926fe4 Downloading 10.49MB
+ 48fb00926fe4 Downloading 10.49MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 8.389MB
+ 48fb00926fe4 Downloading 10.49MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 8.389MB
+ 48fb00926fe4 Downloading 10.49MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 8.389MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 8.389MB
+ 48fb00926fe4 Downloading 10.49MB
+ 48fb00926fe4 Downloading 10.49MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 8.389MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 9.437MB
+ 48fb00926fe4 Downloading 11.53MB
+ 48fb00926fe4 Downloading 11.53MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 9.437MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 9.437MB
+ 48fb00926fe4 Downloading 11.53MB
+ 48fb00926fe4 Downloading 11.53MB
+ bd4533941ed3 Downloading 1.049MB
+ 535309d9664e Downloading 9.437MB
+ 48fb00926fe4 Downloading 12.58MB
+ bd4533941ed3 Download complete 0B
+ 535309d9664e Downloading 10.49MB
+ 535309d9664e Downloading 10.49MB
+ 48fb00926fe4 Downloading 12.58MB
+ bd4533941ed3 Download complete 0B
+ 535309d9664e Downloading 10.49MB
+ 48fb00926fe4 Downloading 12.58MB
+ 48fb00926fe4 Downloading 12.58MB
+ 535309d9664e Downloading 10.49MB
+ 535309d9664e Downloading 11.53MB
+ a842205e64a8 Download complete 0B
+ 48fb00926fe4 Downloading 13.63MB
+ 48fb00926fe4 Downloading 13.63MB
+ a842205e64a8 Download complete 0B
+ 535309d9664e Downloading 11.53MB
+ 535309d9664e Downloading 11.53MB
+ 48fb00926fe4 Downloading 13.63MB
+ 535309d9664e Downloading 11.53MB
+ 48fb00926fe4 Downloading 13.63MB
+ 535309d9664e Downloading 12.58MB
+ 48fb00926fe4 Downloading 13.63MB
+ 535309d9664e Downloading 12.58MB
+ 48fb00926fe4 Downloading 13.63MB
+ 535309d9664e Download complete 0B
+ 48fb00926fe4 Downloading 14.68MB
+ 48fb00926fe4 Downloading 14.68MB
+ 535309d9664e Download complete 0B
+ 48fb00926fe4 Downloading 15.73MB
+ 48fb00926fe4 Downloading 15.73MB
+ 48fb00926fe4 Downloading 15.73MB
+ 48fb00926fe4 Downloading 15.73MB
+ 48fb00926fe4 Downloading 16.78MB
+ 48fb00926fe4 Downloading 16.78MB
+ 48fb00926fe4 Downloading 16.78MB
+ 48fb00926fe4 Downloading 16.78MB
+ 48fb00926fe4 Downloading 16.78MB
+ 7f36d23df953 Downloading 1.049MB
+ 48fb00926fe4 Downloading 16.78MB
+ 6a021dcec4bc Download complete 0B
+ 7f36d23df953 Downloading 1.049MB
+ 48fb00926fe4 Downloading 17.83MB
+ 6a021dcec4bc Download complete 0B
+ 7f36d23df953 Downloading 1.049MB
+ 48fb00926fe4 Downloading 17.83MB
+ 7f36d23df953 Downloading 1.049MB
+ 48fb00926fe4 Downloading 17.83MB
+ 7f36d23df953 Downloading 1.049MB
+ 48fb00926fe4 Downloading 17.83MB
+ 48fb00926fe4 Downloading 18.87MB
+ 7f36d23df953 Download complete 0B
+ 7f36d23df953 Download complete 0B
+ 48fb00926fe4 Downloading 18.87MB
+ 48fb00926fe4 Downloading 18.87MB
+ 48fb00926fe4 Downloading 18.87MB
+ 48fb00926fe4 Downloading 19.92MB
+ 48fb00926fe4 Downloading 19.92MB
+ 48fb00926fe4 Downloading 20.97MB
+ 48fb00926fe4 Downloading 20.97MB
+ 48fb00926fe4 Downloading 20.97MB
+ 48fb00926fe4 Downloading 20.97MB
+ 48fb00926fe4 Downloading 22.02MB
+ 48fb00926fe4 Downloading 22.02MB
+ 48fb00926fe4 Downloading 22.02MB
+ 48fb00926fe4 Downloading 22.02MB
+ 48fb00926fe4 Downloading 23.07MB
+ 48fb00926fe4 Downloading 23.07MB
+ 48fb00926fe4 Downloading 24.12MB
+ 48fb00926fe4 Downloading 24.12MB
+ 48fb00926fe4 Downloading 24.12MB
+ 48fb00926fe4 Downloading 24.12MB
+ 48fb00926fe4 Downloading 25.17MB
+ 48fb00926fe4 Downloading 25.17MB
+ 48fb00926fe4 Downloading 26.21MB
+ 48fb00926fe4 Downloading 26.21MB
+ 48fb00926fe4 Downloading 26.21MB
+ 48fb00926fe4 Downloading 26.21MB
+ 48fb00926fe4 Downloading 27.26MB
+ 48fb00926fe4 Downloading 27.26MB
+ 48fb00926fe4 Downloading 27.26MB
+ 48fb00926fe4 Downloading 27.26MB
+ 48fb00926fe4 Downloading 28.31MB
+ 48fb00926fe4 Downloading 28.31MB
+ 48fb00926fe4 Downloading 29.36MB
+ 48fb00926fe4 Downloading 29.36MB
+ 48fb00926fe4 Downloading 30.2MB
+ 48fb00926fe4 Downloading 30.2MB
+ 48fb00926fe4 Download complete 0B
+ 48fb00926fe4 Download complete 0B
+ 48fb00926fe4 Extracting 1B
+ 48fb00926fe4 Extracting 1B
+ 48fb00926fe4 Extracting 1B
+ 48fb00926fe4 Extracting 1B
+ 48fb00926fe4 Extracting 1B
+ 48fb00926fe4 Extracting 1B
+ 48fb00926fe4 Extracting 1B
+ 48fb00926fe4 Extracting 1B
+ 4f4fb700ef54 Pull complete 0B
+ bd4533941ed3 Pull complete 0B
+ a842205e64a8 Pull complete 0B
+ 4f4fb700ef54 Pull complete 0B
+ 535309d9664e Extracting 1B
+ bd4533941ed3 Pull complete 0B
+ 48fb00926fe4 Pull complete 0B
+ a842205e64a8 Pull complete 0B
+ 535309d9664e Extracting 1B
+ 48fb00926fe4 Pull complete 0B
+ 535309d9664e Extracting 1B
+ 535309d9664e Extracting 1B
+ b671abafbda5 Pull complete 0B
+ 535309d9664e Pull complete 0B
+ Image httpd:2.4.71 Pulled 
+ b671abafbda5 Pull complete 0B
+ 535309d9664e Pull complete 0B
+ Image httpd:2.4.71 Pulled 
+ Network sor2-2026-11-27-metodos-http-r02_default Creating 
+ Network sor2-2026-11-27-metodos-http-r02_default Created 
+ Container sor2-2026-11-27-metodos-http-r02-s31-apache-solo-anuncio-1 Creating 
+ Container sor2-2026-11-27-metodos-http-r02-s30-apache-escritura-1 Creating 
+ Container sor2-2026-11-27-metodos-http-r02-s28-nginx-escritura-1 Creating 
+ Container sor2-2026-11-27-metodos-http-r02-s29-nginx-solo-anuncio-1 Creating 
+ Container sor2-2026-11-27-metodos-http-r02-s30-apache-escritura-1 Created 
+ Container sor2-2026-11-27-metodos-http-r02-s29-nginx-solo-anuncio-1 Created 
+ Container sor2-2026-11-27-metodos-http-r02-s28-nginx-escritura-1 Created 
+ Container sor2-2026-11-27-metodos-http-r02-s31-apache-solo-anuncio-1 Created 
+ Container sor2-2026-11-27-metodos-http-r02-s31-apache-solo-anuncio-1 Starting 
+ Container sor2-2026-11-27-metodos-http-r02-s30-apache-escritura-1 Starting 
+ Container sor2-2026-11-27-metodos-http-r02-s28-nginx-escritura-1 Starting 
+ Container sor2-2026-11-27-metodos-http-r02-s29-nginx-solo-anuncio-1 Starting 
+ Container sor2-2026-11-27-metodos-http-r02-s31-apache-solo-anuncio-1 Started 
+ Container sor2-2026-11-27-metodos-http-r02-s30-apache-escritura-1 Started 
+ Container sor2-2026-11-27-metodos-http-r02-s28-nginx-escritura-1 Started 
+ Container sor2-2026-11-27-metodos-http-r02-s29-nginx-solo-anuncio-1 Started 
+ Container sor2-2026-11-27-metodos-http-r02-s28-nginx-escritura-1 Waiting 
+ Container sor2-2026-11-27-metodos-http-r02-s29-nginx-solo-anuncio-1 Waiting 
+ Container sor2-2026-11-27-metodos-http-r02-s30-apache-escritura-1 Waiting 
+ Container sor2-2026-11-27-metodos-http-r02-s31-apache-solo-anuncio-1 Waiting 
+ Container sor2-2026-11-27-metodos-http-r02-s28-nginx-escritura-1 Healthy 
+ Container sor2-2026-11-27-metodos-http-r02-s30-apache-escritura-1 Healthy 
+ Container sor2-2026-11-27-metodos-http-r02-s29-nginx-solo-anuncio-1 Healthy 
+ Container sor2-2026-11-27-metodos-http-r02-s31-apache-solo-anuncio-1 Healthy 

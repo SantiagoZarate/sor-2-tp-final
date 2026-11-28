@@ -1,0 +1,3 @@
+utc=2026-11-27T04:56:45Z
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: sha256sum lab/identificacion-servicios/compose.yaml lab/identificacion-servicios/inventario.sh lab/identificacion-servicios/sitio/index.html lab/identificacion-servicios/python/banner_apache.py lab/identificacion-servicios/python/mudo.py lab/identificacion-servicios/openresty/nginx.conf scans/sonda-saludo.py

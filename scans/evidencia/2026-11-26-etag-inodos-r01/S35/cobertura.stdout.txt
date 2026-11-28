@@ -1,0 +1,7 @@
+s35-app-inodo-1  | 2026-11-27T03:01:45.840341907Z 192.168.147.1 "GET / HTTP/1.1" 200 host="127.0.0.1" agente="SOR2-Nikto-etag" etag="1a1-102-66139435828e0"
+s35-app-inodo-1  | 2026-11-27T03:01:45.841412080Z 192.168.147.1 "GET / HTTP/1.1" 200 host="127.0.0.1" agente="SOR2-Nikto-etag" etag="1a1-102-66139435828e0"
+s35-app-inodo-1  | 2026-11-27T03:01:46.141409389Z 192.168.147.1 "GET / HTTP/1.0" 200 host="" agente="SOR2-Nikto-etag" etag="1a1-102-66139435828e0"
+s35-app-inodo-1  | 2026-11-27T03:01:46.955188717Z 192.168.147.1 "GET / HTTP/1.1" 200 host="" agente="SOR2-Nikto-etag" etag="1a1-102-66139435828e0"
+s35-app-inodo-1  | 2026-11-27T03:01:46.997047028Z 192.168.147.1 "GET / HTTP/1.0" 200 host="" agente="SOR2-Nikto-etag" etag="1a1-102-66139435828e0"
+s35-app-inodo-1  | 2026-11-27T03:01:47.041538940Z 192.168.147.1 "GET / HTTP/1.1" 200 host="127.0.0.1" agente="SOR2-Nikto-etag" etag="1a1-102-66139435828e0"
+peticiones_nikto_con_etag=6

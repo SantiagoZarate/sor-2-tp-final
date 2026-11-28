@@ -1,0 +1,13 @@
+- Nikto v2.6.1
+---------------------------------------------------------------------------
++ Target IP:          127.0.0.1
++ Target Hostname:    127.0.0.1
++ Target Port:        18097
++ Platform:           Linux/Unix
++ Start Time:         2026-11-26 20:52:55 (GMT-5)
+---------------------------------------------------------------------------
++ Server: Apache/2.4.71 (Unix)
++ 3 requests: 0 errors and 0 items reported on the remote host
++ End Time:           2026-11-26 20:52:55 (GMT-5) (0 seconds)
+---------------------------------------------------------------------------
++ 1 host(s) tested

@@ -1,0 +1,1 @@
+"003012","http://projects.webappsec.org/w/page/13246922/Directory%20Indexing","3","/docs/","GET","BODY:(?i)(?:index of \/|directory listing (?:of|for))","Directory indexing found.","",""

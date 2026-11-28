@@ -1,0 +1,5 @@
+servicio=s45-app-compilacion-stat
+alcance=http://127.0.0.1:18145/
+archivo_servido=/srv/sitio/index.html
+plugins_nikto=headers;report_json
+regla_nikto=999984

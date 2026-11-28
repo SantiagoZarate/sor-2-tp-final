@@ -1,0 +1,8 @@
+c4890f5334b29023a9e173f49c512c8f878d41a6cb9f16425af01c58965aa43c  /opt/homebrew/bin/nikto
+496e2eeb7c6b27c24d813fe32427b7d1529497c406e843e7f07a22623de2f298  /opt/homebrew/var/nikto/databases/db_tests
+5b4b5efad49e1471070e1364b6515a2f9b6215c52b081863f73d61f6c5bb1abd  /opt/homebrew/var/nikto/databases/db_404_strings
+f55da52c2f0c6a16aeaaf9bd13ba0e58ad85628976cf0df61692ec70eb02784f  /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_core.plugin
+ddcee473d5a0513b82f80e71db9e09b35bc8ca33b77f310acf9651a82f4d7f6f  /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_tests.plugin
+6f978efed2ac39ffc75c2fb07148928fd1050cd8d0ce12d4fac36e12c418417e  /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_report_json.plugin
+d3aa4ae90cad887dc14dd0c18ec2e5881c9ce2939b5881a3fed46db8b6eced20  /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/LW2.pm
+d508ee8ad776be63bc3773bf60d961cc3382e4134af9c6070e2a475c192af938  /Users/santiago/dev/tp-final-sor2/scans/lib/control-soft404.py

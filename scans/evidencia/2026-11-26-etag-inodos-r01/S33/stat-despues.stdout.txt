@@ -1,0 +1,1 @@
+archivo=/usr/local/apache2/htdocs/index.html inodo=412 tamano=250 mtime=1795748431 mtime_legible=2026-11-27 03:00:31.143468888 +0000 dispositivo=37

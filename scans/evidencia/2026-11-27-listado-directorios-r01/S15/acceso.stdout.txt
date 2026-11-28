@@ -1,0 +1,20 @@
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.050981314Z /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.050991442Z /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.051455857Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.052212766Z 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.052352761Z /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.052355637Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.053276673Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.053687491Z /docker-entrypoint.sh: Configuration complete; ready for start up
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.055950383Z 2026/11/27 01:52:02 [notice] 1#1: using the "epoll" event method
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.055987393Z 2026/11/27 01:52:02 [notice] 1#1: nginx/1.30.7
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.055988977Z 2026/11/27 01:52:02 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.055989727Z 2026/11/27 01:52:02 [notice] 1#1: OS: Linux 6.12.113+deb13-arm64
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.055990435Z 2026/11/27 01:52:02 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:524288
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.055991102Z 2026/11/27 01:52:02 [notice] 1#1: start worker processes
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.056019235Z 2026/11/27 01:52:02 [notice] 1#1: start worker process 21
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.056246962Z 2026/11/27 01:52:02 [notice] 1#1: start worker process 22
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.056249504Z 2026/11/27 01:52:02 [notice] 1#1: start worker process 23
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:02.056250713Z 2026/11/27 01:52:02 [notice] 1#1: start worker process 24
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:03.332765731Z 2026/11/27 01:52:03 [error] 21#21: *1 directory index of "/usr/share/nginx/html/docs/" is forbidden, client: 172.23.0.1, server: _, request: "GET /docs/ HTTP/1.1", host: "127.0.0.1:18095"
+s15-nginx-sin-listado-1  | 2026-11-27T01:52:03.332792405Z 172.23.0.1 - - [27/Nov/2026:01:52:03 +0000] "GET /docs/ HTTP/1.1" 403 153 "-" "SOR2-Control-listado" "-"

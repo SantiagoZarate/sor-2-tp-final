@@ -1,0 +1,1 @@
+s24-apache-fallback-1  | 2026-11-27T02:15:10.784045739Z 172.23.0.1 "GET /README.md HTTP/1.1" 200 235 host="127.0.0.1:18104" agente="SOR2-Nikto-recursos" archivo="/usr/local/apache2/htdocs/index.html"

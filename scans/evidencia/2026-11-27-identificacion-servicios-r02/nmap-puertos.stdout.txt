@@ -1,0 +1,2 @@
+http	80/tcp	0.484143	# World Wide Web HTTP
+mysql	3306/tcp	0.045390

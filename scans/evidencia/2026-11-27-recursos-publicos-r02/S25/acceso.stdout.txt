@@ -1,0 +1,14 @@
+s25-apache-404-1  | 2026-11-27T02:15:08.516235204Z [Fri Nov 27 02:15:08.516184 2026] [mpm_event:notice] [pid 1:tid 1] AH00489: Apache/2.4.71 (Unix) configured -- resuming normal operations
+s25-apache-404-1  | 2026-11-27T02:15:08.516679086Z [Fri Nov 27 02:15:08.516663 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'httpd -D FOREGROUND -c Include conf/extra/sor2-registro.conf -c Include conf/extra/sor2-recurso.conf'
+s25-apache-404-1  | 2026-11-27T02:15:11.025414455Z 172.23.0.1 - - [27/Nov/2026:02:15:11 +0000] "GET /README.md HTTP/1.1" 404 236
+s25-apache-404-1  | 2026-11-27T02:15:11.025425288Z 172.23.0.1 "GET /README.md HTTP/1.1" 404 236 host="127.0.0.1:18105" agente="SOR2-Control-recursos" archivo="/usr/local/apache2/htdocs/README.md"
+s25-apache-404-1  | 2026-11-27T02:15:11.028820507Z 172.23.0.1 - - [27/Nov/2026:02:15:11 +0000] "GET / HTTP/1.1" 200 235
+s25-apache-404-1  | 2026-11-27T02:15:11.028826549Z 172.23.0.1 "GET / HTTP/1.1" 200 235 host="127.0.0.1:18105" agente="SOR2-Control-recursos" archivo="/usr/local/apache2/htdocs/index.html"
+s25-apache-404-1  | 2026-11-27T02:15:11.031827470Z 172.23.0.1 - - [27/Nov/2026:02:15:11 +0000] "GET /no-existe-sor2.md HTTP/1.1" 404 236
+s25-apache-404-1  | 2026-11-27T02:15:11.031833053Z 172.23.0.1 "GET /no-existe-sor2.md HTTP/1.1" 404 236 host="127.0.0.1:18105" agente="SOR2-Control-recursos" archivo="/usr/local/apache2/htdocs/no-existe-sor2.md"
+s25-apache-404-1  | 2026-11-27T02:15:11.068668161Z 172.23.0.1 - - [27/Nov/2026:02:15:11 +0000] "GET / HTTP/1.1" 200 235
+s25-apache-404-1  | 2026-11-27T02:15:11.068679286Z 172.23.0.1 "GET / HTTP/1.1" 200 235 host="127.0.0.1:18105" agente="SOR2-Nikto-recursos" archivo="/usr/local/apache2/htdocs/index.html"
+s25-apache-404-1  | 2026-11-27T02:15:11.069573384Z 172.23.0.1 - - [27/Nov/2026:02:15:11 +0000] "GET / HTTP/1.1" 200 235
+s25-apache-404-1  | 2026-11-27T02:15:11.069576759Z 172.23.0.1 "GET / HTTP/1.1" 200 235 host="127.0.0.1:18105" agente="SOR2-Nikto-recursos" archivo="/usr/local/apache2/htdocs/index.html"
+s25-apache-404-1  | 2026-11-27T02:15:11.070199268Z 172.23.0.1 - - [27/Nov/2026:02:15:11 +0000] "GET /README.md HTTP/1.1" 404 236
+s25-apache-404-1  | 2026-11-27T02:15:11.070202060Z 172.23.0.1 "GET /README.md HTTP/1.1" 404 236 host="127.0.0.1:18105" agente="SOR2-Nikto-recursos" archivo="/usr/local/apache2/htdocs/README.md"

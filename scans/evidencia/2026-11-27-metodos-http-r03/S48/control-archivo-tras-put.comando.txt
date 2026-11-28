@@ -1,0 +1,3 @@
+utc=2026-11-27T23:06:09Z
+cwd=/home/santiago/sor2-r03.uqdjmt09
+comando: docker compose -p sor2-2026-11-27-metodos-http-r03 -f lab/metodos-http/compose.yaml exec -T s48-nginx-acceso-denegado sh -c $'\n        if [ -f "$1" ]; then ls -lan "$1"; sha256sum "$1"; else printf "AUSENTE %s\\n" "$1"; fi\n    ' sh /usr/share/nginx/html/sor2-centinela-S48.txt

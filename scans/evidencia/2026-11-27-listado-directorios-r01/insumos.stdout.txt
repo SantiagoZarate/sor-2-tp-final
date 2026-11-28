@@ -1,0 +1,12 @@
+3da3f6a1f5ceb4eb69ff889ed1f2b43a30c6337203cb494ae5a44b441a0e8091  /home/santiago/.local/share/nikto-2.6.1/program/nikto.pl
+496e2eeb7c6b27c24d813fe32427b7d1529497c406e843e7f07a22623de2f298  /home/santiago/.local/share/nikto-2.6.1/program/databases/db_tests
+5b4b5efad49e1471070e1364b6515a2f9b6215c52b081863f73d61f6c5bb1abd  /tmp/tmp.tvVtnsHih7/db/db_404_strings
+8af6ef95718e736acd076695f50ad2bf044f2031529b5330e8cb733ffa75bbd6  /tmp/tmp.tvVtnsHih7/db/db_headers_suggested
+0e16e68c84337f2204aa05eda81328f245501bff47bc9d470f96675fb43fdcac  /tmp/tmp.tvVtnsHih7/db/db_outdated
+c730fe631f96b5bd44d9067cb0fc01ec1a3f3ea225e04c6c0d390028c824e526  /tmp/tmp.tvVtnsHih7/db/db_tests
+92dec4e9a6a31612b33836e9a7317fff9536d102a30ea41f9e95c2123fbeb360  /tmp/tmp.tvVtnsHih7/db/db_useragents
+4755f2ac8087c5c138ce6027933c6ad4c065b8f261ddf2229a1581b654ab20c6  /tmp/tmp.tvVtnsHih7/db/db_variables
+075baeb701934a45439f23533ed69f9a088c5a4dc338018b2b13fbde3188e099  /tmp/tmp.tvVtnsHih7/plugins/LW2.pm
+f55da52c2f0c6a16aeaaf9bd13ba0e58ad85628976cf0df61692ec70eb02784f  /tmp/tmp.tvVtnsHih7/plugins/nikto_core.plugin
+6f978efed2ac39ffc75c2fb07148928fd1050cd8d0ce12d4fac36e12c418417e  /tmp/tmp.tvVtnsHih7/plugins/nikto_report_json.plugin
+ddcee473d5a0513b82f80e71db9e09b35bc8ca33b77f310acf9651a82f4d7f6f  /tmp/tmp.tvVtnsHih7/plugins/nikto_tests.plugin

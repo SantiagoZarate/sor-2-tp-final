@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+Server: BaseHTTP/0.6 Python/3.14.10
+Date: Fri, 27 Nov 2026 04:54:53 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 258
+Last-Modified: Fri, 27 Nov 2026 03:00:31 GMT
+ETag: "a55-102-661394355f1c0"
+

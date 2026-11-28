@@ -1,0 +1,3 @@
+utc=2026-11-27T04:54:51Z
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: awk $'\n        index($0, "agente=\\"SOR2-Nikto-etag\\"") && $0 !~ /etag=-$/ && $0 !~ /etag=$/ {\n            print\n            peticiones++\n        }\n        END { printf "peticiones_nikto_con_etag=%d\\n", peticiones }\n    ' /home/santiago/sor2-r02.hNo3hTQh/scans/evidencia/2026-11-27-etag-inodos-r02/S34/acceso.stdout.txt

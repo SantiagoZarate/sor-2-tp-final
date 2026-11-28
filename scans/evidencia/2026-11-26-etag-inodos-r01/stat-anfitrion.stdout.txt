@@ -1,0 +1,2 @@
+archivo=lab/etag-inodos/apache/index.html inodo=236354105 tamano=250 mtime=1795748431
+archivo=lab/etag-inodos/app/index.html inodo=236354107 tamano=258 mtime=1795748431

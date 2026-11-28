@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.98 scan initiated Fri Nov 27 03:03:23 2026 as: /usr/bin/nmap -n -Pn -sT -sV -&#45;version-light -&#45;host-timeout 600s -p 3306 -oX /out/nmap-sV.xml s42-http-en-3306 -->
+<nmaprun scanner="nmap" args="/usr/bin/nmap -n -Pn -sT -sV -&#45;version-light -&#45;host-timeout 600s -p 3306 -oX /out/nmap-sV.xml s42-http-en-3306" start="1795748603" startstr="Fri Nov 27 03:03:23 2026" version="7.98" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="1" services="3306"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1795748604" endtime="1795748610"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="192.168.148.5" addrtype="ipv4"/>
+<hostnames>
+<hostname name="s42-http-en-3306" type="user"/>
+</hostnames>
+<ports><port protocol="tcp" portid="3306"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="http" product="SimpleHTTPServer" version="0.6" extrainfo="Python 3.13.18" method="probed" conf="10"><cpe>cpe:/a:python:simplehttpserver:0.6</cpe></service></port>
+</ports>
+<times srtt="34" rttvar="5000" to="100000"/>
+</host>
+<runstats><finished time="1795748610" timestr="Fri Nov 27 03:03:30 2026" summary="Nmap done at Fri Nov 27 03:03:30 2026; 1 IP address (1 host up) scanned in 6.67 seconds" elapsed="6.67" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

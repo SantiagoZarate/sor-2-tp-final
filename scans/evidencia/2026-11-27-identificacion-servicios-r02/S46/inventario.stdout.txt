@@ -1,0 +1,8 @@
+== procesos (pid, ejecutable, línea de comandos)
+1	/usr/local/openresty/nginx/sbin/nginx	/usr/local/openresty/bin/openresty -g daemon off; 
+7	/bin/busybox	sh -s 
+== sockets TCP en LISTEN (/proc/net/tcp y tcp6; puerto local en hex, inodo)
+/proc/net/tcp 0B00007F:B6D5 inodo=100114
+/proc/net/tcp 00000000:0050 inodo=100145
+== inodos de socket por proceso
+1	socket:[100145]

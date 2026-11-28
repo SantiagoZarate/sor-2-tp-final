@@ -1,0 +1,9 @@
+sistema=Linux 6.12.113+deb13-arm64 aarch64
+bash=5.2.37(1)-release
+limite=timeout
+hash=sha256sum
+nikto_bin=/home/santiago/sor2-r02.hNo3hTQh/bin/nikto
+nikto_execdir=/home/santiago/.local/share/nikto-2.6.1/program
+nikto_plugins=/home/santiago/.local/share/nikto-2.6.1/program/plugins
+nikto_db=/home/santiago/.local/share/nikto-2.6.1/program/databases
+nmap=local /usr/bin/nmap

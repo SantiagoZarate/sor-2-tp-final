@@ -1,0 +1,158 @@
+name: sor2-2026-11-27-identificacion-servicios-r02
+services:
+  s40-apache-real:
+    image: httpd:2.4.49
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/identificacion-servicios/sitio
+        target: /usr/local/apache2/htdocs
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18140"
+        protocol: tcp
+  s41-apache-falso:
+    command:
+      - python3
+      - /srv/banner_apache.py
+    image: python:3.13-alpine
+    networks:
+      default: null
+    read_only: true
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/identificacion-servicios/sitio
+        target: /srv/sitio
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/identificacion-servicios/python/banner_apache.py
+        target: /srv/banner_apache.py
+        read_only: true
+        bind:
+          create_host_path: false
+    working_dir: /srv
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18141"
+        protocol: tcp
+  s42-http-en-3306:
+    command:
+      - python3
+      - -m
+      - http.server
+      - "3306"
+      - --bind
+      - 0.0.0.0
+      - --directory
+      - /srv/sitio
+    image: python:3.13-alpine
+    networks:
+      default: null
+    read_only: true
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/identificacion-servicios/sitio
+        target: /srv/sitio
+        read_only: true
+        bind:
+          create_host_path: false
+    working_dir: /srv
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 3306
+        published: "18142"
+        protocol: tcp
+  s43-mudo-en-3306:
+    command:
+      - python3
+      - /srv/mudo.py
+    image: python:3.13-alpine
+    networks:
+      default: null
+    read_only: true
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/identificacion-servicios/python/mudo.py
+        target: /srv/mudo.py
+        read_only: true
+        bind:
+          create_host_path: false
+    working_dir: /srv
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 3306
+        published: "18143"
+        protocol: tcp
+  s44-mariadb-en-3306:
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    image: mariadb:11.4
+    networks:
+      default: null
+    healthcheck:
+      test:
+        - CMD
+        - healthcheck.sh
+        - --connect
+        - --innodb_initialized
+      timeout: 5s
+      interval: 3s
+      retries: 20
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 3306
+        published: "18144"
+        protocol: tcp
+  s46-apache-falso-nginx:
+    command:
+      - /usr/local/openresty/bin/openresty
+      - -g
+      - daemon off;
+    image: openresty/openresty:1.27.1.2-alpine
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/identificacion-servicios/sitio
+        target: /srv/sitio
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/santiago/sor2-r02.hNo3hTQh/lab/identificacion-servicios/openresty/nginx.conf
+        target: /usr/local/openresty/nginx/conf/nginx.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18146"
+        protocol: tcp
+networks:
+  default:
+    name: sor2-2026-11-27-identificacion-servicios-r02_default
+x-python:
+  image: python:3.13-alpine
+  read_only: true
+  working_dir: /srv
+x-sitio:
+  bind:
+    create_host_path: false
+  read_only: true
+  source: ./sitio
+  type: bind

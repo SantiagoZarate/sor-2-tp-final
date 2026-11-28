@@ -1,0 +1,1 @@
+s25-apache-404-1  | 2026-11-27T02:15:11.070202060Z 172.23.0.1 "GET /README.md HTTP/1.1" 404 236 host="127.0.0.1:18105" agente="SOR2-Nikto-recursos" archivo="/usr/local/apache2/htdocs/README.md"

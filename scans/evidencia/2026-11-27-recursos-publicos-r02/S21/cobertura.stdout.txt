@@ -1,0 +1,1 @@
+s21-nginx-fallback-1  | 2026-11-27T02:15:09.986215692Z 172.23.0.1 "GET /README.md HTTP/1.1" 200 233 host="127.0.0.1:18101" agente="SOR2-Nikto-recursos" archivo="/usr/share/nginx/html/index.html"

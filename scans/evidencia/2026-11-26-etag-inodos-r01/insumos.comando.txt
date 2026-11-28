@@ -1,0 +1,3 @@
+utc=2026-11-27T03:01:40Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: sha256sum /opt/homebrew/bin/nikto /opt/homebrew/etc/nikto.conf /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_headers.plugin /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_core.plugin /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_report_json.plugin lab/etag-inodos/compose.yaml lab/etag-inodos/apache/etag-inodo.conf lab/etag-inodos/apache/etag-predeterminado.conf lab/etag-inodos/apache/index.html lab/etag-inodos/apache/registro.conf lab/etag-inodos/app/index.html lab/etag-inodos/app/servidor.py

@@ -1,0 +1,21 @@
+s22-nginx-404-1  | 2026-11-27T02:14:06.551162307Z /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+s22-nginx-404-1  | 2026-11-27T02:14:06.551174640Z /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+s22-nginx-404-1  | 2026-11-27T02:14:06.551578225Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+s22-nginx-404-1  | 2026-11-27T02:14:06.552428561Z 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+s22-nginx-404-1  | 2026-11-27T02:14:06.552482395Z /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+s22-nginx-404-1  | 2026-11-27T02:14:06.552705145Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+s22-nginx-404-1  | 2026-11-27T02:14:06.553695565Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+s22-nginx-404-1  | 2026-11-27T02:14:06.554152983Z /docker-entrypoint.sh: Configuration complete; ready for start up
+s22-nginx-404-1  | 2026-11-27T02:14:06.556833492Z 2026/11/27 02:14:06 [notice] 1#1: using the "epoll" event method
+s22-nginx-404-1  | 2026-11-27T02:14:06.556837992Z 2026/11/27 02:14:06 [notice] 1#1: nginx/1.30.7
+s22-nginx-404-1  | 2026-11-27T02:14:06.556838825Z 2026/11/27 02:14:06 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+s22-nginx-404-1  | 2026-11-27T02:14:06.556839492Z 2026/11/27 02:14:06 [notice] 1#1: OS: Linux 6.12.113+deb13-arm64
+s22-nginx-404-1  | 2026-11-27T02:14:06.556840075Z 2026/11/27 02:14:06 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:524288
+s22-nginx-404-1  | 2026-11-27T02:14:06.556886326Z 2026/11/27 02:14:06 [notice] 1#1: start worker processes
+s22-nginx-404-1  | 2026-11-27T02:14:06.557073868Z 2026/11/27 02:14:06 [notice] 1#1: start worker process 21
+s22-nginx-404-1  | 2026-11-27T02:14:06.557077118Z 2026/11/27 02:14:06 [notice] 1#1: start worker process 22
+s22-nginx-404-1  | 2026-11-27T02:14:06.557078118Z 2026/11/27 02:14:06 [notice] 1#1: start worker process 23
+s22-nginx-404-1  | 2026-11-27T02:14:06.557078826Z 2026/11/27 02:14:06 [notice] 1#1: start worker process 24
+s22-nginx-404-1  | 2026-11-27T02:14:08.164787118Z 172.23.0.1 "GET /README.md HTTP/1.1" 404 153 host="127.0.0.1:18102" agente="SOR2-Control-recursos" archivo="/usr/share/nginx/html/README.md"
+s22-nginx-404-1  | 2026-11-27T02:14:08.167545045Z 172.23.0.1 "GET / HTTP/1.1" 200 233 host="127.0.0.1:18102" agente="SOR2-Control-recursos" archivo="/usr/share/nginx/html/index.html"
+s22-nginx-404-1  | 2026-11-27T02:14:08.170621640Z 172.23.0.1 "GET /no-existe-sor2.md HTTP/1.1" 404 153 host="127.0.0.1:18102" agente="SOR2-Control-recursos" archivo="/usr/share/nginx/html/no-existe-sor2.md"

@@ -1,0 +1,3 @@
+utc=2026-11-27T04:58:37Z
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: docker compose -p sor2-2026-11-27-identificacion-servicios-r02 -f lab/identificacion-servicios/compose.yaml exec -T s44-mariadb-en-3306 sh -c for\ b\ in\ httpd\ apache2\ nginx\ mysqld\ mariadbd\ python3\;\ do\ command\ -v\ \"\$b\"\ \|\|\ echo\ \"AUSENTE\ \$b\"\;\ done

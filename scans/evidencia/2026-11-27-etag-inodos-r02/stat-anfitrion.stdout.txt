@@ -1,0 +1,2 @@
+archivo=lab/etag-inodos/apache/index.html inodo=1576988 tamano=250 mtime=1795748431 mtime_legible=2026-11-26 22:00:31.000000000 -0500 dispositivo=65027
+archivo=lab/etag-inodos/app/index.html inodo=1576996 tamano=258 mtime=1795748431 mtime_legible=2026-11-26 22:00:31.000000000 -0500 dispositivo=65027

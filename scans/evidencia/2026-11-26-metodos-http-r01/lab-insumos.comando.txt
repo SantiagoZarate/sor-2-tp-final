@@ -1,0 +1,3 @@
+utc=2026-11-27T03:04:19Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: shasum -a 256 lab/metodos-http/compose.yaml lab/metodos-http/nginx/default.conf lab/metodos-http/nginx/escritura.conf lab/metodos-http/nginx/index.html lab/metodos-http/nginx/solo-anuncio.conf lab/metodos-http/apache/escritura.conf lab/metodos-http/apache/index.html lab/metodos-http/apache/registro.conf lab/metodos-http/apache/solo-anuncio.conf

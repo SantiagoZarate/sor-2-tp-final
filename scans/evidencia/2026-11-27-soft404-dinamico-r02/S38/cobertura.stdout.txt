@@ -1,0 +1,6 @@
+solicitudes_nikto=2051
+estado 200 2051
+archivo PLANTILLA 2007
+archivo /srv/sitio/data/readme.txt 1
+archivo /srv/sitio/uploads/readme.txt 1
+archivo /srv/sitio/index.html 42

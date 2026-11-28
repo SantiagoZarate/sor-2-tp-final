@@ -1,0 +1,8 @@
+s23-apache-readme-1  | 2026-11-27T02:14:06.499364139Z [Fri Nov 27 02:14:06.499314 2026] [mpm_event:notice] [pid 1:tid 1] AH00489: Apache/2.4.71 (Unix) configured -- resuming normal operations
+s23-apache-readme-1  | 2026-11-27T02:14:06.499372389Z [Fri Nov 27 02:14:06.499332 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'httpd -D FOREGROUND -c Include conf/extra/sor2-registro.conf -c Include conf/extra/sor2-recurso.conf'
+s23-apache-readme-1  | 2026-11-27T02:14:08.445689191Z 172.23.0.1 - - [27/Nov/2026:02:14:08 +0000] "GET /README.md HTTP/1.1" 200 155
+s23-apache-readme-1  | 2026-11-27T02:14:08.445699566Z 172.23.0.1 "GET /README.md HTTP/1.1" 200 155 host="127.0.0.1:18103" agente="SOR2-Control-recursos" archivo="/usr/local/apache2/htdocs/README.md"
+s23-apache-readme-1  | 2026-11-27T02:14:08.449025037Z 172.23.0.1 - - [27/Nov/2026:02:14:08 +0000] "GET / HTTP/1.1" 200 235
+s23-apache-readme-1  | 2026-11-27T02:14:08.449031745Z 172.23.0.1 "GET / HTTP/1.1" 200 235 host="127.0.0.1:18103" agente="SOR2-Control-recursos" archivo="/usr/local/apache2/htdocs/index.html"
+s23-apache-readme-1  | 2026-11-27T02:14:08.452074631Z 172.23.0.1 - - [27/Nov/2026:02:14:08 +0000] "GET /no-existe-sor2.md HTTP/1.1" 200 235
+s23-apache-readme-1  | 2026-11-27T02:14:08.452080048Z 172.23.0.1 "GET /no-existe-sor2.md HTTP/1.1" 200 235 host="127.0.0.1:18103" agente="SOR2-Control-recursos" archivo="/usr/local/apache2/htdocs/index.html"

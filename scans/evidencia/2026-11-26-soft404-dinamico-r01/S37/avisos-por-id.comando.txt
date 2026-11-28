@@ -1,0 +1,3 @@
+utc=2026-11-27T03:02:45Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: jq -r \[.\[\].vulnerabilities\[\]\]\ \|\ group_by\(.id\)\ \|\ map\(\"\\\(length\)\\t\\\(.\[0\].id\)\\t\\\(.\[0\].msg\)\"\)\ \|\ .\[\] /Users/santiago/dev/tp-final-sor2/scans/evidencia/2026-11-26-soft404-dinamico-r01/S37/nikto.json

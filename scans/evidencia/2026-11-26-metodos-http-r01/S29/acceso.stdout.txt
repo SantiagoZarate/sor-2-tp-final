@@ -1,0 +1,65 @@
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:19.968427822Z 2026/11/27 03:04:19 [notice] 1#1: using the "epoll" event method
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:19.968774991Z 2026/11/27 03:04:19 [notice] 1#1: nginx/1.30.7
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:19.968853700Z 2026/11/27 03:04:19 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:19.969476370Z 2026/11/27 03:04:19 [notice] 1#1: OS: Linux 7.2.12-orbstack-00394-gbecdd6130068
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:19.969652288Z 2026/11/27 03:04:19 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 20480:1048576
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:19.969655788Z 2026/11/27 03:04:19 [notice] 1#1: start worker processes
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:19.969656955Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 8
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:19.972927849Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 9
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:19.972956058Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 10
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:19.972959016Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 11
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:19.972961141Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 12
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:19.972963058Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 13
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:19.972964724Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 14
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:19.972966433Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 15
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:19.972968683Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 16
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:19.972972641Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 17
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:43.969646009Z 192.168.117.1 "OPTIONS / HTTP/1.1" 204 0 host="127.0.0.1:18129" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.129579386Z 192.168.117.1 "GET / HTTP/1.1" 200 171 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/index.html"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.130673809Z 192.168.117.1 "GET / HTTP/1.1" 200 171 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/index.html"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.131192687Z 192.168.117.1 "GET / HTTP/1.1" 200 171 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/index.html"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.131885650Z 2026/11/27 03:04:44 [error] 9#9: *2 open() "/usr/share/nginx/html/server-status" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /server-status HTTP/1.1", host: "127.0.0.1"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.132001900Z 192.168.117.1 "GET /server-status HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/server-status"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.132310777Z 2026/11/27 03:04:44 [error] 9#9: *2 "/usr/share/nginx/html/icons/index.html" is not found (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /icons/ HTTP/1.1", host: "127.0.0.1"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.132430945Z 192.168.117.1 "GET /icons/ HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/icons/"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.132767697Z 2026/11/27 03:04:44 [error] 9#9: *2 open() "/usr/share/nginx/html/trace.axd" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /trace.axd HTTP/1.1", host: "127.0.0.1"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.132928864Z 192.168.117.1 "GET /trace.axd HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/trace.axd"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.133137157Z 192.168.117.1 "GET /nosuchfile.asp HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/nosuchfile.asp"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.133138449Z 2026/11/27 03:04:44 [error] 9#9: *2 open() "/usr/share/nginx/html/nosuchfile.asp" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /nosuchfile.asp HTTP/1.1", host: "127.0.0.1"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.133445451Z 2026/11/27 03:04:44 [error] 9#9: *2 open() "/usr/share/nginx/html/nosuchfile.aspx" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /nosuchfile.aspx HTTP/1.1", host: "127.0.0.1"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.133463867Z 192.168.117.1 "GET /nosuchfile.aspx HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/nosuchfile.aspx"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.133782453Z 2026/11/27 03:04:44 [error] 9#9: *2 open() "/usr/share/nginx/html/localstart.asp" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /localstart.asp HTTP/1.1", host: "127.0.0.1"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.133865995Z 192.168.117.1 "GET /localstart.asp HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/localstart.asp"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.134083163Z 192.168.117.1 "GET /docs/ HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/docs/"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.134087996Z 2026/11/27 03:04:44 [error] 9#9: *2 "/usr/share/nginx/html/docs/index.html" is not found (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /docs/ HTTP/1.1", host: "127.0.0.1"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.134434457Z 2026/11/27 03:04:44 [error] 9#9: *2 open() "/usr/share/nginx/html/server" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /server HTTP/1.1", host: "127.0.0.1"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.134573791Z 192.168.117.1 "GET /server HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/server"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:44.135241295Z 192.168.117.1 "OPTIONS / HTTP/1.1" 204 0 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:49.142061114Z 192.168.117.1 "SFVVQOGR / HTTP/1.1" 405 157 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:49.143445164Z 192.168.117.1 "DEBUG / HTTP/1.1" 405 157 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:49.143815500Z 192.168.117.1 "PROPFIND / HTTP/1.1" 400 157 host="" agente="-" archivo="/usr/share/nginx/html/"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:49.145414676Z 192.168.117.1 "TRACE /" 400 157 host="-" agente="-" archivo="/usr/share/nginx/html"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:49.146894185Z 192.168.117.1 "TRACE / HTTP/1.0" 405 157 host="-" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:49.148316235Z 192.168.117.1 "TRACE / HTTP/1.1" 405 157 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:49.151607880Z 192.168.117.1 "TRACK /" 400 157 host="-" agente="-" archivo="/usr/share/nginx/html"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:49.156159866Z 192.168.117.1 "TRACK / HTTP/1.0" 405 157 host="-" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:49.160178140Z 192.168.117.1 "TRACK / HTTP/1.1" 405 157 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:04:49.162106318Z 192.168.117.1 "PUT /nikto-test-Wme4JtQa.html HTTP/1.1" 405 157 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/nikto-test-Wme4JtQa.html"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:00.533080901Z 192.168.117.1 "" 400 0 host="-" agente="-" archivo="/usr/share/nginx/html"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:00.534983329Z 192.168.117.1 "GET / HTTP/1.0" 200 171 host="-" agente="-" archivo="/usr/share/nginx/html/index.html"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:00.538595767Z 192.168.117.1 "OPTIONS / HTTP/1.1" 204 0 host="127.0.0.1:18129" agente="SOR2-Nmap-metodos" archivo="/usr/share/nginx/html/"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:00.539432147Z 192.168.117.1 "PPBM / HTTP/1.1" 405 157 host="127.0.0.1:18129" agente="SOR2-Nmap-metodos" archivo="/usr/share/nginx/html/"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:00.540084610Z 192.168.117.1 "POST / HTTP/1.1" 405 157 host="127.0.0.1:18129" agente="SOR2-Nmap-metodos" archivo="/usr/share/nginx/html/index.html"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:00.918654841Z 192.168.117.1 "PUT /sor2-centinela-S29.txt HTTP/1.1" 405 157 host="127.0.0.1:18129" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-centinela-S29.txt"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:00.927705646Z 2026/11/27 03:05:00 [error] 8#8: *16 open() "/usr/share/nginx/html/sor2-centinela-S29.txt" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /sor2-centinela-S29.txt HTTP/1.1", host: "127.0.0.1:18129"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:00.927877063Z 192.168.117.1 "GET /sor2-centinela-S29.txt HTTP/1.1" 404 153 host="127.0.0.1:18129" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-centinela-S29.txt"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:01.024800854Z 192.168.117.1 "DELETE /sor2-centinela-S29.txt HTTP/1.1" 405 157 host="127.0.0.1:18129" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-centinela-S29.txt"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:01.034240952Z 2026/11/27 03:05:01 [error] 8#8: *18 open() "/usr/share/nginx/html/sor2-centinela-S29.txt" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /sor2-centinela-S29.txt HTTP/1.1", host: "127.0.0.1:18129"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:01.034415745Z 192.168.117.1 "GET /sor2-centinela-S29.txt HTTP/1.1" 404 153 host="127.0.0.1:18129" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-centinela-S29.txt"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:01.044129095Z 192.168.117.1 "PROPFIND / HTTP/1.1" 405 157 host="127.0.0.1:18129" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:01.053933404Z 192.168.117.1 "PUT /sor2-mover-S29.txt HTTP/1.1" 405 157 host="127.0.0.1:18129" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-mover-S29.txt"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:01.065585932Z 192.168.117.1 "MOVE /sor2-mover-S29.txt HTTP/1.1" 405 157 host="127.0.0.1:18129" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-mover-S29.txt"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:01.078509635Z 2026/11/27 03:05:01 [error] 8#8: *22 open() "/usr/share/nginx/html/sor2-movido-S29.txt" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /sor2-movido-S29.txt HTTP/1.1", host: "127.0.0.1:18129"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:01.079133889Z 192.168.117.1 "GET /sor2-movido-S29.txt HTTP/1.1" 404 153 host="127.0.0.1:18129" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-movido-S29.txt"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:01.090601749Z 192.168.117.1 "DELETE /sor2-mover-S29.txt HTTP/1.1" 405 157 host="127.0.0.1:18129" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-mover-S29.txt"
+s29-nginx-solo-anuncio-1  | 2026-11-27T03:05:01.100379391Z 192.168.117.1 "DELETE /sor2-movido-S29.txt HTTP/1.1" 405 157 host="127.0.0.1:18129" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-movido-S29.txt"

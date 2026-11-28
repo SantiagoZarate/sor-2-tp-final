@@ -1,0 +1,3 @@
+63:"600050","Apache/","2.4.68","@RUNNING_VER appears to be outdated (current is at least @CURRENT_VER)."
+660:"600652","Python/","3.14.6","@RUNNING_VER appears to be outdated (current is at least @CURRENT_VER)"
+725:"600720","SimpleHTTP/","1.2","@RUNNING_VER appears to be outdated (current is at least @CURRENT_VER)"

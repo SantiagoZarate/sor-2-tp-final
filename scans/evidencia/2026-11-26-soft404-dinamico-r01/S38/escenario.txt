@@ -1,0 +1,3 @@
+servicio=s38-python-catchall
+alcance=http://127.0.0.1:18138/
+nikto=-Tuning 2 -Plugins tests;report_json

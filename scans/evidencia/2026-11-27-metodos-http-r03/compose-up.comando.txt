@@ -1,0 +1,3 @@
+utc=2026-11-27T23:05:39Z
+cwd=/home/santiago/sor2-r03.uqdjmt09
+comando: timeout 180s docker compose -p sor2-2026-11-27-metodos-http-r03 -f lab/metodos-http/compose.yaml up -d --wait --wait-timeout 60 s47-apache-autenticacion s48-nginx-acceso-denegado

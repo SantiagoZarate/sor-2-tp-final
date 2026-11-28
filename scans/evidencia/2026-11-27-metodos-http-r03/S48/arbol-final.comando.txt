@@ -1,0 +1,3 @@
+utc=2026-11-27T23:06:09Z
+cwd=/home/santiago/sor2-r03.uqdjmt09
+comando: docker compose -p sor2-2026-11-27-metodos-http-r03 -f lab/metodos-http/compose.yaml exec -T s48-nginx-acceso-denegado ls -lan /usr/share/nginx/html

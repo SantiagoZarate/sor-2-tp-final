@@ -1,0 +1,8 @@
+s16-apache-listado-1  | 2026-11-27T01:52:53.882876937Z AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.23.0.7. Set the 'ServerName' directive globally to suppress this message
+s16-apache-listado-1  | 2026-11-27T01:52:53.883563686Z AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.23.0.7. Set the 'ServerName' directive globally to suppress this message
+s16-apache-listado-1  | 2026-11-27T01:52:53.884560675Z [Fri Nov 27 01:52:53.884517 2026] [mpm_event:notice] [pid 1:tid 1] AH00489: Apache/2.4.71 (Unix) configured -- resuming normal operations
+s16-apache-listado-1  | 2026-11-27T01:52:53.884584626Z [Fri Nov 27 01:52:53.884573 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'httpd -D FOREGROUND -c Include conf/extra/sor2-listado.conf'
+s16-apache-listado-1  | 2026-11-27T01:52:55.185804185Z 172.23.0.1 - - [27/Nov/2026:01:52:55 +0000] "GET /docs/ HTTP/1.1" 200 345
+s16-apache-listado-1  | 2026-11-27T01:52:55.223913236Z 172.23.0.1 - - [27/Nov/2026:01:52:55 +0000] "GET / HTTP/1.1" 200 191
+s16-apache-listado-1  | 2026-11-27T01:52:55.224953396Z 172.23.0.1 - - [27/Nov/2026:01:52:55 +0000] "GET / HTTP/1.1" 200 191
+s16-apache-listado-1  | 2026-11-27T01:52:55.225388062Z 172.23.0.1 - - [27/Nov/2026:01:52:55 +0000] "GET /docs/ HTTP/1.1" 200 345

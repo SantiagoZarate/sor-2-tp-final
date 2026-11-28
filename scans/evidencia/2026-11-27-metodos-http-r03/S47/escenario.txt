@@ -1,0 +1,6 @@
+servicio=s47-apache-autenticacion
+grupo=apache-auth
+variante=autenticacion
+alcance=http://127.0.0.1:18147/
+plugins_nikto=httpoptions;put_del_test;report_json
+nmap=http-methods sobre 127.0.0.1:18147

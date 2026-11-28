@@ -1,0 +1,3 @@
+utc=2026-11-27T01:52:53Z
+cwd=/home/santiago/sor2-listado.xkK4lZsm
+comando: docker version

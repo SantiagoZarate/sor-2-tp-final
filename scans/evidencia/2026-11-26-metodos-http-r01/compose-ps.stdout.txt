@@ -1,0 +1,5 @@
+NAME                                                         IMAGE                 COMMAND                  SERVICE                   CREATED        STATUS                  PORTS
+sor2-2026-11-26-metodos-http-r01-s28-nginx-escritura-1       nginx:1.30.7-alpine   "/docker-entrypoint.…"   s28-nginx-escritura       1 second ago   Up Less than a second   127.0.0.1:18128->80/tcp
+sor2-2026-11-26-metodos-http-r01-s29-nginx-solo-anuncio-1    nginx:1.30.7-alpine   "/docker-entrypoint.…"   s29-nginx-solo-anuncio    1 second ago   Up Less than a second   127.0.0.1:18129->80/tcp
+sor2-2026-11-26-metodos-http-r01-s30-apache-escritura-1      httpd:2.4.71          "sh -euc 'cp /sor2/i…"   s30-apache-escritura      1 second ago   Up Less than a second   127.0.0.1:18130->80/tcp
+sor2-2026-11-26-metodos-http-r01-s31-apache-solo-anuncio-1   httpd:2.4.71          "sh -euc 'cp /sor2/i…"   s31-apache-solo-anuncio   1 second ago   Up Less than a second   127.0.0.1:18131->80/tcp

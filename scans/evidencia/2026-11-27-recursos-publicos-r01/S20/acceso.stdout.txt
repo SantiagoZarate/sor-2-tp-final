@@ -1,0 +1,21 @@
+s20-nginx-readme-1  | 2026-11-27T02:14:06.697518491Z /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+s20-nginx-readme-1  | 2026-11-27T02:14:06.697526324Z /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+s20-nginx-readme-1  | 2026-11-27T02:14:06.697732658Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+s20-nginx-readme-1  | 2026-11-27T02:14:06.698386536Z 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+s20-nginx-readme-1  | 2026-11-27T02:14:06.698456286Z /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+s20-nginx-readme-1  | 2026-11-27T02:14:06.698503828Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+s20-nginx-readme-1  | 2026-11-27T02:14:06.699842999Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+s20-nginx-readme-1  | 2026-11-27T02:14:06.700350084Z /docker-entrypoint.sh: Configuration complete; ready for start up
+s20-nginx-readme-1  | 2026-11-27T02:14:06.702959384Z 2026/11/27 02:14:06 [notice] 1#1: using the "epoll" event method
+s20-nginx-readme-1  | 2026-11-27T02:14:06.702995634Z 2026/11/27 02:14:06 [notice] 1#1: nginx/1.30.7
+s20-nginx-readme-1  | 2026-11-27T02:14:06.702997551Z 2026/11/27 02:14:06 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+s20-nginx-readme-1  | 2026-11-27T02:14:06.702998426Z 2026/11/27 02:14:06 [notice] 1#1: OS: Linux 6.12.113+deb13-arm64
+s20-nginx-readme-1  | 2026-11-27T02:14:06.702999051Z 2026/11/27 02:14:06 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:524288
+s20-nginx-readme-1  | 2026-11-27T02:14:06.703003092Z 2026/11/27 02:14:06 [notice] 1#1: start worker processes
+s20-nginx-readme-1  | 2026-11-27T02:14:06.703144551Z 2026/11/27 02:14:06 [notice] 1#1: start worker process 20
+s20-nginx-readme-1  | 2026-11-27T02:14:06.703202051Z 2026/11/27 02:14:06 [notice] 1#1: start worker process 21
+s20-nginx-readme-1  | 2026-11-27T02:14:06.703280301Z 2026/11/27 02:14:06 [notice] 1#1: start worker process 22
+s20-nginx-readme-1  | 2026-11-27T02:14:06.703674219Z 2026/11/27 02:14:06 [notice] 1#1: start worker process 23
+s20-nginx-readme-1  | 2026-11-27T02:14:07.687126514Z 172.23.0.1 "GET /README.md HTTP/1.1" 200 160 host="127.0.0.1:18100" agente="SOR2-Control-recursos" archivo="/usr/share/nginx/html/README.md"
+s20-nginx-readme-1  | 2026-11-27T02:14:07.690820610Z 172.23.0.1 "GET / HTTP/1.1" 200 233 host="127.0.0.1:18100" agente="SOR2-Control-recursos" archivo="/usr/share/nginx/html/index.html"
+s20-nginx-readme-1  | 2026-11-27T02:14:07.694071455Z 172.23.0.1 "GET /no-existe-sor2.md HTTP/1.1" 200 233 host="127.0.0.1:18100" agente="SOR2-Control-recursos" archivo="/usr/share/nginx/html/index.html"

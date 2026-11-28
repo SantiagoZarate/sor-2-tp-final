@@ -39,9 +39,54 @@ class ReportesReales(unittest.TestCase):
         self.assertEqual({f["afirmacion"]["valor"] for f in filas}, {"Apache httpd", "2.4.71"})
         self.assertTrue(all("etiqueta" not in f for f in filas))
 
+    def test_listado_de_directorios_y_controles_sin_aviso(self):
+        for escenario in ("S14", "S16", "S18"):
+            with self.subTest(escenario=escenario):
+                fila, = normalizar(escenario=escenario)
+                self.assertEqual(fila["tipo_observacion"], "listado_directorio")
+                self.assertEqual(fila["afirmacion"]["valor"], "Directory indexing found.")
+                self.assertEqual(fila["evidencia"]["aviso"]["url"], "/docs/")
+        for escenario in ("S15", "S17", "S19"):
+            with self.subTest(escenario=escenario):
+                self.assertEqual(normalizar(escenario=escenario), [])
+
+    def test_recursos_publicos_y_controles_sin_aviso(self):
+        for escenario in ("S20", "S23"):
+            with self.subTest(escenario=escenario):
+                fila, = normalizar(escenario=escenario)
+                self.assertEqual(fila["tipo_observacion"], "recurso_publico_reportado")
+                self.assertEqual(fila["afirmacion"]["valor"], "Readme Found.")
+                self.assertEqual(fila["evidencia"]["aviso"]["url"], "/README.md")
+        for escenario in ("S21", "S22", "S24", "S25"):
+            with self.subTest(escenario=escenario):
+                self.assertEqual(normalizar(escenario=escenario), [])
+
+    def test_avisos_nuevos_por_id(self):
+        tipos = {f["id_nikto"]: f["tipo_observacion"] for f in normalizar(escenario="S31")}
+        self.assertEqual(tipos["999977"], "webdav_anunciado")  # el JSON lo trae como número
+        self.assertEqual(tipos["400000"], "metodo_anunciado")
+        self.assertEqual(tipos["999990"], "metodos_anunciados")
+        filas = [f for f in normalizar(escenario="S34") if f["tipo_observacion"] == "etag_inodo"]
+        # Una fila por corrida (r01 en macOS, r02 en Debian); el número de compilación no cambia.
+        self.assertEqual(sorted(f["corrida"] for f in filas),
+                         ["2026-11-26-etag-inodos-r01", "2026-11-27-etag-inodos-r02"])
+        for fila in filas:
+            self.assertIn("inode: 9745", fila["afirmacion"]["valor"])
+        filas = [f for f in normalizar(escenario="S41") if f["herramienta"] == "nikto"]
+        self.assertEqual(len(filas), 2)  # r01 y r02
+        self.assertEqual({f["tipo_observacion"] for f in filas}, {"version_obsoleta"})
+
+    def test_nmap_nombre_por_tabla(self):
+        filas = [f for f in normalizar(escenario="S43") if f["herramienta"] == "nmap"]
+        self.assertEqual({f["tipo_observacion"] for f in filas}, {"servicio_reportado"})
+        self.assertEqual({f["afirmacion"]["valor"] for f in filas}, {"mysql"})
+        self.assertEqual({f["evidencia"]["service"]["method"] for f in filas}, {"table"})
+        tipos = {f["tipo_observacion"] for f in normalizar(escenario="S44") if f["reporte"].endswith("nmap-sV.xml")}
+        self.assertEqual(tipos, {"servicio_reportado", "producto_reportado", "version_reportada"})
+
     def test_manifiesto_trazabilidad(self):
         filas = normalizar()
-        self.assertEqual(len(filas), 24)
+        self.assertEqual(len(filas), 3870)
         self.assertEqual(len({(f["reporte"], f["ubicacion"]) for f in filas}), len(filas))
         for fila in filas:
             with self.subTest(escenario=fila["escenario"], ubicacion=fila["ubicacion"]):

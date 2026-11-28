@@ -1,0 +1,6 @@
+httpd:2.4.71-alpine
+httpd:2.4.71-alpine
+python:3.13-slim-bookworm
+python:3.13-slim-bookworm
+nginx:1.30.7-alpine
+nginx:1.30.7-alpine

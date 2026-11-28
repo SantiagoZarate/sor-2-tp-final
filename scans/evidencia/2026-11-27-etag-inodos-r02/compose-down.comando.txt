@@ -1,0 +1,3 @@
+utc=2026-11-27T04:54:55Z
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: docker compose -p sor2-2026-11-27-etag-inodos-r02 -f lab/etag-inodos/compose.yaml down

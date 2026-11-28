@@ -1,0 +1,3 @@
+utc=2026-11-27T03:01:45Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: docker compose -p sor2-2026-11-26-etag-inodos-r01 -f lab/etag-inodos/compose.yaml exec -T s35-app-inodo sh -c grep\ -F\ \"\ \$1\ \"\ /proc/mounts sh /srv/sitio/index.html

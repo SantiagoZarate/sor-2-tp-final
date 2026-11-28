@@ -1,0 +1,14 @@
+- Nikto v2.6.1
+---------------------------------------------------------------------------
++ Target IP:          127.0.0.1
++ Target Hostname:    127.0.0.1
++ Target Port:        18098
++ Platform:           Linux/Unix
++ Start Time:         2026-11-26 20:52:55 (GMT-5)
+---------------------------------------------------------------------------
++ Server: SimpleHTTP/0.6 Python/3.13.18
++ [003012] /docs/: Directory indexing found. See: http://projects.webappsec.org/w/page/13246922/Directory%20Indexing
++ 3 requests: 0 errors and 1 item reported on the remote host
++ End Time:           2026-11-26 20:52:55 (GMT-5) (0 seconds)
+---------------------------------------------------------------------------
++ 1 host(s) tested

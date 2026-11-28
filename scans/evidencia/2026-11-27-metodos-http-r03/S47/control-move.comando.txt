@@ -1,0 +1,3 @@
+utc=2026-11-27T23:05:52Z
+cwd=/home/santiago/sor2-r03.uqdjmt09
+comando: curl --noproxy \* --silent --show-error --retry 2 --retry-connrefused --max-time 10 --user-agent SOR2-Control-metodos --dump-header - --output /home/santiago/sor2-r03.uqdjmt09/scans/evidencia/2026-11-27-metodos-http-r03/S47/control-move.cuerpo --request MOVE --header Destination:\ http://127.0.0.1:18147/sor2-movido-S47.txt http://127.0.0.1:18147/sor2-mover-S47.txt

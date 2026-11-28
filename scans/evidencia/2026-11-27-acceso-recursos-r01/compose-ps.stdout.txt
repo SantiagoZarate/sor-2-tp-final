@@ -1,0 +1,3 @@
+NAME                                                          IMAGE                 COMMAND                  SERVICE                 CREATED        STATUS                  PORTS
+sor2-2026-11-27-acceso-recursos-r01-s26-recurso-publico-1     nginx:1.30.7-alpine   "/docker-entrypoint.…"   s26-recurso-publico     1 second ago   Up Less than a second   127.0.0.1:18106->80/tcp
+sor2-2026-11-27-acceso-recursos-r01-s27-recurso-protegido-1   nginx:1.30.7-alpine   "/docker-entrypoint.…"   s27-recurso-protegido   1 second ago   Up Less than a second   127.0.0.1:18107->80/tcp

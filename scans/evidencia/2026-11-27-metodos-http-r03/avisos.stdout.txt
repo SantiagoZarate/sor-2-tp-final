@@ -1,0 +1,9 @@
+escenario	id	method	url	msg
+S47	999990	OPTIONS	/	OPTIONS: Allowed HTTP Methods: OPTIONS, GET, HEAD, POST, DELETE, TRACE, PROPFIND, PROPPATCH, COPY, MOVE, LOCK, UNLOCK .
+S47	400000	GET	/	HTTP method ('Allow' Header): 'DELETE' may allow clients to remove files on the web server.
+S47	400002	GET	/	HTTP method ('Allow' Header): 'MOVE' may allow clients to change file locations on the web server.
+S47	999977	OPTIONS	/	OPTIONS: WebDAV enabled (COPY LOCK PROPFIND PROPPATCH UNLOCK listed as allowed).
+S47	000434	TRACE	/	HTTP TRACE method is active and replies which suggests the host is vulnerable to XST.
+S48	999990	OPTIONS	/	OPTIONS: Allowed HTTP Methods: GET, HEAD, OPTIONS, PUT, DELETE .
+S48	400001	GET	/	HTTP method ('Allow' Header): 'PUT' method could allow clients to save files on the web server.
+S48	400000	GET	/	HTTP method ('Allow' Header): 'DELETE' may allow clients to remove files on the web server.

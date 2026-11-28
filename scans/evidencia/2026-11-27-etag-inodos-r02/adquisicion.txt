@@ -1,0 +1,5 @@
+herramienta=Nikto (/home/santiago/sor2-r02.hNo3hTQh/bin/nikto) con -config /tmp/tmp.YUflbLPmnB/nikto.conf
+plugins=headers;report_json
+regla=999984 (nikto_headers.plugin, hook postfetch)
+alcance=http://127.0.0.1:18132-18135/ (S32-S35) y http://127.0.0.1:18145/ (S45)
+sistema=Linux 6.12.113+deb13-arm64 aarch64

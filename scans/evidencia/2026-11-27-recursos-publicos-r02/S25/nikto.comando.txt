@@ -1,0 +1,3 @@
+utc=2026-11-27T02:15:11Z
+cwd=/home/santiago/sor2-recursos.l2GUwGMm
+comando: timeout 40s perl /home/santiago/.local/share/nikto-2.6.1/program/nikto.pl -config /tmp/tmp.qZWitXMKK4/nikto.conf -host http://127.0.0.1:18105/ -Add-header Host:\ 127.0.0.1:18105 -nocheck -nointeractive -nolookup -nossl -Platform nix -Plugins tests\;report_json -useragent SOR2-Nikto-recursos -timeout 5 -Format json -output /home/santiago/sor2-recursos.l2GUwGMm/2026-11-27-recursos-publicos-r02/S25/nikto.json

@@ -1,0 +1,9 @@
+solicitudes_nikto=2047
+estado 400 8
+estado 200 2039
+archivo /usr/share/nginx/html/latest/meta-data/ 2
+archivo /usr/share/nginx/html/computeMetadata/v1/project/ 1
+archivo /usr/share/nginx/html/index.html 2039
+archivo /usr/share/nginx/html/latest/dynamic/instance-identity/document 2
+archivo /usr/share/nginx/html/metadata/v1.json 1
+archivo /usr/share/nginx/html/openstack/latest 2

@@ -1,0 +1,12 @@
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-11-26 23:55 EST
+Nmap scan report for 127.0.0.1
+Host is up (0.000059s latency).
+
+PORT      STATE SERVICE VERSION
+18131/tcp open  http    Apache httpd 2.4.71 ((Unix))
+| http-methods: 
+|   Supported Methods: OPTIONS GET HEAD POST DELETE TRACE PROPFIND PROPPATCH COPY MOVE LOCK UNLOCK
+|_  Potentially risky methods: DELETE TRACE PROPFIND PROPPATCH COPY MOVE LOCK UNLOCK
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 11.12 seconds

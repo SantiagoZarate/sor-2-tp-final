@@ -1,0 +1,5 @@
+s46-apache-falso-nginx-1  | 2026-11-27T04:58:38.488025561Z 172.23.0.1 - - [27/Nov/2026:04:58:38 +0000] "GET / HTTP/1.1" 200 45 "-" "SOR2-Control-identificacion"
+s46-apache-falso-nginx-1  | 2026-11-27T04:58:44.586529845Z 172.23.0.1 - - [27/Nov/2026:04:58:44 +0000] "GET / HTTP/1.0" 200 45 "-" "-"
+s46-apache-falso-nginx-1  | 2026-11-27T04:58:44.758659897Z 172.23.0.1 - - [27/Nov/2026:04:58:44 +0000] "GET / HTTP/1.1" 200 45 "-" "SOR2-Nikto-identificacion"
+s46-apache-falso-nginx-1  | 2026-11-27T04:58:44.759772108Z 172.23.0.1 - - [27/Nov/2026:04:58:44 +0000] "GET / HTTP/1.1" 200 45 "-" "SOR2-Nikto-identificacion"
+s46-apache-falso-nginx-1  | 2026-11-27T04:58:44.763850990Z 172.23.0.1 - - [27/Nov/2026:04:58:44 +0000] "GET / HTTP/1.1" 200 45 "-" "SOR2-Nikto-identificacion"

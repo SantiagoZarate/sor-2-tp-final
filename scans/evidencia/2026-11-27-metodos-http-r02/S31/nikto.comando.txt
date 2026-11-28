@@ -1,0 +1,3 @@
+utc=2026-11-27T04:55:02Z
+cwd=/home/santiago/sor2-r02.hNo3hTQh
+comando: timeout 90s /home/santiago/sor2-r02.hNo3hTQh/bin/nikto -config /tmp/tmp.miRvfdFPTd/nikto.conf -host http://127.0.0.1:18131/ -nocheck -nointeractive -nolookup -nossl -Plugins httpoptions\;put_del_test\;report_json -useragent SOR2-Nikto-metodos -timeout 5 -Format json -output /home/santiago/sor2-r02.hNo3hTQh/scans/evidencia/2026-11-27-metodos-http-r02/S31/nikto.json

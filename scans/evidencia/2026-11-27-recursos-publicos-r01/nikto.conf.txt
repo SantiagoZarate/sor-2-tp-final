@@ -1,0 +1,6 @@
+EXECDIR=/home/santiago/.local/share/nikto-2.6.1/program
+PLUGINDIR=/tmp/tmp.fndQDwZQ2a/plugins
+DBDIR=/tmp/tmp.fndQDwZQ2a/db
+TEMPLATEDIR=/home/santiago/.local/share/nikto-2.6.1/program/templates
+CHECKMETHODS=GET
+@@DEFAULT=tests;report_json

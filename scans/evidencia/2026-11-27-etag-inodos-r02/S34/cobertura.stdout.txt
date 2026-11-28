@@ -1,0 +1,7 @@
+s34-app-compilacion-1  | 2026-11-27T04:54:50.656818123Z 172.25.0.1 "GET / HTTP/1.1" 200 host="127.0.0.1" agente="SOR2-Nikto-etag" etag="2611-102-c9cb66be"
+s34-app-compilacion-1  | 2026-11-27T04:54:50.657839583Z 172.25.0.1 "GET / HTTP/1.1" 200 host="127.0.0.1" agente="SOR2-Nikto-etag" etag="2611-102-c9cb66be"
+s34-app-compilacion-1  | 2026-11-27T04:54:50.966363456Z 172.25.0.1 "GET / HTTP/1.0" 200 host="" agente="SOR2-Nikto-etag" etag="2611-102-c9cb66be"
+s34-app-compilacion-1  | 2026-11-27T04:54:51.824667062Z 172.25.0.1 "GET / HTTP/1.1" 200 host="" agente="SOR2-Nikto-etag" etag="2611-102-c9cb66be"
+s34-app-compilacion-1  | 2026-11-27T04:54:51.869544236Z 172.25.0.1 "GET / HTTP/1.0" 200 host="" agente="SOR2-Nikto-etag" etag="2611-102-c9cb66be"
+s34-app-compilacion-1  | 2026-11-27T04:54:51.917570041Z 172.25.0.1 "GET / HTTP/1.1" 200 host="127.0.0.1" agente="SOR2-Nikto-etag" etag="2611-102-c9cb66be"
+peticiones_nikto_con_etag=6

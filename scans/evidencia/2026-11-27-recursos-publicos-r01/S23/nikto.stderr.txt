@@ -1,0 +1,1 @@
+Argument "Unable to connect to 127.0.0.1:18103" isn't numeric in numeric ne (!=) at /home/santiago/.local/share/nikto-2.6.1/program/nikto.pl line 155.

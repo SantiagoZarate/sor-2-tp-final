@@ -1,0 +1,19 @@
+[
+   {
+      "end_time" : "2026-11-26 20:52:55 -0500",
+      "host" : "127.0.0.1",
+      "ip" : "127.0.0.1",
+      "port" : 18096,
+      "server_banner" : null,
+      "start_time" : "2026-11-26 20:52:55 -0500",
+      "vulnerabilities" : [
+         {
+            "id" : "003012",
+            "method" : "GET",
+            "msg" : "Directory indexing found.",
+            "references" : "http://projects.webappsec.org/w/page/13246922/Directory%20Indexing",
+            "url" : "/docs/"
+         }
+      ]
+   }
+]

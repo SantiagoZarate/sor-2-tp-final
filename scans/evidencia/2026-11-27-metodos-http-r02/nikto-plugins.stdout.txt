@@ -1,0 +1,147 @@
+Plugin: cookies
+ HTTP Cookie Internal IP - Looks for internal IP addresses in cookies returned from an HTTP request.
+ Written by Sullo, Copyright (C) 2010 Chris Sullo
+
+Plugin: negotiate
+ Negotiate - Checks the mod_negotiation MultiViews.
+ Written by Sullo, Copyright (C) 2013 Chris Sullo
+
+Plugin: cgi
+ CGI - Enumerates possible CGI directories.
+ Written by Sullo, Copyright (C) 2008 Chris Sullo
+
+Plugin: siebel
+ Siebel Checks - Performs a set of checks against an installed Siebel application
+ Written by Tautology, Copyright (C) 2011 Chris Sullo
+ Options:
+  application: Application to attack
+  languages: List of Languages
+  enumerate: Flag to indicate whether we shall attempt to enumerate known apps
+  applications: List of applications
+
+Plugin: ms10_070
+ ms10-070 Check - Determine if a site is vulnerable to MS10-070
+ Written by Sullo, Copyright (C) 2013 Chris Sullo
+
+Plugin: ssl
+ SSL and cert checks - Perform checks on SSL/Certificates
+ Written by Sullo, Copyright (C) 2010 Chris Sullo
+
+Plugin: apacheusers
+ Apache Users - Checks whether we can enumerate usernames directly from the web server
+ Written by Javier Fernandez-Sanguinoi Pena, Copyright (C) 2008 Chris Sullo
+ Options:
+  home: Look for ~user to enumerate
+  dictionary: Filename for a dictionary file of users
+  enumerate: Flag to indicate whether to attempt to enumerate users
+  cgiwrap: User cgi-bin/cgiwrap to enumerate
+  size: Maximum size of username if bruteforcing
+
+Plugin: report_text
+ Text reports - Produces a text report.
+ Written by Tautology, Copyright (C) 2008 Chris Sullo
+
+Plugin: headers
+ HTTP Headers - Performs various checks against the headers returned from an HTTP request.
+ Written by Sullo, Copyright (C) 2008 Chris Sullo
+
+Plugin: report_sqld
+ SQL Direct Database reports - Directly inserts scan results into MySQL or PostgreSQL databases.
+ Written by Sullo, Copyright (C) 2025 Chris Sullo
+
+Plugin: report_xml
+ XML reports (v2) - Produces a proper XML report with validation.
+ Written by Sullo, Copyright (C) 2025 Chris Sullo
+
+Plugin: report_csv
+ CSV reports - Produces a CSV report.
+ Written by Tautology, Copyright (C) 2008 Chris Sullo
+
+Plugin: optionsbleed
+ OPTIONSBLEED (CVE-2017-9798) check - Detects OPTIONSBLEED vulnerability (CVE-2017-9798)
+ Written by Sullo, Copyright (C) 2025 Chris Sullo
+
+Plugin: report_sqlg
+ Generic SQL reports - Produces SQL inserts into a generic database.
+ Written by Sullo, Copyright (C) 2013 Chris Sullo
+
+Plugin: tests
+ Nikto Tests - Test host with the standard Nikto tests
+ Written by Sullo, Tautology, Copyright (C) 2008 Chris Sullo
+ Options:
+  report: Report a status after the passed number of tests
+  passfiles: Flag to indicate whether to check for common password files
+  all: Flag to indicate whether to check all files with all directories
+
+Plugin: springboot
+ Spring Boot Actuator endpoint check - Detects exposed Spring Boot Actuator endpoints and basic info leaks
+ Written by Sullo, Copyright (C) 2025 Chris Sullo
+
+Plugin: report_html
+ Report as HTML - Produces an HTML report.
+ Written by Sullo/Jabra, Copyright (C) 2008 Chris Sullo
+
+Plugin: favicon
+ Favicon - Checks the web server's favicon against known favicons.
+ Written by Sullo, Copyright (C) 2008 Chris Sullo
+
+Plugin: auth
+ Test Authentication - Attempt to guess authentication realms
+ Written by Sullo/Tautology, Copyright (C) 2010 Chris Sullo
+
+Plugin: msgs
+ Server Messages - Checks the server version against known issues.
+ Written by Sullo, Copyright (C) 2008 Chris Sullo
+
+Plugin: sitefiles
+ Site Files - Look for interesting files based on the site's IP/name
+ Written by sullo, Copyright (C) 2014 Chris Sullo
+
+Plugin: paths
+ Path Search - Look at link paths to help populate variables
+ Written by Sullo, Copyright (C) 2012 Chris Sullo
+
+Plugin: fileops
+ File Operations - Saves results to a text file.
+ Written by Sullo, Copyright (C) 2012 Chris Sullo
+
+Plugin: put_del_test
+ Put/Delete test - Attempts to upload and delete files through the PUT and DELETE HTTP methods.
+ Written by Sullo, Copyright (C) 2008 Chris Sullo
+
+Plugin: robots
+ Robots - Checks whether there's anything within the robots.txt file and analyses it for other paths to pass to other scripts.
+ Written by Sullo, Copyright (C) 2008 Chris Sullo
+ Options:
+  nocheck: Flag to disable checking entries in robots file.
+
+Plugin: httpoptions
+ HTTP Options - Performs a variety of checks against the HTTP options returned from the server.
+ Written by Sullo, Copyright (C) 2008 Chris Sullo
+
+Plugin: content_search
+ Content Search - Search response content for interesting strings
+ Written by Sullo, Copyright (C) 2010 Chris Sullo
+
+Plugin: shellshock
+ shellshock - Look for the bash 'shellshock' vulnerability.
+ Written by sullo, Copyright (C) 2014 Chris Sullo
+ Options:
+  uri: uri to assess
+
+Plugin: multiple_index
+ Multiple Index - Checks for multiple index files
+ Written by Tautology, Copyright (C) 2009 Chris Sullo
+
+Plugin: outdated
+ Outdated - Checks to see whether the web server is the latest version.
+ Written by Sullo, Copyright (C) 2008 Chris Sullo
+
+Plugin: report_json
+ JSON reports - Produces a JSON report.
+ Written by Sullo, Copyright (C) 2025 Chris Sullo
+
+Defined plugin macros:
+ @@DEFAULT = "httpoptions;put_del_test;report_json"
+ @@ALL = "cookies;negotiate;cgi;siebel;ms10_070;ssl;apacheusers;report_text;headers;report_sqld;report_xml;report_csv;optionsbleed;report_sqlg;tests;springboot;report_html;favicon;auth;msgs;sitefiles;paths;fileops;put_del_test;robots;httpoptions;content_search;shellshock;multiple_index;outdated;report_json"
+ @@NONE = ""

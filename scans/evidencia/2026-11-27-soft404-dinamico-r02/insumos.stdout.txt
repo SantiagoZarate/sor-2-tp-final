@@ -1,0 +1,9 @@
+86bdbfdd997a2543542f1e8ebcd3e00e2a03cf8b5cd4eb124463c06cf65159d0  /home/santiago/sor2-r02.hNo3hTQh/bin/nikto
+3da3f6a1f5ceb4eb69ff889ed1f2b43a30c6337203cb494ae5a44b441a0e8091  /home/santiago/.local/share/nikto-2.6.1/program/nikto.pl
+496e2eeb7c6b27c24d813fe32427b7d1529497c406e843e7f07a22623de2f298  /home/santiago/.local/share/nikto-2.6.1/program/databases/db_tests
+5b4b5efad49e1471070e1364b6515a2f9b6215c52b081863f73d61f6c5bb1abd  /home/santiago/.local/share/nikto-2.6.1/program/databases/db_404_strings
+f55da52c2f0c6a16aeaaf9bd13ba0e58ad85628976cf0df61692ec70eb02784f  /home/santiago/.local/share/nikto-2.6.1/program/plugins/nikto_core.plugin
+ddcee473d5a0513b82f80e71db9e09b35bc8ca33b77f310acf9651a82f4d7f6f  /home/santiago/.local/share/nikto-2.6.1/program/plugins/nikto_tests.plugin
+6f978efed2ac39ffc75c2fb07148928fd1050cd8d0ce12d4fac36e12c418417e  /home/santiago/.local/share/nikto-2.6.1/program/plugins/nikto_report_json.plugin
+075baeb701934a45439f23533ed69f9a088c5a4dc338018b2b13fbde3188e099  /home/santiago/.local/share/nikto-2.6.1/program/plugins/LW2.pm
+e958bd226b02959f23dee3c49378719a75a6b29323e9908b9b2a507490e9b5fd  /home/santiago/sor2-r02.hNo3hTQh/scans/lib/control-soft404.py

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.95 scan initiated Thu Nov 26 21:37:01 2026 as: nmap -n -Pn -sT -p 18106 -&#45;script +http-auth -&#45;script-args http-auth.path=/README.md -&#45;script-timeout 15s -&#45;host-timeout 30s -oX /home/santiago/sor2-acceso.JbQF5CbF/2026-11-27-acceso-recursos-r01/S26/nmap.xml 127.0.0.1 -->
+<nmaprun scanner="nmap" args="nmap -n -Pn -sT -p 18106 -&#45;script +http-auth -&#45;script-args http-auth.path=/README.md -&#45;script-timeout 15s -&#45;host-timeout 30s -oX /home/santiago/sor2-acceso.JbQF5CbF/2026-11-27-acceso-recursos-r01/S26/nmap.xml 127.0.0.1" start="1795747021" startstr="Thu Nov 26 21:37:01 2026" version="7.95" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="1" services="18106"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1795747021" endtime="1795747021"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="127.0.0.1" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="tcp" portid="18106"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+</ports>
+<times srtt="55" rttvar="5000" to="100000"/>
+</host>
+<runstats><finished time="1795747021" timestr="Thu Nov 26 21:37:01 2026" summary="Nmap done at Thu Nov 26 21:37:01 2026; 1 IP address (1 host up) scanned in 0.04 seconds" elapsed="0.04" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

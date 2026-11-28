@@ -1,0 +1,4 @@
+servicio=s42-http-en-3306
+puerto_interno=3306/tcp
+publicado=127.0.0.1:18142
+nmap_destino=s42-http-en-3306:3306 (red sor2-2026-11-26-identificacion-servicios-r01_default)

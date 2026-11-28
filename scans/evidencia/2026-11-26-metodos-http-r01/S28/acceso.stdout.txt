@@ -1,0 +1,69 @@
+s28-nginx-escritura-1  | 2026-11-27T03:04:19.931896436Z 2026/11/27 03:04:19 [notice] 1#1: using the "epoll" event method
+s28-nginx-escritura-1  | 2026-11-27T03:04:19.931911478Z 2026/11/27 03:04:19 [notice] 1#1: nginx/1.30.7
+s28-nginx-escritura-1  | 2026-11-27T03:04:19.931920853Z 2026/11/27 03:04:19 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+s28-nginx-escritura-1  | 2026-11-27T03:04:19.931922020Z 2026/11/27 03:04:19 [notice] 1#1: OS: Linux 7.2.12-orbstack-00394-gbecdd6130068
+s28-nginx-escritura-1  | 2026-11-27T03:04:19.931922978Z 2026/11/27 03:04:19 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 20480:1048576
+s28-nginx-escritura-1  | 2026-11-27T03:04:19.931923853Z 2026/11/27 03:04:19 [notice] 1#1: start worker processes
+s28-nginx-escritura-1  | 2026-11-27T03:04:19.931924728Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 8
+s28-nginx-escritura-1  | 2026-11-27T03:04:19.931925561Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 9
+s28-nginx-escritura-1  | 2026-11-27T03:04:19.931926353Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 10
+s28-nginx-escritura-1  | 2026-11-27T03:04:19.931927186Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 11
+s28-nginx-escritura-1  | 2026-11-27T03:04:19.931928020Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 12
+s28-nginx-escritura-1  | 2026-11-27T03:04:19.931928853Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 13
+s28-nginx-escritura-1  | 2026-11-27T03:04:19.931929686Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 14
+s28-nginx-escritura-1  | 2026-11-27T03:04:19.931930520Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 15
+s28-nginx-escritura-1  | 2026-11-27T03:04:19.931931311Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 16
+s28-nginx-escritura-1  | 2026-11-27T03:04:19.931932145Z 2026/11/27 03:04:19 [notice] 1#1: start worker process 17
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.251059900Z 192.168.117.1 "OPTIONS / HTTP/1.1" 204 0 host="127.0.0.1:18128" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.394440095Z 192.168.117.1 "GET / HTTP/1.1" 200 171 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/index.html"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.395384309Z 192.168.117.1 "GET / HTTP/1.1" 200 171 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/index.html"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.395744769Z 192.168.117.1 "GET / HTTP/1.1" 200 171 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/index.html"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.396257772Z 2026/11/27 03:04:21 [error] 9#9: *2 open() "/usr/share/nginx/html/server-status" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /server-status HTTP/1.1", host: "127.0.0.1"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.396270189Z 192.168.117.1 "GET /server-status HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/server-status"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.396620650Z 2026/11/27 03:04:21 [error] 9#9: *2 "/usr/share/nginx/html/icons/index.html" is not found (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /icons/ HTTP/1.1", host: "127.0.0.1"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.396731484Z 192.168.117.1 "GET /icons/ HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/icons/"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.397077777Z 2026/11/27 03:04:21 [error] 9#9: *2 open() "/usr/share/nginx/html/trace.axd" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /trace.axd HTTP/1.1", host: "127.0.0.1"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.397175320Z 192.168.117.1 "GET /trace.axd HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/trace.axd"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.397456196Z 2026/11/27 03:04:21 [error] 9#9: *2 open() "/usr/share/nginx/html/nosuchfile.asp" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /nosuchfile.asp HTTP/1.1", host: "127.0.0.1"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.397559655Z 192.168.117.1 "GET /nosuchfile.asp HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/nosuchfile.asp"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.397778365Z 192.168.117.1 "GET /nosuchfile.aspx HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/nosuchfile.aspx"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.397854865Z 2026/11/27 03:04:21 [error] 9#9: *2 open() "/usr/share/nginx/html/nosuchfile.aspx" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /nosuchfile.aspx HTTP/1.1", host: "127.0.0.1"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.398077533Z 192.168.117.1 "GET /localstart.asp HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/localstart.asp"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.398180451Z 2026/11/27 03:04:21 [error] 9#9: *2 open() "/usr/share/nginx/html/localstart.asp" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /localstart.asp HTTP/1.1", host: "127.0.0.1"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.398488744Z 2026/11/27 03:04:21 [error] 9#9: *2 "/usr/share/nginx/html/docs/index.html" is not found (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /docs/ HTTP/1.1", host: "127.0.0.1"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.398576995Z 192.168.117.1 "GET /docs/ HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/docs/"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.398849746Z 2026/11/27 03:04:21 [error] 9#9: *2 open() "/usr/share/nginx/html/server" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /server HTTP/1.1", host: "127.0.0.1"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.399058664Z 192.168.117.1 "GET /server HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/server"
+s28-nginx-escritura-1  | 2026-11-27T03:04:21.399472833Z 192.168.117.1 "OPTIONS / HTTP/1.1" 204 0 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/"
+s28-nginx-escritura-1  | 2026-11-27T03:04:26.410460845Z 192.168.117.1 "CRYRDOGG / HTTP/1.1" 405 157 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/"
+s28-nginx-escritura-1  | 2026-11-27T03:04:26.411747436Z 192.168.117.1 "DEBUG / HTTP/1.1" 405 157 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/"
+s28-nginx-escritura-1  | 2026-11-27T03:04:26.413179278Z 192.168.117.1 "PROPFIND / HTTP/1.1" 400 157 host="" agente="-" archivo="/usr/share/nginx/html/"
+s28-nginx-escritura-1  | 2026-11-27T03:04:26.415003872Z 192.168.117.1 "TRACE /" 400 157 host="-" agente="-" archivo="/usr/share/nginx/html"
+s28-nginx-escritura-1  | 2026-11-27T03:04:26.416535589Z 192.168.117.1 "TRACE / HTTP/1.0" 405 157 host="-" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/"
+s28-nginx-escritura-1  | 2026-11-27T03:04:26.417594971Z 192.168.117.1 "TRACE / HTTP/1.1" 405 157 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/"
+s28-nginx-escritura-1  | 2026-11-27T03:04:26.418603977Z 192.168.117.1 "TRACK /" 400 157 host="-" agente="-" archivo="/usr/share/nginx/html"
+s28-nginx-escritura-1  | 2026-11-27T03:04:26.419535232Z 192.168.117.1 "TRACK / HTTP/1.0" 405 157 host="-" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/"
+s28-nginx-escritura-1  | 2026-11-27T03:04:26.420080527Z 192.168.117.1 "TRACK / HTTP/1.1" 405 157 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/"
+s28-nginx-escritura-1  | 2026-11-27T03:04:26.420770865Z 192.168.117.1 "PUT /nikto-test-ftEm3XNZ.html HTTP/1.1" 201 0 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/nikto-test-ftEm3XNZ.html"
+s28-nginx-escritura-1  | 2026-11-27T03:04:26.421391285Z 192.168.117.1 "GET /nikto-test-ftEm3XNZ.html HTTP/1.1" 200 22 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/nikto-test-ftEm3XNZ.html"
+s28-nginx-escritura-1  | 2026-11-27T03:04:26.422072331Z 192.168.117.1 "DELETE /nikto-test-ftEm3XNZ.html HTTP/1.1" 204 0 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/nikto-test-ftEm3XNZ.html"
+s28-nginx-escritura-1  | 2026-11-27T03:04:31.427405308Z 2026/11/27 03:04:31 [error] 16#16: *9 open() "/usr/share/nginx/html/nikto-test-ftEm3XNZ.html" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /nikto-test-ftEm3XNZ.html HTTP/1.1", host: "127.0.0.1"
+s28-nginx-escritura-1  | 2026-11-27T03:04:31.428019604Z 192.168.117.1 "GET /nikto-test-ftEm3XNZ.html HTTP/1.1" 404 153 host="127.0.0.1" agente="SOR2-Nikto-metodos" archivo="/usr/share/nginx/html/nikto-test-ftEm3XNZ.html"
+s28-nginx-escritura-1  | 2026-11-27T03:04:42.676892036Z 192.168.117.1 "" 400 0 host="-" agente="-" archivo="/usr/share/nginx/html"
+s28-nginx-escritura-1  | 2026-11-27T03:04:42.677420081Z 192.168.117.1 "GET / HTTP/1.0" 200 171 host="-" agente="-" archivo="/usr/share/nginx/html/index.html"
+s28-nginx-escritura-1  | 2026-11-27T03:04:42.683260991Z 192.168.117.1 "OPTIONS / HTTP/1.1" 204 0 host="127.0.0.1:18128" agente="SOR2-Nmap-metodos" archivo="/usr/share/nginx/html/"
+s28-nginx-escritura-1  | 2026-11-27T03:04:42.684248872Z 192.168.117.1 "CSZZ / HTTP/1.1" 405 157 host="127.0.0.1:18128" agente="SOR2-Nmap-metodos" archivo="/usr/share/nginx/html/"
+s28-nginx-escritura-1  | 2026-11-27T03:04:42.684877126Z 192.168.117.1 "POST / HTTP/1.1" 405 157 host="127.0.0.1:18128" agente="SOR2-Nmap-metodos" archivo="/usr/share/nginx/html/index.html"
+s28-nginx-escritura-1  | 2026-11-27T03:04:43.119204943Z 192.168.117.1 "PUT /sor2-centinela-S28.txt HTTP/1.1" 201 0 host="127.0.0.1:18128" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-centinela-S28.txt"
+s28-nginx-escritura-1  | 2026-11-27T03:04:43.129190253Z 192.168.117.1 "GET /sor2-centinela-S28.txt HTTP/1.1" 200 70 host="127.0.0.1:18128" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-centinela-S28.txt"
+s28-nginx-escritura-1  | 2026-11-27T03:04:43.234751387Z 192.168.117.1 "DELETE /sor2-centinela-S28.txt HTTP/1.1" 204 0 host="127.0.0.1:18128" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-centinela-S28.txt"
+s28-nginx-escritura-1  | 2026-11-27T03:04:43.244570487Z 192.168.117.1 "GET /sor2-centinela-S28.txt HTTP/1.1" 404 153 host="127.0.0.1:18128" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-centinela-S28.txt"
+s28-nginx-escritura-1  | 2026-11-27T03:04:43.245051740Z 2026/11/27 03:04:43 [error] 8#8: *19 open() "/usr/share/nginx/html/sor2-centinela-S28.txt" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /sor2-centinela-S28.txt HTTP/1.1", host: "127.0.0.1:18128"
+s28-nginx-escritura-1  | 2026-11-27T03:04:43.255131259Z 192.168.117.1 "PROPFIND / HTTP/1.1" 405 157 host="127.0.0.1:18128" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/"
+s28-nginx-escritura-1  | 2026-11-27T03:04:43.264944818Z 192.168.117.1 "PUT /sor2-mover-S28.txt HTTP/1.1" 201 0 host="127.0.0.1:18128" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-mover-S28.txt"
+s28-nginx-escritura-1  | 2026-11-27T03:04:43.273899747Z 192.168.117.1 "MOVE /sor2-mover-S28.txt HTTP/1.1" 405 157 host="127.0.0.1:18128" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-mover-S28.txt"
+s28-nginx-escritura-1  | 2026-11-27T03:04:43.282879676Z 2026/11/27 03:04:43 [error] 8#8: *23 open() "/usr/share/nginx/html/sor2-movido-S28.txt" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "GET /sor2-movido-S28.txt HTTP/1.1", host: "127.0.0.1:18128"
+s28-nginx-escritura-1  | 2026-11-27T03:04:43.282899509Z 192.168.117.1 "GET /sor2-movido-S28.txt HTTP/1.1" 404 153 host="127.0.0.1:18128" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-movido-S28.txt"
+s28-nginx-escritura-1  | 2026-11-27T03:04:43.292289441Z 192.168.117.1 "DELETE /sor2-mover-S28.txt HTTP/1.1" 204 0 host="127.0.0.1:18128" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-mover-S28.txt"
+s28-nginx-escritura-1  | 2026-11-27T03:04:43.300885326Z 192.168.117.1 "DELETE /sor2-movido-S28.txt HTTP/1.1" 404 153 host="127.0.0.1:18128" agente="SOR2-Control-metodos" archivo="/usr/share/nginx/html/sor2-movido-S28.txt"
+s28-nginx-escritura-1  | 2026-11-27T03:04:43.300906117Z 2026/11/27 03:04:43 [error] 8#8: *25 lstat() "/usr/share/nginx/html/sor2-movido-S28.txt" failed (2: No such file or directory), client: 192.168.117.1, server: _, request: "DELETE /sor2-movido-S28.txt HTTP/1.1", host: "127.0.0.1:18128"

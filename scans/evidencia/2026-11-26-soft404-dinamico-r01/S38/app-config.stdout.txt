@@ -1,0 +1,3 @@
+SOR2_MODO=catchall
+SOR2_RAIZ=/srv/sitio (por omisión)
+3f92dfae0b50b1682df549c1d602926777be250fdc42faa97c4388ace94c7696  /opt/sor2/app.py

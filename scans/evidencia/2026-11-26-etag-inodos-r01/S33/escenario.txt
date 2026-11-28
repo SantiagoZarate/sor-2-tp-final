@@ -1,0 +1,5 @@
+servicio=s33-apache-predeterminado
+alcance=http://127.0.0.1:18133/
+archivo_servido=/usr/local/apache2/htdocs/index.html
+plugins_nikto=headers;report_json
+regla_nikto=999984

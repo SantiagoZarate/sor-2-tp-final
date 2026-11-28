@@ -1,0 +1,19 @@
+[
+   {
+      "end_time" : "2026-11-26 21:14:08 -0500",
+      "host" : "127.0.0.1:18104",
+      "ip" : "127.0.0.1",
+      "port" : 18104,
+      "server_banner" : null,
+      "start_time" : "2026-11-26 21:14:08 -0500",
+      "vulnerabilities" : [
+         {
+            "id" : "FAIL",
+            "method" : "GET",
+            "msg" : "Unable to connect to 127.0.0.1:18104.",
+            "references" : "",
+            "url" : "/"
+         }
+      ]
+   }
+]

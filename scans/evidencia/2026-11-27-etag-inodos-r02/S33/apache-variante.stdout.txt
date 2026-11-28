@@ -1,0 +1,4 @@
+# S33: valor predeterminado de Apache 2.4 (sin inodo), escrito de forma explícita.
+<Directory "/usr/local/apache2/htdocs">
+    FileETag MTime Size
+</Directory>

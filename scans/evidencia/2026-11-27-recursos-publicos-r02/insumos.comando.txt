@@ -1,0 +1,3 @@
+utc=2026-11-27T02:15:08Z
+cwd=/home/santiago/sor2-recursos.l2GUwGMm
+comando: sha256sum /home/santiago/.local/share/nikto-2.6.1/program/nikto.pl /home/santiago/.local/share/nikto-2.6.1/program/databases/db_tests /tmp/tmp.qZWitXMKK4/db/db_404_strings /tmp/tmp.qZWitXMKK4/db/db_headers_suggested /tmp/tmp.qZWitXMKK4/db/db_outdated /tmp/tmp.qZWitXMKK4/db/db_tests /tmp/tmp.qZWitXMKK4/db/db_useragents /tmp/tmp.qZWitXMKK4/db/db_variables /tmp/tmp.qZWitXMKK4/plugins/LW2.pm /tmp/tmp.qZWitXMKK4/plugins/nikto_core.plugin /tmp/tmp.qZWitXMKK4/plugins/nikto_report_json.plugin /tmp/tmp.qZWitXMKK4/plugins/nikto_tests.plugin

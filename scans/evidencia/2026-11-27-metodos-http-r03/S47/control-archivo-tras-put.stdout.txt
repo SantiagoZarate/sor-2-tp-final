@@ -1,0 +1,1 @@
+AUSENTE /usr/local/apache2/htdocs/sor2-centinela-S47.txt

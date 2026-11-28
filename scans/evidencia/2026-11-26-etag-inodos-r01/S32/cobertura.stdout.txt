@@ -1,0 +1,5 @@
+s32-apache-inodo-1  | 2026-11-27T03:01:42.557255956Z 192.168.147.1 "GET / HTTP/1.1" 200 250 host="127.0.0.1" agente="SOR2-Nikto-etag" archivo="/usr/local/apache2/htdocs/index.html" etag=\"19c-fa-661394358222c\"
+s32-apache-inodo-1  | 2026-11-27T03:01:42.559581179Z 192.168.147.1 "GET / HTTP/1.1" 200 250 host="127.0.0.1" agente="SOR2-Nikto-etag" archivo="/usr/local/apache2/htdocs/index.html" etag=\"19c-fa-661394358222c\"
+s32-apache-inodo-1  | 2026-11-27T03:01:42.562722783Z 192.168.147.1 "GET / HTTP/1.0" 200 250 host="-" agente="SOR2-Nikto-etag" archivo="/usr/local/apache2/htdocs/index.html" etag=\"19c-fa-661394358222c\"
+s32-apache-inodo-1  | 2026-11-27T03:01:42.572850057Z 192.168.147.1 "GET / HTTP/1.1" 200 250 host="127.0.0.1" agente="SOR2-Nikto-etag" archivo="/usr/local/apache2/htdocs/index.html" etag=\"19c-fa-661394358222c\"
+peticiones_nikto_con_etag=4

@@ -1,0 +1,20 @@
+- Nikto v2.6.1
+---------------------------------------------------------------------------
++ Target IP:          127.0.0.1
++ Target Hostname:    127.0.0.1
++ Target Port:        18130
++ Platform:           Linux/Unix
++ Start Time:         2026-11-27 00:05:01 (GMT-3)
+---------------------------------------------------------------------------
++ Server: Apache/2.4.71 (Unix)
++ [999990] OPTIONS: Allowed HTTP Methods: OPTIONS, GET, HEAD, POST, DELETE, TRACE, PROPFIND, PROPPATCH, COPY, MOVE, LOCK, UNLOCK .
++ [400000] HTTP method ('Allow' Header): 'DELETE' may allow clients to remove files on the web server.
++ [400002] HTTP method ('Allow' Header): 'MOVE' may allow clients to change file locations on the web server.
++ [999977] OPTIONS: WebDAV enabled (COPY LOCK PROPFIND PROPPATCH UNLOCK listed as allowed).
++ [000434] /: HTTP TRACE method is active and replies which suggests the host is vulnerable to XST. See: https://owasp.org/www-community/attacks/Cross_Site_Tracing
++ [999995] /nikto-test-fO58ADcK.html: HTTP method 'PUT' allows clients to save files on the web server. See: https://portswigger.net/kb/issues/00100900_http-put-method-is-enabled
++ [999994] /nikto-test-fO58ADcK.html: HTTP method 'DELETE' allows clients to delete files on the web server. See: https://cwe.mitre.org/data/definitions/650.html
++ 16 requests: 0 errors and 7 items reported on the remote host
++ End Time:           2026-11-27 00:05:06 (GMT-3) (5 seconds)
+---------------------------------------------------------------------------
++ 1 host(s) tested

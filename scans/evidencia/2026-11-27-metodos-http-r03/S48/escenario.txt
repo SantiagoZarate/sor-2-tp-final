@@ -1,0 +1,6 @@
+servicio=s48-nginx-acceso-denegado
+grupo=nginx-limit
+variante=acceso-denegado
+alcance=http://127.0.0.1:18148/
+plugins_nikto=httpoptions;put_del_test;report_json
+nmap=http-methods sobre 127.0.0.1:18148

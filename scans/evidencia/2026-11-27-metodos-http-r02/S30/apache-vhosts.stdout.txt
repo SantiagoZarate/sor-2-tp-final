@@ -1,0 +1,10 @@
+VirtualHost configuration:
+ServerRoot: "/usr/local/apache2"
+Main DocumentRoot: "/usr/local/apache2/htdocs"
+Main ErrorLog: "/proc/self/fd/2"
+Mutex default: dir="/usr/local/apache2/logs/" mechanism=default 
+PidFile: "/usr/local/apache2/logs/httpd.pid"
+Define: DUMP_VHOSTS
+Define: DUMP_RUN_CFG
+User: name="www-data" id=33
+Group: name="www-data" id=33

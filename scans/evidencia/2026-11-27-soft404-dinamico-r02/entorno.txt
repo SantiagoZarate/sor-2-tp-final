@@ -1,0 +1,5 @@
+sistema=Linux 6.12.113+deb13-arm64 aarch64
+bash=5.2.37(1)-release
+limite=timeout (/usr/bin/timeout)
+sha256=sha256sum
+stat=stat -c (GNU)

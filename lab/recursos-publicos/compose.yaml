@@ -1,0 +1,126 @@
+name: sor2-recursos-publicos
+
+x-nginx: &nginx
+  image: nginx:1.30.7-alpine
+  read_only: true
+  tmpfs:
+    - /var/cache/nginx
+    - /var/run
+
+x-apache: &apache
+  image: httpd:2.4.71-alpine
+  command:
+    - httpd-foreground
+    - -c
+    - Include conf/extra/sor2-registro.conf
+    - -c
+    - Include conf/extra/sor2-recurso.conf
+
+x-montajes:
+  nginx-config: &nginx-config
+    type: bind
+    source: ./nginx/default.conf
+    target: /etc/nginx/conf.d/default.conf
+    read_only: true
+    bind:
+      create_host_path: false
+  nginx-portada: &nginx-portada
+    type: bind
+    source: ./nginx/index.html
+    target: /usr/share/nginx/html/index.html
+    read_only: true
+    bind:
+      create_host_path: false
+  nginx-variante: &nginx-variante
+    type: bind
+    target: /etc/nginx/sor2-recurso.conf
+    read_only: true
+    bind:
+      create_host_path: false
+  apache-registro: &apache-registro
+    type: bind
+    source: ./apache/registro.conf
+    target: /usr/local/apache2/conf/extra/sor2-registro.conf
+    read_only: true
+    bind:
+      create_host_path: false
+  apache-portada: &apache-portada
+    type: bind
+    source: ./apache/index.html
+    target: /usr/local/apache2/htdocs/index.html
+    read_only: true
+    bind:
+      create_host_path: false
+  apache-variante: &apache-variante
+    type: bind
+    target: /usr/local/apache2/conf/extra/sor2-recurso.conf
+    read_only: true
+    bind:
+      create_host_path: false
+
+services:
+  s20-nginx-readme:
+    <<: *nginx
+    ports: ["127.0.0.1:18100:80"]
+    volumes:
+      - *nginx-config
+      - *nginx-portada
+      - <<: *nginx-variante
+        source: ./nginx/fallback.conf
+      - type: bind
+        source: ./nginx/README.md
+        target: /usr/share/nginx/html/README.md
+        read_only: true
+        bind:
+          create_host_path: false
+
+  s21-nginx-fallback:
+    <<: *nginx
+    ports: ["127.0.0.1:18101:80"]
+    volumes:
+      - *nginx-config
+      - *nginx-portada
+      - <<: *nginx-variante
+        source: ./nginx/fallback.conf
+
+  s22-nginx-404:
+    <<: *nginx
+    ports: ["127.0.0.1:18102:80"]
+    volumes:
+      - *nginx-config
+      - *nginx-portada
+      - <<: *nginx-variante
+        source: ./nginx/estricto.conf
+
+  s23-apache-readme:
+    <<: *apache
+    ports: ["127.0.0.1:18103:80"]
+    volumes:
+      - *apache-registro
+      - *apache-portada
+      - <<: *apache-variante
+        source: ./apache/fallback.conf
+      - type: bind
+        source: ./apache/README.md
+        target: /usr/local/apache2/htdocs/README.md
+        read_only: true
+        bind:
+          create_host_path: false
+
+  s24-apache-fallback:
+    <<: *apache
+    ports: ["127.0.0.1:18104:80"]
+    volumes:
+      - *apache-registro
+      - *apache-portada
+      - <<: *apache-variante
+        source: ./apache/fallback.conf
+
+  s25-apache-404:
+    <<: *apache
+    ports: ["127.0.0.1:18105:80"]
+    volumes:
+      - *apache-registro
+      - *apache-portada
+      - <<: *apache-variante
+        source: ./apache/estricto.conf

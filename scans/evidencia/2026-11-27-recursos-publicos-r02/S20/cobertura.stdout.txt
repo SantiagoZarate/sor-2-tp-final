@@ -1,0 +1,1 @@
+s20-nginx-readme-1  | 2026-11-27T02:15:09.752244922Z 172.23.0.1 "GET /README.md HTTP/1.1" 200 160 host="127.0.0.1:18100" agente="SOR2-Nikto-recursos" archivo="/usr/share/nginx/html/README.md"

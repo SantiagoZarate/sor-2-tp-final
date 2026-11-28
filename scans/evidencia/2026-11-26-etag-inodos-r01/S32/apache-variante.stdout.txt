@@ -1,0 +1,4 @@
+# S32: ETag con inodo, tamaño y fecha de modificación del archivo servido.
+<Directory "/usr/local/apache2/htdocs">
+    FileETag INode MTime Size
+</Directory>

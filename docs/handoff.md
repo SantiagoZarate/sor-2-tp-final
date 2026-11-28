@@ -1,6 +1,6 @@
 # Handoff — TP Final SOR2 A6-B
 
-> **Registro histórico.** La normalización y B0/B1 que se proponen abajo ya están implementados. Para retomar, empezá por el [plan vigente de ampliación del dataset](plan-ampliacion-dataset.md) y la [comparación reproducible](../results/comparacion-b0-b1.md).
+> **Registro histórico.** Para retomar el TP, arrancá por el [handoff de evaluación de M1](handoff-evaluacion-m1.md), que resume las corridas, el alcance actual de B0/B1 y la consulta pendiente al docente.
 
 ## Retomar en la próxima sesión
 

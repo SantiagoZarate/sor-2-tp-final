@@ -1,0 +1,16 @@
+s23-apache-readme-1  | 2026-11-27T02:15:08.764518606Z [Fri Nov 27 02:15:08.763810 2026] [mpm_event:notice] [pid 1:tid 1] AH00489: Apache/2.4.71 (Unix) configured -- resuming normal operations
+s23-apache-readme-1  | 2026-11-27T02:15:08.764528815Z [Fri Nov 27 02:15:08.764365 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'httpd -D FOREGROUND -c Include conf/extra/sor2-registro.conf -c Include conf/extra/sor2-recurso.conf'
+s23-apache-readme-1  | 2026-11-27T02:15:10.454460643Z 172.23.0.1 - - [27/Nov/2026:02:15:10 +0000] "GET /README.md HTTP/1.1" 200 155
+s23-apache-readme-1  | 2026-11-27T02:15:10.454468768Z 172.23.0.1 "GET /README.md HTTP/1.1" 200 155 host="127.0.0.1:18103" agente="SOR2-Control-recursos" archivo="/usr/local/apache2/htdocs/README.md"
+s23-apache-readme-1  | 2026-11-27T02:15:10.457707193Z 172.23.0.1 - - [27/Nov/2026:02:15:10 +0000] "GET / HTTP/1.1" 200 235
+s23-apache-readme-1  | 2026-11-27T02:15:10.457713068Z 172.23.0.1 "GET / HTTP/1.1" 200 235 host="127.0.0.1:18103" agente="SOR2-Control-recursos" archivo="/usr/local/apache2/htdocs/index.html"
+s23-apache-readme-1  | 2026-11-27T02:15:10.461077910Z 172.23.0.1 - - [27/Nov/2026:02:15:10 +0000] "GET /no-existe-sor2.md HTTP/1.1" 200 235
+s23-apache-readme-1  | 2026-11-27T02:15:10.461081827Z 172.23.0.1 "GET /no-existe-sor2.md HTTP/1.1" 200 235 host="127.0.0.1:18103" agente="SOR2-Control-recursos" archivo="/usr/local/apache2/htdocs/index.html"
+s23-apache-readme-1  | 2026-11-27T02:15:10.497909846Z 172.23.0.1 - - [27/Nov/2026:02:15:10 +0000] "GET / HTTP/1.1" 200 235
+s23-apache-readme-1  | 2026-11-27T02:15:10.497920137Z 172.23.0.1 "GET / HTTP/1.1" 200 235 host="127.0.0.1:18103" agente="SOR2-Nikto-recursos" archivo="/usr/local/apache2/htdocs/index.html"
+s23-apache-readme-1  | 2026-11-27T02:15:10.498982279Z 172.23.0.1 - - [27/Nov/2026:02:15:10 +0000] "GET / HTTP/1.1" 200 235
+s23-apache-readme-1  | 2026-11-27T02:15:10.498986237Z 172.23.0.1 "GET / HTTP/1.1" 200 235 host="127.0.0.1:18103" agente="SOR2-Nikto-recursos" archivo="/usr/local/apache2/htdocs/index.html"
+s23-apache-readme-1  | 2026-11-27T02:15:10.499605705Z 172.23.0.1 - - [27/Nov/2026:02:15:10 +0000] "GET /README.md HTTP/1.1" 200 155
+s23-apache-readme-1  | 2026-11-27T02:15:10.499608205Z 172.23.0.1 "GET /README.md HTTP/1.1" 200 155 host="127.0.0.1:18103" agente="SOR2-Nikto-recursos" archivo="/usr/local/apache2/htdocs/README.md"
+s23-apache-readme-1  | 2026-11-27T02:15:10.500273965Z 172.23.0.1 - - [27/Nov/2026:02:15:10 +0000] "GET /fmcTNV3v.md HTTP/1.1" 200 235
+s23-apache-readme-1  | 2026-11-27T02:15:10.500276632Z 172.23.0.1 "GET /fmcTNV3v.md HTTP/1.1" 200 235 host="127.0.0.1:18103" agente="SOR2-Nikto-recursos" archivo="/usr/local/apache2/htdocs/index.html"

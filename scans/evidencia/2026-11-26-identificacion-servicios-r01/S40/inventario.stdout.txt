@@ -1,0 +1,11 @@
+== procesos (pid, ejecutable, línea de comandos)
+1	/usr/local/apache2/bin/httpd	httpd -DFOREGROUND 
+63	?	httpd -DFOREGROUND 
+7	?	httpd -DFOREGROUND 
+8	?	httpd -DFOREGROUND 
+91	/bin/dash	sh -s 
+== sockets TCP en LISTEN (/proc/net/tcp y tcp6; puerto local en hex, inodo)
+/proc/net/tcp 0B00007F:8173 inodo=240774
+/proc/net/tcp 00000000:0050 inodo=239300
+== inodos de socket por proceso
+1	socket:[239300]

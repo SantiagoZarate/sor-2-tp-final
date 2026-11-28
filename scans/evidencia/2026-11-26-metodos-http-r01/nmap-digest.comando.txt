@@ -1,0 +1,3 @@
+utc=2026-11-27T03:04:20Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: docker image inspect --format \{\{.Id\}\}\ \{\{join\ .RepoDigests\ \"\ \"\}\}\ \{\{.Os\}\}/\{\{.Architecture\}\} instrumentisto/nmap@sha256:96f6ed194519b62421a1a1c57809e65a7f94d2aa1c8c25676f247e5e148c0827

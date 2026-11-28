@@ -1,0 +1,4 @@
+servicio=s46-apache-falso-nginx
+puerto_interno=80/tcp
+publicado=127.0.0.1:18146
+nmap_destino=172.23.0.2:80 (red sor2-2026-11-27-identificacion-servicios-r02_default, nmap local)

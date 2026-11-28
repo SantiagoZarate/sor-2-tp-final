@@ -1,0 +1,3 @@
+servicio=s18-python-listado
+peticion=GET http://127.0.0.1:18098/docs/
+regla_nikto=003012

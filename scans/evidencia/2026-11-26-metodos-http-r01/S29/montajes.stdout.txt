@@ -1,0 +1,2 @@
+tmpfs /var/cache/nginx tmpfs rw,nosuid,nodev,noexec,relatime,mode=755 0 0
+tmpfs /usr/share/nginx/html tmpfs rw,nosuid,nodev,noexec,relatime,mode=755,uid=101,gid=101 0 0

@@ -1,0 +1,4 @@
+herramienta=Nikto (/opt/homebrew/bin/nikto) con -config /opt/homebrew/etc/nikto.conf
+plugins=headers;report_json
+regla=999984 (nikto_headers.plugin, hook postfetch)
+alcance=http://127.0.0.1:18132-18135/ (S32-S35)

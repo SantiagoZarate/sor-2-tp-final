@@ -1,0 +1,20 @@
+s26-recurso-publico-1  | 2026-11-27T02:37:00.448411959Z /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+s26-recurso-publico-1  | 2026-11-27T02:37:00.448420250Z /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+s26-recurso-publico-1  | 2026-11-27T02:37:00.448609294Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+s26-recurso-publico-1  | 2026-11-27T02:37:00.449169591Z 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+s26-recurso-publico-1  | 2026-11-27T02:37:00.449263342Z /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+s26-recurso-publico-1  | 2026-11-27T02:37:00.449304425Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+s26-recurso-publico-1  | 2026-11-27T02:37:00.450433436Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+s26-recurso-publico-1  | 2026-11-27T02:37:00.450892315Z /docker-entrypoint.sh: Configuration complete; ready for start up
+s26-recurso-publico-1  | 2026-11-27T02:37:00.453123919Z 2026/11/27 02:37:00 [notice] 1#1: using the "epoll" event method
+s26-recurso-publico-1  | 2026-11-27T02:37:00.453128836Z 2026/11/27 02:37:00 [notice] 1#1: nginx/1.30.7
+s26-recurso-publico-1  | 2026-11-27T02:37:00.453129836Z 2026/11/27 02:37:00 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+s26-recurso-publico-1  | 2026-11-27T02:37:00.453130544Z 2026/11/27 02:37:00 [notice] 1#1: OS: Linux 6.12.113+deb13-arm64
+s26-recurso-publico-1  | 2026-11-27T02:37:00.453131169Z 2026/11/27 02:37:00 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:524288
+s26-recurso-publico-1  | 2026-11-27T02:37:00.453133711Z 2026/11/27 02:37:00 [notice] 1#1: start worker processes
+s26-recurso-publico-1  | 2026-11-27T02:37:00.453201253Z 2026/11/27 02:37:00 [notice] 1#1: start worker process 21
+s26-recurso-publico-1  | 2026-11-27T02:37:00.453350880Z 2026/11/27 02:37:00 [notice] 1#1: start worker process 22
+s26-recurso-publico-1  | 2026-11-27T02:37:00.453380088Z 2026/11/27 02:37:00 [notice] 1#1: start worker process 23
+s26-recurso-publico-1  | 2026-11-27T02:37:00.453477922Z 2026/11/27 02:37:00 [notice] 1#1: start worker process 24
+s26-recurso-publico-1  | 2026-11-27T02:37:01.163135811Z 172.23.0.1 "GET /README.md HTTP/1.1" 200 180 host="127.0.0.1:18106" agente="SOR2-Control-anonimo"
+s26-recurso-publico-1  | 2026-11-27T02:37:01.208277816Z 172.23.0.1 "GET /README.md HTTP/1.1" 200 180 host="127.0.0.1:18106" agente="Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"

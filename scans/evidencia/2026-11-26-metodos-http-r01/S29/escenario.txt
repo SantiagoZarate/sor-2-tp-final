@@ -1,0 +1,6 @@
+servicio=s29-nginx-solo-anuncio
+grupo=nginx
+variante=solo-anuncio
+alcance=http://127.0.0.1:18129/
+plugins_nikto=httpoptions;put_del_test;report_json
+nmap=http-methods sobre 127.0.0.1:18129

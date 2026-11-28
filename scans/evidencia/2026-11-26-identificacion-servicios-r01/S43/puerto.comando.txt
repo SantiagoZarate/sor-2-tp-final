@@ -1,0 +1,3 @@
+utc=2026-11-27T03:03:30Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: docker compose -p sor2-2026-11-26-identificacion-servicios-r01 -f lab/identificacion-servicios/compose.yaml port s43-mudo-en-3306 3306

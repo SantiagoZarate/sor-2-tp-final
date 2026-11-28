@@ -1,0 +1,1 @@
+s22-nginx-404-1  | 2026-11-27T02:15:10.216419898Z 172.23.0.1 "GET /README.md HTTP/1.1" 404 153 host="127.0.0.1:18102" agente="SOR2-Nikto-recursos" archivo="/usr/share/nginx/html/README.md"

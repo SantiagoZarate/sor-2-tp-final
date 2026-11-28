@@ -1,0 +1,12 @@
+c4890f5334b29023a9e173f49c512c8f878d41a6cb9f16425af01c58965aa43c  /opt/homebrew/bin/nikto
+4133e5fbe2e6473514589db5f6f37fa1179fd238131f7da17ed967855a0898e6  /opt/homebrew/etc/nikto.conf
+d0d6d598f888a13f3cb80aa767c57a2982e40eab544f85aa5e76424dbe6dc9f7  /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_headers.plugin
+f55da52c2f0c6a16aeaaf9bd13ba0e58ad85628976cf0df61692ec70eb02784f  /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_core.plugin
+6f978efed2ac39ffc75c2fb07148928fd1050cd8d0ce12d4fac36e12c418417e  /opt/homebrew/Cellar/nikto/2.6.1_1/share/nikto/plugins/nikto_report_json.plugin
+417eebf9186f22fbe616a815d8e912d8b772c27586cf5eb11b7bf8a76e90bc7b  lab/etag-inodos/compose.yaml
+88599380ca80ee953483e18c82cffdec7311c41fd003a4c744d34bd142761bc4  lab/etag-inodos/apache/etag-inodo.conf
+4ce2e05cd3f6274016784ae909ce6fef944f0c278c4f029cdfcf9cd24792f780  lab/etag-inodos/apache/etag-predeterminado.conf
+7d41111848f2267f1e5bca282a198fd48db37a836d3248126d7d2bc81133cb62  lab/etag-inodos/apache/index.html
+e0c9ccd85837ce2321fd29f71b800858aa3b8b4fe6559b2ea1b9b36d05c2faa4  lab/etag-inodos/apache/registro.conf
+79ccb428dd7f9b3c285ae8d7bfd1b01f4b83119369e65cdbe67e14d404da0b08  lab/etag-inodos/app/index.html
+d753cb37ac66740fe4751c432e1423c358fe5489a5aba7f9e122d0276d3f4cc2  lab/etag-inodos/app/servidor.py

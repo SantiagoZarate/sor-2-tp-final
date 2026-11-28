@@ -1,0 +1,3 @@
+utc=2026-11-27T03:04:21Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: con_limite 90 /opt/homebrew/bin/nikto -config /var/folders/d5/1xk84xdd5ys7_30gx594trz40000gn/T/tmp.yycGnnZrYi/nikto.conf -host http://127.0.0.1:18128/ -nocheck -nointeractive -nolookup -nossl -Plugins httpoptions\;put_del_test\;report_json -useragent SOR2-Nikto-metodos -timeout 5 -Format json -output /Users/santiago/dev/tp-final-sor2/scans/evidencia/2026-11-26-metodos-http-r01/S28/nikto.json

@@ -1,0 +1,3 @@
+servicio=s23-apache-readme
+peticion=GET http://127.0.0.1:18103/README.md
+regla_nikto=007302

@@ -1,0 +1,1 @@
+Linux debian 6.12.113+deb13-arm64 #1 SMP Debian 6.12.113-1 (2026-10-15) aarch64 GNU/Linux

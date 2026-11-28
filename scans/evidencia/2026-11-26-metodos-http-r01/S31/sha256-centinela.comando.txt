@@ -1,0 +1,3 @@
+utc=2026-11-27T03:05:31Z
+cwd=/Users/santiago/dev/tp-final-sor2
+comando: shasum -a 256 /Users/santiago/dev/tp-final-sor2/scans/evidencia/2026-11-26-metodos-http-r01/S31/centinela.txt

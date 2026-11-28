@@ -1,0 +1,3 @@
+utc=2026-11-27T02:37:01Z
+cwd=/home/santiago/sor2-acceso.JbQF5CbF
+comando: docker compose -p sor2-2026-11-27-acceso-recursos-r01 -f lab/acceso-recursos/compose.yaml exec -T s26-recurso-publico sha256sum /srv/recursos/README.md

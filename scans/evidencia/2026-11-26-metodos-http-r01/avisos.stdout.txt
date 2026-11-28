@@ -1,0 +1,12 @@
+escenario	id	method	url	msg
+S28	999990	OPTIONS	/	OPTIONS: Allowed HTTP Methods: GET, HEAD, OPTIONS, PUT, DELETE .
+S28	400001	GET	/	HTTP method ('Allow' Header): 'PUT' method could allow clients to save files on the web server.
+S28	400000	GET	/	HTTP method ('Allow' Header): 'DELETE' may allow clients to remove files on the web server.
+S28	999995	PUT	/nikto-test-ftEm3XNZ.html	HTTP method 'PUT' allows clients to save files on the web server.
+S28	999994	DELETE	/nikto-test-ftEm3XNZ.html	HTTP method 'DELETE' allows clients to delete files on the web server.
+S29	999990	OPTIONS	/	OPTIONS: Allowed HTTP Methods: GET, HEAD, OPTIONS, PUT, DELETE .
+S29	400001	GET	/	HTTP method ('Allow' Header): 'PUT' method could allow clients to save files on the web server.
+S29	400000	GET	/	HTTP method ('Allow' Header): 'DELETE' may allow clients to remove files on the web server.
+S30	999990	OPTIONS	/	OPTIONS: Allowed HTTP Methods: OPTIONS, GET, HEAD, POST, DELETE, TRACE, PROPFIND, PROPPATCH, COPY, MOVE, LOCK, UNLOCK .
+S30	400000	GET	/	HTTP method ('Allow' Header): 'DELETE' may allow clients to remove files on the web server.
+S30	400002	GET	/	HTTP method ('Allow' Header): 'MOVE' may allow clients to change file locations on the web server.

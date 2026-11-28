@@ -1,0 +1,9 @@
+EXECDIR=/home/santiago/.local/share/nikto-2.6.1/program
+PLUGINDIR=/home/santiago/.local/share/nikto-2.6.1/program/plugins
+DBDIR=/home/santiago/.local/share/nikto-2.6.1/program/databases
+TEMPLATEDIR=/home/santiago/.local/share/nikto-2.6.1/program/templates
+DEFAULTHTTPVER=1.1
+CHECKMETHODS=GET
+UPDATES=no
+FAILURES=20
+@@DEFAULT=tests;report_json

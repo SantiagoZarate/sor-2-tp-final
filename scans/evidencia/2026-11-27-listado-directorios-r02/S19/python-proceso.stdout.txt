@@ -1,0 +1,1 @@
+[b'python', b'-B', b'-m', b'http.server', b'8080', b'--directory', b'/srv/sitio']
