@@ -134,7 +134,7 @@ En S47, M1 da una probabilidad que parece segura sobre un caso sin verdad conoci
 
 ## Siguiente paso
 
-- **Informe (`informe/`):** el usuario agregó la plantilla [`TPFinal_SOR2_S2_Plantilla.docx.pdf`](TPFinal_SOR2_S2_Plantilla.docx.pdf), que todavía no está en git. Las bases son [`actividad-7-comparacion.md`](actividad-7-comparacion.md), [`actividad-8-escenarios-reservados.md`](actividad-8-escenarios-reservados.md), los documentos de escenarios y [`results/graficos.md`](../results/graficos.md).
+- **Informe (`informe/`):** ver [`handoff-informe.md`](handoff-informe.md), que tiene los requisitos de la plantilla, las decisiones pendientes y de dónde sale cada sección. El usuario agregó la plantilla [`TPFinal_SOR2_S2_Plantilla.docx.pdf`](TPFinal_SOR2_S2_Plantilla.docx.pdf), que todavía no está en git. Las bases son [`actividad-7-comparacion.md`](actividad-7-comparacion.md), [`actividad-8-escenarios-reservados.md`](actividad-8-escenarios-reservados.md), los documentos de escenarios y [`results/graficos.md`](../results/graficos.md).
 - **README.md:** está desactualizado (todavía dice que faltan avisos refutados). Tiene que cubrir instalación, ejecución y reproducción, y puede partir de la sección [Reproducir](#reproducir).
 - **Revisión pendiente del usuario:** las acciones recomendadas de `reports/generar.py` (`ACCIONES`, `ACCIONES_T1`) las escribió el asistente y el usuario todavía no las revisó.
 - **Opcionales:**
