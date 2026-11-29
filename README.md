@@ -10,7 +10,7 @@ Construir un laboratorio controlado, recopilar y normalizar hallazgos de Nmap y 
 - **B1:** verificarlo con reglas técnicas explícitas sobre evidencia externa;
 - **M1:** un clasificador supervisado (regresión logística).
 
-Las etiquetas de referencia son **SUSTENTADO**, **DESCARTADO** e **INDETERMINADO**. Se asignan con controles internos que el escáner no ve (configuración efectiva, `stat`, `/proc`, árbol de archivos, registros), según la [regla de adjudicación](verification/reglas-adjudicacion.md). El objetivo no es predecir la criticidad CVSS.
+Las etiquetas de referencia son **SUSTENTADO**, **DESCARTADO** e **INDETERMINADO**. Se asignan con controles internos que el escáner no ve (configuración efectiva, `stat`, `/proc`, árbol de archivos, registros), según la [regla de adjudicación](verification/reglas-adjudicacion.md). El objetivo no es predecir la criticidad CVSS: los CVE que citan los hallazgos se vinculan con su CVSS solo para revisar si aplican ([`results/aplicabilidad-cve.md`](results/aplicabilidad-cve.md)).
 
 ## Estado
 
@@ -46,6 +46,7 @@ git log --oneline 5b940fa..HEAD -- ml/modelo-m1.json   # sin salida: no cambió
 | [`results/comparacion-familias.md`](results/comparacion-familias.md) | B0 frente a B1 por unidad, familia y corrida, más los escenarios reservados. |
 | [`results/comparacion-m1.md`](results/comparacion-m1.md) | Diseño, métricas, coeficientes y errores de M1. |
 | [`results/omisiones.md`](results/omisiones.md) | Detección frente a las condiciones sembradas en el laboratorio. |
+| [`results/aplicabilidad-cve.md`](results/aplicabilidad-cve.md) | CVE asociados a los hallazgos, su CVSS (NVD) y si aplican. |
 | [`results/graficos.md`](results/graficos.md) | Los cinco gráficos de la comparación. |
 | [`reports/`](reports/) | Reportes técnicos de S47 y S48, tal como los recibiría un analista. |
 | [`docs/`](docs/) | Diseño de cada familia de escenarios, actividades y [notas de laboratorio](docs/apuntes/00-index.md). |
@@ -57,9 +58,9 @@ git log --oneline 5b940fa..HEAD -- ml/modelo-m1.json   # sin salida: no cambió
 | `lab/` | Un proyecto de Docker Compose por tanda de escenarios, con su configuración versionada. |
 | `scans/` | Scripts de adquisición (`adquirir-*.sh`) y evidencia de cada corrida (`scans/evidencia/`). |
 | `parser/` | Normalización de los reportes nativos de Nmap (XML) y Nikto (JSON); ver su [esquema](parser/README.md). |
-| `verification/` | Regla de adjudicación, familias (referencia y B1), comparadores, omisiones y tests. |
+| `verification/` | Regla de adjudicación, familias (referencia y B1), comparadores, omisiones, aplicabilidad de CVE y tests. |
 | `ml/` | Rasgos, dataset, entrenamiento y validación de M1, modelo congelado y gráficos. |
-| `data/` | Referencias por corrida, dataset de M1 e inventario de condiciones sembradas. |
+| `data/` | Referencias por corrida, dataset de M1, inventario de condiciones sembradas, aplicabilidad de CVE y respuestas del NVD (`data/nvd/`). |
 | `results/` | Comparaciones generadas y gráficos SVG. |
 | `reports/` | Generador del reporte técnico por escenario y los reportes de S47 y S48. |
 | `docs/` | Consignas, diseño de escenarios, decisiones y notas. |
@@ -111,6 +112,7 @@ python3 -B -m parser.normalizar | wc -l                      # 3870 observacione
 python3 -B -m verification.comparar_familias > results/comparacion-familias.md
 python3 -B -m verification.comparar > results/comparacion-b0-b1.md
 python3 -B -m verification.omisiones > results/omisiones.md
+python3 -B -m verification.aplicabilidad_cve > results/aplicabilidad-cve.md
 ```
 
 M1, los reportes y los gráficos:
