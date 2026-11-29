@@ -1,0 +1,1 @@
+- Warning: @@DEFAULT is not defined in Nikto configuration, setting to "@@ALL"

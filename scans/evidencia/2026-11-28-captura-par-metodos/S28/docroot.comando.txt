@@ -1,0 +1,3 @@
+utc=2026-11-29T01:57:15Z
+cwd=/home/santiago/sor2-r03.uqdjmt09
+comando: docker compose -p sor2-captura-20261129015704 -f /home/santiago/sor2-r03.uqdjmt09/lab/metodos-http/compose.yaml exec -T s28-nginx-escritura ls -la /usr/share/nginx/html

@@ -1,0 +1,5 @@
+total 12
+drwxr-xr-x    2 nginx    nginx           80 Nov 29 01:57 .
+drwxr-xr-x    3 root     root          4096 Nov 18 16:34 ..
+-rw-r--r--    1 nginx    nginx           23 Nov 29 01:57 captura-S28.txt
+-rw-r--r--    1 nginx    nginx          171 Nov 29 01:57 index.html

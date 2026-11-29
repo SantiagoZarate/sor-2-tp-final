@@ -1,0 +1,11 @@
+EXECDIR=/home/santiago/.local/share/nikto-2.6.1/program
+PLUGINDIR=/home/santiago/.local/share/nikto-2.6.1/program/plugins
+DBDIR=/home/santiago/.local/share/nikto-2.6.1/program/databases
+TEMPLATEDIR=/home/santiago/.local/share/nikto-2.6.1/program/templates
+DOCDIR=/home/santiago/.local/share/nikto-2.6.1/documentation
+NIKTODTD=templates/nikto.dtd
+DEFAULTHTTPVER=1.1
+UPDATES=no
+CHECKMETHODS=GET
+FAILURES=20
+LW_SSL_ENGINE=auto
