@@ -1,1 +1,151 @@
-<mxfile host="app.diagrams.net"><diagram id="arq" name="Arquitectura"><mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="titulo" value="Verificación de hallazgos de Nmap y Nikto — arquitectura del sistema" style="text;html=1;fontSize=16;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="20" y="10" width="1580" height="30" as="geometry"/></mxCell><mxCell id="zonaA" value="Entorno de adquisición — VM Debian 13 arm64 (Docker, Compose)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;arcSize=3;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="20" y="60" width="420" height="620" as="geometry"/></mxCell><mxCell id="lab" value="Laboratorio Docker Compose&lt;br&gt;Escenarios S01–S48 en pares (Nginx, Apache, Python, MariaDB)&lt;br&gt;Puertos publicados solo en 127.0.0.1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="50" y="110" width="360" height="90" as="geometry"/></mxCell><mxCell id="scripts" value="scans/adquirir-*.sh&lt;br&gt;una corrida por directorio nuevo (r01, r02, r03)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="50" y="240" width="360" height="50" as="geometry"/></mxCell><mxCell id="nmap" value="Nmap&lt;br&gt;-sV, http-methods&lt;br&gt;salida XML" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="35" y="340" width="120" height="80" as="geometry"/></mxCell><mxCell id="nikto" value="Nikto 2.6.1&lt;br&gt;salida JSON" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="165" y="340" width="120" height="80" as="geometry"/></mxCell><mxCell id="curl" value="Controles externos&lt;br&gt;curl, OpenSSL,&lt;br&gt;sondas TCP" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="295" y="340" width="130" height="80" as="geometry"/></mxCell><mxCell id="internos" value="Controles internos (docker exec)&lt;br&gt;nginx -T / httpd -M, stat, /proc,&lt;br&gt;árbol del docroot, registros de acceso" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="50" y="470" width="360" height="80" as="geometry"/></mxCell><mxCell id="nota_mac" value="Las corridas r01 de S28–S44 se hicieron además en el host macOS (OrbStack); su réplica r02 en la VM reprodujo los mismos avisos." style="shape=note;whiteSpace=wrap;html=1;size=12;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="50" y="580" width="360" height="70" as="geometry"/></mxCell><mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="scripts" target="nmap"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="scripts" target="nikto"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="scripts" target="curl"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e4" value="levanta y escanea" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1" source="lab" target="scripts"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="evid" value="scans/evidencia/&amp;lt;corrida&amp;gt;/&amp;lt;Sxx&amp;gt;/&lt;br&gt;comando · stdout · stderr · código de retorno&lt;br&gt;&lt;br&gt;reportes nativos · evidencia externa · evidencia interna" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="480" y="290" width="240" height="150" as="geometry"/></mxCell><mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;" edge="1" parent="1" source="nmap" target="evid"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;" edge="1" parent="1" source="nikto" target="evid"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="curl" target="evid"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="internos" target="evid"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="zonaB" value="Normalización" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;arcSize=3;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="750" y="60" width="240" height="620" as="geometry"/></mxCell><mxCell id="parser" value="parser/normalizar.py&lt;br&gt;reportes.csv → JSON Lines&lt;br&gt;3870 observaciones" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="770" y="110" width="200" height="90" as="geometry"/></mxCell><mxCell id="familias" value="verification/familias/*.py&lt;br&gt;afirmaciones():&lt;br&gt;tipo T1/T2, unidad&lt;br&gt;mecanismo × escenario,&lt;br&gt;grupo, ligada" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="770" y="250" width="200" height="110" as="geometry"/></mxCell><mxCell id="e9" value="reportes nativos" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="evid" target="parser"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="parser" target="familias"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="ref" value="Referencia — adjudicar()&lt;br&gt;reglas de adjudicación R1–R8&lt;br&gt;evidencia interna + externa" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="1030" y="100" width="250" height="90" as="geometry"/></mxCell><mxCell id="refcsv" value="data/&amp;lt;corrida&amp;gt;-referencias.csv&lt;br&gt;SUSTENTADO · DESCARTADO ·&lt;br&gt;INDETERMINADO" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="1330" y="95" width="260" height="100" as="geometry"/></mxCell><mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="familias" target="ref"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ref" target="refcsv"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e13" value="evidencia interna&lt;br&gt;(solo la referencia)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0;entryY=0.25;strokeColor=#d79b00;" edge="1" parent="1" source="evid" target="ref"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="barrera" value="Barrera de fuga (R8): los decisores nunca leen evidencia interna — lo auditan los tests" style="text;html=1;fontSize=11;fontStyle=2;fontColor=#b85450;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1010" y="218" width="590" height="30" as="geometry"/></mxCell><mxCell id="linea" style="endArrow=none;html=1;dashed=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1010" y="250" as="sourcePoint"/><mxPoint x="1600" y="250" as="targetPoint"/></mxGeometry></mxCell><mxCell id="zonaC" value="Decisores (solo evidencia externa)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;arcSize=3;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="1010" y="270" width="320" height="410" as="geometry"/></mxCell><mxCell id="b0" value="B0 — acepta todo aviso&lt;br&gt;→ CONFIRMAR" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="1030" y="310" width="280" height="50" as="geometry"/></mxCell><mxCell id="b1" value="B1 — b1(): reglas técnicas explícitas&lt;br&gt;→ CONFIRMAR / REFUTAR / REVISAR" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="1030" y="380" width="280" height="60" as="geometry"/></mxCell><mxCell id="m1" value="M1 — ml/rasgos.py (30 rasgos externos)&lt;br&gt;regresión logística (C=1, balanced)&lt;br&gt;P(SUSTENTADO) ≥ 0,5 → CONFIRMAR / REFUTAR" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="1030" y="470" width="280" height="80" as="geometry"/></mxCell><mxCell id="json" value="ml/modelo-m1.json&lt;br&gt;congelado antes de adquirir r03" style="shape=note;whiteSpace=wrap;html=1;size=12;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="1030" y="600" width="280" height="50" as="geometry"/></mxCell><mxCell id="e14" value="decisión de B1 como rasgo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b1" target="m1"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1" source="m1" target="json"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e16" value="afirmaciones" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;entryX=0;entryY=0.35;" edge="1" parent="1" source="familias" target="zonaC"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e17" value="evidencia externa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.7;entryX=0;entryY=0.75;strokeColor=#9673a6;" edge="1" parent="1" source="evid" target="zonaC"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="comp" value="Comparación&lt;br&gt;verification/comparar_familias.py&lt;br&gt;ml/m1.py&lt;br&gt;métricas por unidad, matriz de errores,&lt;br&gt;validación dejando un grupo afuera" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="1370" y="310" width="230" height="120" as="geometry"/></mxCell><mxCell id="omis" value="verification/omisiones.py&lt;br&gt;condiciones sembradas vs. avisos" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="1370" y="460" width="230" height="70" as="geometry"/></mxCell><mxCell id="salidas" value="Salidas&lt;br&gt;results/*.md · gráficos SVG&lt;br&gt;reports/ (reporte por escenario)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="1370" y="570" width="230" height="90" as="geometry"/></mxCell><mxCell id="e18" value="etiqueta real" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="refcsv" target="comp"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e19" value="decisiones" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.15;entryX=0;entryY=0.5;" edge="1" parent="1" source="zonaC" target="comp"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.9;exitY=1;entryX=0.9;entryY=0;" edge="1" parent="1" source="comp" target="salidas"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="omis" target="salidas"><mxGeometry relative="1" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>
+<mxfile host="app.diagrams.net">
+  <diagram id="arq" name="Arquitectura">
+    <mxGraphModel dx="1797" dy="1607" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="titulo" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;verticalAlign=middle;" value="Verificación de hallazgos de Nmap y Nikto — arquitectura del sistema" vertex="1">
+          <mxGeometry height="30" width="1580" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="zonaA" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;arcSize=3;strokeColor=#6c8ebf;" value="Entorno de adquisición — VM Debian 13 arm64 (Docker, Compose)" vertex="1">
+          <mxGeometry height="705" width="420" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lab" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Laboratorio Docker Compose&lt;br&gt;Escenarios S01–S48 en pares (Nginx, Apache, Python, MariaDB)&lt;br&gt;Puertos publicados solo en 127.0.0.1" vertex="1">
+          <mxGeometry height="90" width="360" x="50" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="scripts" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#f5f5f5;strokeColor=#666666;" value="scans/adquirir-*.sh&lt;br&gt;una corrida por directorio nuevo (r01, r02, r03)" vertex="1">
+          <mxGeometry height="50" width="360" x="50" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="nmap" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Nmap&lt;br&gt;-sV, http-methods&lt;br&gt;salida XML" vertex="1">
+          <mxGeometry height="80" width="120" x="35" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="nikto" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Nikto 2.6.1&lt;br&gt;salida JSON" vertex="1">
+          <mxGeometry height="80" width="120" x="165" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="curl" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Controles externos&lt;br&gt;curl, OpenSSL,&lt;br&gt;sondas TCP" vertex="1">
+          <mxGeometry height="80" width="130" x="295" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="internos" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Controles internos (docker exec)&lt;br&gt;nginx -T / httpd -M, stat, /proc,&lt;br&gt;árbol del docroot, registros de acceso" vertex="1">
+          <mxGeometry height="80" width="360" x="50" y="524" as="geometry" />
+        </mxCell>
+        <mxCell id="nota_mac" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=12;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" value="Las corridas r01 de S28–S44 se hicieron además en el host macOS (OrbStack); su réplica r02 en la VM reprodujo los mismos avisos." vertex="1">
+          <mxGeometry height="70" width="360" x="50" y="654" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="scripts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" target="nmap" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="scripts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" target="nikto" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="scripts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" target="curl" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="lab" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;" target="scripts" value="levanta y escanea">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="evid" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" value="scans/evidencia/&amp;lt;corrida&amp;gt;/&amp;lt;Sxx&amp;gt;/&lt;br&gt;comando · stdout · stderr · código de retorno&lt;br&gt;&lt;br&gt;reportes nativos · evidencia externa · evidencia interna" vertex="1">
+          <mxGeometry height="150" width="240" x="480" y="396" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="nmap" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;" target="evid" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="nikto" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;" target="evid" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="curl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" target="evid" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="internos" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" target="evid" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zonaB" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;arcSize=3;strokeColor=#666666;" value="Normalización" vertex="1">
+          <mxGeometry height="620" width="240" x="750" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="parser" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#f5f5f5;strokeColor=#666666;" value="parser/normalizar.py&lt;br&gt;reportes.csv → JSON Lines&lt;br&gt;3870 observaciones" vertex="1">
+          <mxGeometry height="90" width="200" x="770" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="familias" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#f5f5f5;strokeColor=#666666;" value="verification/familias/*.py&lt;br&gt;afirmaciones():&lt;br&gt;tipo T1/T2, unidad&lt;br&gt;mecanismo × escenario,&lt;br&gt;grupo, ligada" vertex="1">
+          <mxGeometry height="110" width="200" x="770" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="evid" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" target="parser" value="reportes nativos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="parser" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" target="familias" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ref" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Referencia — adjudicar()&lt;br&gt;reglas de adjudicación R1–R8&lt;br&gt;evidencia interna + externa" vertex="1">
+          <mxGeometry height="90" width="250" x="1037" y="-61" as="geometry" />
+        </mxCell>
+        <mxCell id="refcsv" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;fillColor=#ffe6cc;strokeColor=#d79b00;" value="data/&amp;lt;corrida&amp;gt;-referencias.csv&lt;br&gt;SUSTENTADO · DESCARTADO ·&lt;br&gt;INDETERMINADO" vertex="1">
+          <mxGeometry height="100" width="260" x="1355" y="-66" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="familias" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" target="ref" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="ref" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" target="refcsv" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="evid" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0;entryY=0.25;strokeColor=#d79b00;" target="ref" value="evidencia interna&lt;br&gt;(solo la referencia)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="barrera" parent="1" style="text;html=1;fontSize=11;fontStyle=2;fontColor=#b85450;align=left;verticalAlign=middle;" value="Barrera de fuga (R8): los decisores nunca leen evidencia interna — lo auditan los tests" vertex="1">
+          <mxGeometry height="30" width="590" x="1010" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="linea" edge="1" parent="1" style="endArrow=none;html=1;dashed=1;strokeColor=#b85450;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1010" y="250" as="sourcePoint" />
+            <mxPoint x="1600" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zonaC" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;arcSize=3;strokeColor=#9673a6;" value="Decisores (solo evidencia externa)" vertex="1">
+          <mxGeometry height="410" width="320" x="1010" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="b0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#e1d5e7;strokeColor=#9673a6;" value="B0 — acepta todo aviso&lt;br&gt;→ CONFIRMAR" vertex="1">
+          <mxGeometry height="50" width="280" x="1030" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#e1d5e7;strokeColor=#9673a6;" value="B1 — b1(): reglas técnicas explícitas&lt;br&gt;→ CONFIRMAR / REFUTAR / REVISAR" vertex="1">
+          <mxGeometry height="60" width="280" x="1030" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#e1d5e7;strokeColor=#9673a6;" value="M1 — ml/rasgos.py (30 rasgos externos)&lt;br&gt;regresión logística (C=1, balanced)&lt;br&gt;P(SUSTENTADO) ≥ 0,5 → CONFIRMAR / REFUTAR" vertex="1">
+          <mxGeometry height="80" width="280" x="1030" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="json" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=12;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" value="ml/modelo-m1.json&lt;br&gt;congelado antes de adquirir r03" vertex="1">
+          <mxGeometry height="50" width="280" x="1030" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="b1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" target="m1" value="decisión de B1 como rasgo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="m1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;" target="json" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="familias" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;entryX=0;entryY=0.35;" target="zonaC" value="afirmaciones">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="evid" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.7;entryX=0;entryY=0.75;strokeColor=#9673a6;" target="zonaC" value="evidencia externa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="comp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#d5e8d4;strokeColor=#82b366;" value="Comparación&lt;br&gt;verification/comparar_familias.py&lt;br&gt;ml/m1.py&lt;br&gt;métricas por unidad, matriz de errores,&lt;br&gt;validación dejando un grupo afuera" vertex="1">
+          <mxGeometry height="120" width="230" x="1370" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="omis" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#d5e8d4;strokeColor=#82b366;" value="verification/omisiones.py&lt;br&gt;condiciones sembradas vs. avisos" vertex="1">
+          <mxGeometry height="70" width="230" x="1370" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="salidas" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;arcSize=8;fillColor=#f5f5f5;strokeColor=#666666;" value="Salidas&lt;br&gt;results/*.md · gráficos SVG&lt;br&gt;reports/ (reporte por escenario)" vertex="1">
+          <mxGeometry height="90" width="230" x="1370" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="refcsv" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" target="comp" value="etiqueta real">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="zonaC" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.15;entryX=0;entryY=0.5;" target="comp" value="decisiones">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="comp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.9;exitY=1;entryX=0.9;entryY=0;" target="salidas" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="omis" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" target="salidas" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

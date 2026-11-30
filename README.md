@@ -14,7 +14,7 @@ Las etiquetas de referencia son **SUSTENTADO**, **DESCARTADO** e **INDETERMINADO
 
 ## Estado
 
-La Fase 1 está completa, y el informe académico se entrega aparte, en Word.
+La Fase 1 está completa. El informe académico está en [`informe/`](informe/): el Word entregado (`TPFinal_SOR2_2026_2s_ZarateSantiago.docx`) y las secciones en Markdown de las que se genera.
 
 - **Laboratorio:** 48 escenarios (S01–S48) en Docker Compose. Cuatro **familias refutables** (métodos HTTP, ETag con inodo, soft-404 dinámico e identificación de servicios) tienen pares de escenarios que el escáner ve igual pero cuyo estado real difiere.
 - **Datos:** 3870 observaciones normalizadas, de las que salen 30 unidades de desarrollo (20 `SUSTENTADO` y 10 `DESCARTADO`).
@@ -42,6 +42,7 @@ git log --oneline 5b940fa..HEAD -- ml/modelo-m1.json   # sin salida: no cambió
 
 | Documento | Qué tiene |
 | --- | --- |
+| [`informe/TPFinal_SOR2_2026_2s_ZarateSantiago.docx`](informe/TPFinal_SOR2_2026_2s_ZarateSantiago.docx) | El informe final, en Word. |
 | [`verification/reglas-adjudicacion.md`](verification/reglas-adjudicacion.md) | Qué se evalúa de cada aviso (R1–R8) y los casos límite. |
 | [`results/comparacion-familias.md`](results/comparacion-familias.md) | B0 frente a B1 por unidad, familia y corrida, más los escenarios reservados. |
 | [`results/comparacion-m1.md`](results/comparacion-m1.md) | Diseño, métricas, coeficientes y errores de M1. |
@@ -64,6 +65,7 @@ git log --oneline 5b940fa..HEAD -- ml/modelo-m1.json   # sin salida: no cambió
 | `results/` | Comparaciones generadas y gráficos SVG. |
 | `reports/` | Generador del reporte técnico por escenario y los reportes de S47 y S48. |
 | `docs/` | Consignas, diseño de escenarios, decisiones y notas. |
+| `informe/` | Secciones del informe en Markdown, imágenes, diagramas de draw.io y `armar_docx.py`, que arma el Word con la plantilla de la cátedra (`uv run python informe/armar_docx.py`; necesita pandoc). |
 
 ### Evidencia
 
