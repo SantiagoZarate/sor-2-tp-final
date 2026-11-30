@@ -1,6 +1,6 @@
 # Reglas de adjudicación de afirmaciones
 
-**Estado:** propuesta de trabajo, pendiente de [consulta al docente](../docs/consulta-profesor-m1.md). Si el docente pide otra lectura, se cambian estas reglas y se recalculan las etiquetas. No hace falta repetir adquisiciones.
+**Estado:** regla vigente. Es la que aplican las referencias de todas las familias y la que resume el Anexo A del informe. Si se cambia una lectura, se recalculan las etiquetas sin repetir adquisiciones.
 
 Estas reglas fijan **qué se evalúa** de cada aviso de Nikto o afirmación de Nmap antes de etiquetarlo como `SUSTENTADO`, `DESCARTADO` o `INDETERMINADO` ([consigna, Actividad 4](../docs/consignas/TPFinal_SOR2_A6_Hallazgos_ML.docx.pdf#page=3)). Valen para todas las familias, incluidas las 23 afirmaciones ya adjudicadas. Los criterios técnicos de cada control siguen en el documento de escenarios de cada familia, enlazado en la tabla.
 

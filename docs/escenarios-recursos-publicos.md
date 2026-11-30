@@ -27,4 +27,4 @@ Mantener juntos los tres escenarios de cada grupo. Para M1, excluir escenario, p
 | `S24` | Apache | 18104 | Sin README, mismo fallback | `200`, portada |
 | `S25` | Apache | 18105 | Sin README ni fallback | `404` |
 
-Cada grupo tiene una portada y un README propios. El fallback es el del sitio, sin reglas por agente de usuario ni excepciones para `/README.md`. La base temporal de Nikto contiene la regla literal `007302`; las comprobaciones internas del plugin quedan activas. El [script de adquisición](../scans/adquirir-recursos-publicos.sh) archiva reportes, cuerpos, cabeceras, configuración e inventario según [`AGENTS.md`](../AGENTS.md).
+Cada grupo tiene una portada y un README propios. El fallback es el del sitio, sin reglas por agente de usuario ni excepciones para `/README.md`. La base temporal de Nikto contiene la regla literal `007302`; las comprobaciones internas del plugin quedan activas. El [script de adquisición](../scans/adquirir-recursos-publicos.sh) archiva reportes, cuerpos, cabeceras, configuración e inventario según [la regla de evidencia](../README.md#evidencia).

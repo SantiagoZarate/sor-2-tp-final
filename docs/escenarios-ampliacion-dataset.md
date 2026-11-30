@@ -38,7 +38,7 @@ El [proyecto Compose](../lab/listado-directorios/compose.yaml) monta los sitios 
 
 ## Incorporación al dataset
 
-1. Registrar versión y configuración de adquisición, imágenes e inventario general en la raíz de una corrida nueva, y comandos, stdout, stderr, códigos de retorno y reportes por escenario conforme a [`AGENTS.md`](../AGENTS.md). Para el control externo, conservar estados, cabeceras y cuerpo de la respuesta comparable. Antes de anotar «sin aviso», comprobar que la prueba nativa estuvo habilitada y que el registro de acceso muestra el `GET /docs/` de Nikto durante la adquisición.
+1. Registrar versión y configuración de adquisición, imágenes e inventario general en la raíz de una corrida nueva, y comandos, stdout, stderr, códigos de retorno y reportes por escenario conforme a [la regla de evidencia](../README.md#evidencia). Para el control externo, conservar estados, cabeceras y cuerpo de la respuesta comparable. Antes de anotar «sin aviso», comprobar que la prueba nativa estuvo habilitada y que el registro de acceso muestra el `GET /docs/` de Nikto durante la adquisición.
 2. Normalizar a partir del JSON real y conservar también los avisos ajenos a la familia en el reporte original. El [parser](../parser/README.md) clasifica el aviso `003012` y conserva su texto y procedencia. Registrar por separado las condiciones sin aviso.
 3. Contar avisos adjudicados, controles sin aviso y grupos con cada etiqueta. Una repetición contra el mismo objetivo puede comprobar reproducibilidad, pero no añade otro grupo. Si no aparecen avisos refutables, pasar a la familia siguiente. Reservar grupos completos antes de ajustar M1 y usar los mismos casos de prueba para B0, B1 y M1; si faltan grupos con ambas clases, publicar la limitación.
 

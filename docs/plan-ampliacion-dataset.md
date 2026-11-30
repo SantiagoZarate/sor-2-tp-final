@@ -31,6 +31,6 @@ La [tanda de acceso y HTTPS](escenarios-acceso-y-tls.md) prepara el mismo recurs
 
 ## Qué hacer después del piloto
 
-1. Con el diseño revisado, adquirir solo en el laboratorio autorizado y conservar comandos, reportes y controles según [`AGENTS.md`](../AGENTS.md). Registrar los avisos reales, no los esperados.
+1. Con el diseño revisado, adquirir solo en el laboratorio autorizado y conservar comandos, reportes y controles según [la regla de evidencia](../README.md#evidencia). Registrar los avisos reales, no los esperados.
 2. Revisar cobertura por etiqueta, familia y grupo. Si todos los avisos quedan sustentados, probar otra familia o documentar el límite; no convertir controles sin aviso, indeterminados ni fixtures sintéticos en negativos. Diversificar configuraciones ayuda solo si mejora la cobertura de evidencia y de grupos.
 3. Entrenar M1 (Actividad 6) cuando haya suficientes grupos independientes para que entrenamiento y prueba tengan casos de ambas clases. Excluir variables que revelen la referencia o solo sean atajos del diseño, como el ID de escenario o un puerto asignado según la clase. Comparar B0, B1 y M1 sobre los mismos casos reservados (Actividad 7). Si no alcanza para una evaluación útil, explicar qué falta en lugar de presentar métricas concluyentes.

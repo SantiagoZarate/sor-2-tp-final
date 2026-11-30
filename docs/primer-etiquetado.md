@@ -53,4 +53,4 @@ Con una sola clase observada, todavía no se puede evaluar si un modelo distingu
 
 - [Reporte de la corrida de Nikto](../results/2026-11-21-nikto-cabeceras.md), con el comando para repetirla.
 - [Tabla de etiquetas (`CSV`)](../data/2026-11-21-nikto-cabeceras.csv), una fila por aviso. `rol` distingue los avisos del contraste de los de fondo, y `aplicabilidad` se registra aparte de la etiqueta.
-- [Evidencia original de `r03` por escenario](../scans/evidencia/2026-11-21-nikto-cabeceras-r03/): comando exacto, stdout, stderr, código de retorno, `nikto.json`, verificación HTTP y configuración. Las próximas corridas siguen la [regla de trazabilidad](../AGENTS.md) sin sobrescribir las anteriores.
+- [Evidencia original de `r03` por escenario](../scans/evidencia/2026-11-21-nikto-cabeceras-r03/): comando exacto, stdout, stderr, código de retorno, `nikto.json`, verificación HTTP y configuración. Las próximas corridas siguen la [regla de trazabilidad](../README.md#evidencia) sin sobrescribir las anteriores.

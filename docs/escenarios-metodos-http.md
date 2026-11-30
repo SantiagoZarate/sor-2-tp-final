@@ -40,7 +40,7 @@ Detalles que condicionan la lectura:
 - La imagen de Apache es `httpd:2.4.71` (Debian). La variante `alpine` no trae controlador DBM para `DavLockDB` y `mod_dav_fs` respondía `500` a todo `PUT`.
 - El docroot es un `tmpfs` propiedad del usuario de trabajo en los cuatro escenarios: el rechazo de `S29` y `S31` no se debe a permisos del sistema de archivos.
 
-El [script de adquisición](../scans/adquirir-metodos-http.sh) archiva cabeceras, cuerpos, configuración efectiva, montajes, árbol, registros, el JSON nativo de Nikto y la salida normal y XML de Nmap según [`AGENTS.md`](../AGENTS.md). Nikto se ejecuta con una configuración propia (`UPDATES=no`) y `-Plugins "httpoptions;put_del_test;report_json"`; Nmap, desde la imagen `instrumentisto/nmap` fijada por digest, con `--network host`, `-sV --version-light` (sin detección de servicio el script no corre sobre puertos no estándar) y `--script http-methods`.
+El [script de adquisición](../scans/adquirir-metodos-http.sh) archiva cabeceras, cuerpos, configuración efectiva, montajes, árbol, registros, el JSON nativo de Nikto y la salida normal y XML de Nmap según [la regla de evidencia](../README.md#evidencia). Nikto se ejecuta con una configuración propia (`UPDATES=no`) y `-Plugins "httpoptions;put_del_test;report_json"`; Nmap, desde la imagen `instrumentisto/nmap` fijada por digest, con `--network host`, `-sV --version-light` (sin detección de servicio el script no corre sobre puertos no estándar) y `--script http-methods`.
 
 ## Réplica `r02` en la VM Debian
 

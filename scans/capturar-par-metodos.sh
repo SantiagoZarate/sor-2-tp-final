@@ -5,7 +5,7 @@
 #
 # Muestra cada comando y su salida en la terminal, para sacar las capturas, y además guarda
 # comando, stdout, stderr y código de retorno de cada uno en <evidencia>/S28 y <evidencia>/S29
-# (AGENTS.md). Levanta solo los servicios de S28 y S29 con un proyecto Compose propio y los baja al
+# (regla de evidencia del README). Levanta solo los servicios de S28 y S29 con un proyecto Compose propio y los baja al
 # terminar. Nikto se toma de NIKTO_PROGRAM (por defecto ~/.local/share/nikto-2.6.1/program).
 set -euo pipefail
 

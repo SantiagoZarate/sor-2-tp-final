@@ -57,6 +57,6 @@ En este esquema se registra `no` en detección solo si una herramienta efectivam
 
 Ejemplo esperado, no un resultado: si en `S08` el inventario confirma que corre Nginx y el escáner reporta el producto sin versión, se puede evaluar la afirmación sobre el producto. La identificación de la versión se registra aparte como incompleta en la tabla de condiciones, no como alerta refutada.
 
-Cada comando de prueba debe dejar su salida en `scans/evidencia/<corrida>/<escenario>/`, según [`AGENTS.md`](../AGENTS.md). La [evidencia de `r02`](../scans/evidencia/2026-11-21-nginx-tanda2-r02/) ya incluye los XML de Nmap en `S07` y `S08`. El parser común queda pendiente.
+Cada comando de prueba debe dejar su salida en `scans/evidencia/<corrida>/<escenario>/`, según [la regla de evidencia](../README.md#evidencia). La [evidencia de `r02`](../scans/evidencia/2026-11-21-nginx-tanda2-r02/) ya incluye los XML de Nmap en `S07` y `S08`. El parser común queda pendiente.
 
 Para evaluar, implementar B0 y B1 primero y reservar configuraciones completas. No repartir filas repetidas de un escenario ni variantes casi idénticas de un mismo par entre entrenamiento y prueba. Si el inventario se usa para determinar la etiqueta de referencia, no darle al modelo esa respuesta como atajo cuando no estaría disponible en una evaluación equivalente. Documentar qué evidencia usa cada método. Cuatro escenarios nuevos no garantizan casos `DESCARTADO` ni datos suficientes para M1.
