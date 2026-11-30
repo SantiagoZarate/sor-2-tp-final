@@ -251,8 +251,8 @@ def limitaciones(filas, mixtos, unaclase, decisiones):
         vectores[tuple(f[c] for c in COLUMNAS)].append(f)
     conflictos = [fs for fs in vectores.values() if len({f["etiqueta"] for f in fs}) == 2]
     if conflictos:
-        yield ("- **Vectores idénticos con etiqueta distinta:** ningún modelo sobre estos rasgos puede separar "
-               "estas unidades, porque desde afuera se ven iguales:")
+        yield ("- **Vectores idénticos con etiqueta distinta:** con los atributos medidos, estas unidades "
+               "tienen la misma representación. M1 no puede distinguirlas a partir de esos vectores:")
         for fs in conflictos:
             yield "  - " + "; ".join(f"{f['unidad']} ({f['etiqueta']})" for f in sorted(fs, key=lambda f: f["unidad"]))
     rescatadas = [f for fs in mixtos.values() for f in fs

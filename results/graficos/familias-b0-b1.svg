@@ -503,7 +503,7 @@ L 709.2 240.189688
    </g>
   </g>
   <g id="text_41">
-   <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="360" y="13.358437" transform="rotate(-0 360 13.358437)">B0 y B1 por familia (unidades T2 de desarrollo): recall = 1,00 en todas, ninguno pierde avisos reales</text>
+   <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="360" y="13.758438" transform="rotate(-0 360 13.758438)">B0 y B1 por familia (unidades T2 de desarrollo): recall de verificación = 1,00 en todas</text>
   </g>
  </g>
  <defs>

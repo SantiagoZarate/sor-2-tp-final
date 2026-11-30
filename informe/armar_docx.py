@@ -379,6 +379,14 @@ def armar_docx(md, tmp, paginas):
             documento = documento.replace(raiz, raiz_nueva)
             raiz = raiz_nueva
     documento = documento.replace("<w:body>", "<w:body>" + cubierta, 1)
+    # Reservar página para el análisis OSI/SO y evitar que se corte la tabla de tiempos.
+    documento = re.sub(
+        r'(<w:p><w:pPr><w:pStyle w:val="Heading[23]"\s*/>)'
+        r'(?=</w:pPr>(?:(?!</w:p>).)*?>(?:6\.3 Análisis|6\.4\.6 Tiempos) )',
+        r"\1<w:pageBreakBefore/>",
+        documento,
+        flags=re.S,
+    )
     documento = completar_indice(documento, paginas)
     documento = re.sub(r"<w:pgMar\b(?![^>]*w:gutter)", '<w:pgMar w:gutter="0"', documento)
     documento = re.sub(r"<w:tbl>.*?</w:tbl>", escalar_tabla, documento, flags=re.S)

@@ -33,8 +33,8 @@ Las métricas se informan **por separado para T1 y T2**. Las 15 afirmaciones de 
 
 **R7. Etiquetas.**
 
-- `SUSTENTADO`: el control independiente reproduce el hecho afirmado y el inventario o la configuración lo explica.
-- `DESCARTADO`: el control independiente comparable contradice el hecho, y el inventario o la configuración explica por qué el escáner se equivocó.
+- `SUSTENTADO`: un control distinto del aviso reproduce el hecho afirmado y el inventario o la configuración lo explica.
+- `DESCARTADO`: un control comparable contradice el hecho, y el inventario o la configuración explica por qué el escáner se equivocó.
 - `INDETERMINADO`: no se puede vincular el aviso con la instancia, el control no se pudo ejecutar o da resultados contradictorios, o el rechazo depende de credenciales (un `401` no alcanza para descartar). **Nunca** se usa como negativo de entrenamiento.
 - **Sin aviso:** no genera fila de verificación. Se registra como control de detección, con su cobertura comprobada o como «no evaluada».
 

@@ -14,7 +14,7 @@ La solución es una cadena de procesamiento en cinco etapas, que se muestra en l
 
    Todo se guarda como evidencia cruda: para cada comando, el comando mismo, su salida estándar, su salida de errores y su código de retorno.
 3. **Normalización.** Un parser convierte los reportes nativos (XML de Nmap y JSON de Nikto) en una estructura común de 3870 observaciones, sin perder de qué reporte y de qué posición sale cada una.
-4. **Adjudicación y decisión.** Cada familia selecciona las observaciones que se pueden verificar y las convierte en **afirmaciones**. A partir de ahí hay dos caminos separados:
+4. **Adjudicación y decisión.** Cada familia selecciona las observaciones que se pueden verificar y las convierte en **afirmaciones**. A partir de ahí hay dos caminos con distintos permisos de acceso a la evidencia:
    - la **referencia** etiqueta cada afirmación con toda la evidencia, interna y externa, y define la verdad;
    - los **decisores** (B0, B1 y M1) deciden con lo que se ve desde afuera.
 5. **Comparación.** Las decisiones se cruzan con la referencia para calcular las métricas, la matriz de errores y las omisiones del escáner, y se generan los reportes y los gráficos.
@@ -28,7 +28,7 @@ Es la decisión central del diseño. La referencia usa controles internos, que m
 
 - **Por qué:** si B1 o M1 leyeran la configuración o `stat`, acertarían copiando la respuesta, no verificando. En aprendizaje automático esto se llama **fuga de datos** (*data leakage*): el modelo accede a información que en la práctica no tendría.
 - **Cómo se garantiza:** los tests auditan qué archivos abre cada decisor y fallan si alguno lee evidencia interna. Tampoco son rasgos de M1 el identificador del escenario, el puerto ni la cantidad de avisos.
-- **Limitación declarada:** en tres familias, B1 y la referencia comparten algún control externo (por ejemplo, el mismo `curl -X PUT`). En esos casos, que B1 coincida con la referencia muestra que la regla reproduce el control, no una validación independiente. Por eso la referencia nunca se apoya solo en ese control: siempre agrega la configuración, el árbol o los registros.
+- **Independencia parcial:** B1 y la referencia reutilizan controles externos de métodos HTTP, soft-404 e identificación (respectivamente, solicitudes HTTP, comparaciones de respuestas y sondas de protocolo). En esas familias, el acuerdo refleja en parte la evidencia compartida. La referencia agrega controles internos, como la configuración, el árbol de archivos o el inventario de procesos.
 
 **2. Una regla de adjudicación explícita: se evalúa la afirmación, no el texto ni el impacto.**
 Muchos avisos son literalmente ciertos, pero lo que implican es falso. «'PUT' method could allow clients to save files» es cierto como lectura de la cabecera `Allow`, pero falso si el `PUT` real devuelve 405. Por eso cada aviso se lee en tres niveles:
@@ -62,7 +62,7 @@ Un mismo mecanismo puede producir cientos de avisos casi idénticos. Si se conta
 - las réplicas en otra corrida tampoco suman.
 
 **5. Familias diseñadas a partir de la heurística del escáner.**
-En los primeros 27 escenarios, el escáner nunca se equivocó. Para obtener hallazgos refutables, se leyó en el código de Nikto 2.6.1 qué señal usa cada aviso, y se construyeron pares de escenarios donde esa señal engaña en uno y no en el otro:
+Entre los hallazgos adjudicados de los primeros 27 escenarios no hubo descartados. Para obtener hallazgos refutables, se revisó qué señal usa cada aviso de Nikto 2.6.1 y se construyeron pares en los que la señal admite interpretaciones distintas:
 
 | Familia | Señal del escáner | Cómo se la engaña |
 | --- | --- | --- |

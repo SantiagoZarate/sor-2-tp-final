@@ -1,12 +1,12 @@
 # Gráficos de la comparación experimental
 
-Generado con `uv run python -B -m ml.graficos`. Los datos son los mismos de [`comparacion-m1.md`](comparacion-m1.md), [`comparacion-familias.md`](comparacion-familias.md) y [`omisiones.md`](omisiones.md); aquí solo se dibujan. Con tan pocas unidades, cada barra es un conteo chico: una unidad de diferencia mueve la precisión varios puntos.
+Generado con `uv run --locked python -B -m ml.graficos`. Los datos son los mismos de [`comparacion-m1.md`](comparacion-m1.md), [`comparacion-familias.md`](comparacion-familias.md) y [`omisiones.md`](omisiones.md); aquí solo se dibujan. Con tan pocas unidades, cada barra es un conteo chico: una unidad de diferencia mueve la precisión varios puntos.
 
 ## 1. Métricas sobre el mismo conjunto de prueba
 
 ![Métricas de B0, B1, M1 y M1-sin-B1](graficos/metricas-m1.svg)
 
-B1 tiene la mejor precisión (0.84) sin perder recall, a cambio de abstenerse en 2 unidades. M1 nunca se abstiene: gana VN donde B1 dudaba, pero pierde recall (0.81). Sin B1 como rasgo, la precisión de M1 cae a 0.68.
+B1 tiene la mejor precisión (0.84) sin perder recall de verificación; se abstiene en 2 unidades. M1 nunca se abstiene: gana VN donde B1 dudaba, pero pierde recall (0.81). Sin B1 como rasgo, la precisión de M1 cae a 0.68.
 
 ## 2. Matriz de errores
 
@@ -30,5 +30,5 @@ B1 mejora la precisión de B0 en todas las familias. Su precisión más baja es 
 
 ![Detección frente a condiciones sembradas](graficos/deteccion.svg)
 
-No hay barras negras: 0 omisiones. Todos los errores del escáner son avisos falsos (6), y se concentran en las familias diseñadas para tenerlos. Ver la limitación en [`omisiones.md`](omisiones.md#lectura).
+En el inventario evaluable hay 0 omisiones y 6 condiciones ausentes que se reportaron. Los falsos negativos de verificación de la sección 2 se miden sobre unidades de hallazgos ya reportados. Ver [`omisiones.md`](omisiones.md#lectura).
 

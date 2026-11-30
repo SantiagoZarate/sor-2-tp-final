@@ -33,8 +33,8 @@ Las métricas de T1 y T2 se informan por separado.
 
 **R7. Etiquetas.**
 
-- `SUSTENTADO`: el control independiente reproduce el hecho afirmado, y la configuración o el inventario lo explican.
-- `DESCARTADO`: un control independiente comparable contradice el hecho, y la configuración o el inventario explican por qué se equivocó el escáner.
+- `SUSTENTADO`: un control distinto del aviso reproduce el hecho afirmado, y la configuración o el inventario lo explican.
+- `DESCARTADO`: un control comparable contradice el hecho, y la configuración o el inventario explican por qué se equivocó el escáner.
 - `INDETERMINADO`: no se puede vincular el aviso con la instancia, el control no se pudo ejecutar o dio resultados contradictorios, o el rechazo depende de credenciales (un `401` no alcanza para descartar). Nunca se usa como negativo de entrenamiento.
 
 **R8. Fuga de información.** El control que define la etiqueta (`stat`, configuración efectiva, árbol de archivos, `/proc`) no puede ser una variable del clasificador. Tampoco el identificador del escenario, el puerto asignado ni la cantidad de avisos por servidor. Si B1 usa un control externo que la referencia también usa, se declara al interpretar el acuerdo.
@@ -162,10 +162,10 @@ uv run python -B -m unittest discover -s reports
 uv run python -B -m ml.dataset                               # data/m1-dataset.csv
 uv run python -B -m ml.m1 > results/comparacion-m1.md
 uv run python -B -m reports.generar 2026-11-27-metodos-http-r03 S47
-uv run python -B -m ml.graficos                              # results/graficos/*.svg
+uv run --locked python -B -m ml.graficos                     # results/graficos/*.svg
 ```
 
-Entre una ejecución y otra, solo cambian las columnas de tiempo de `comparacion-familias.md` y `comparacion-m1.md`. Las suites suman 101 tests (10 + 70 + 14 + 7).
+Los tiempos de `comparacion-familias.md` y `comparacion-m1.md` varían entre ejecuciones. La reproducción de los SVG usa dependencias fijadas en `uv.lock` y posiciones explícitas para las leyendas. La prueba compara los SVG con los versionados; el visor puede cambiar la apariencia del texto si sustituye fuentes. Las suites suman 101 tests (10 + 70 + 14 + 7).
 
 ## Anexo D. Aplicabilidad de los CVE asociados a los hallazgos
 

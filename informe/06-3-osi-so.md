@@ -1,14 +1,8 @@
 ## 6.3 Análisis según el modelo OSI y las capas del sistema operativo
 
-El proyecto es combinado: los escáneres observan servicios **a través de la red** (modelo OSI), y la verdad de cada escenario se establece **dentro del sistema operativo** de cada contenedor (sistema de archivos, procesos, configuración). Por eso el análisis recorre las dos pilas.
+El modelo OSI organiza lo que observan los escáneres y los controles externos. Las capas del sistema operativo explican qué produce esas señales y qué evidencia interna complementa la adjudicación. A continuación se analiza el papel de cada capa, sus mecanismos, las amenazas observadas y sus mitigaciones.
 
-La idea que ordena esta sección es la siguiente. Los errores del escáner aparecen cuando, a partir de una señal de la capa de aplicación, **infiere un hecho de otra capa**:
-
-- deduce que hay un inodo, que pertenece al sistema de archivos, a partir de una cabecera HTTP;
-- deduce qué proceso atiende un puerto a partir de un banner o del número de puerto;
-- deduce que un método funciona a partir de una cabecera que solo lo anuncia.
-
-Verificar consiste en bajar a la capa donde ese hecho realmente ocurre.
+Los errores aparecen al tratar una señal indirecta como prueba de un hecho: un puerto TCP abierto no identifica el proceso que lo atiende; un ETag no identifica por sí solo el inodo; y una cabecera `Allow` informa qué se anuncia, mientras que la respuesta al método muestra cómo se comporta el servicio ante la solicitud evaluada. Elegir el control depende del hecho que se intenta verificar.
 
 ### Modelo OSI
 
@@ -20,7 +14,7 @@ Verificar consiste en bajar a la capa donde ese hecho realmente ocurre.
 
 | Capa 6 | Presentación |
 | --- | --- |
-| **Rol en el proyecto** | Cifrado del canal en S09 y S10, que solo difieren en la política de versiones de TLS. |
+| **Rol en el proyecto** | Cifrado del canal en S09 y S10, que solo difieren en la política de versiones de TLS. La función de cifrado se analiza aquí en presentación; en el laboratorio TLS opera entre TCP y HTTP. |
 | **Protocolos o mecanismos** | TLS 1.2 y 1.3; certificado de laboratorio; directiva `ssl_protocols` de Nginx; prueba de negociación con `openssl s_client`. |
 | **Amenazas y mitigaciones** | **Aceptar versiones de protocolo más débiles** que las que fija la política (S09 acepta TLS 1.2) → `ssl_protocols TLSv1.3` (S10 rechaza TLS 1.2 con `alert protocol version`). En esta tanda la condición se verificó solo con OpenSSL, sin escáneres, y quedó registrada como «no evaluada por el escáner». Por eso TLS no forma parte de la comparación B0/B1/M1, y queda como cobertura pendiente para un trabajo futuro (por ejemplo, con el script `ssl-enum-ciphers` de Nmap). |
 
@@ -28,7 +22,7 @@ Verificar consiste en bajar a la capa donde ese hecho realmente ocurre.
 | --- | --- |
 | **Rol en el proyecto** | Descubrimiento de puertos e identificación de servicios. Nmap usa el escaneo por conexión TCP completa (`-sT`), que no requiere privilegios de administrador. |
 | **Protocolos o mecanismos** | TCP: establecimiento de conexión y estado del puerto (abierto o cerrado). Detección de servicio por sondeo (`-sV`) frente a la deducción por la tabla de puertos conocidos (`nmap-services`). Sondas propias que abren la conexión y esperan un saludo. |
-| **Amenazas y mitigaciones** | **Identificación incorrecta por número de puerto**: la tabla de puertos de Nmap nombra `mysql` a lo que escucha en 3306 aunque sea un servidor HTTP (S42) o un servicio que no responde (S43) → sondeo activo del protocolo antes de aceptar el nombre. Desde afuera, un servicio que acepta la conexión y nunca responde no se puede identificar: ahí B1 se abstiene. **Servicios expuestos por error** → publicar solo los puertos necesarios. |
+| **Amenazas y mitigaciones** | **Identificación incorrecta por número de puerto**: una conexión aceptada solo demuestra que el puerto responde a TCP. El control de protocolo distingue el servicio HTTP de S42; en S43 las sondas usadas no obtuvieron una respuesta que permitiera identificarlo y B1 se abstuvo. **Servicios expuestos por error** → publicar solo los puertos necesarios. |
 
 | Capa 3 | Red |
 | --- | --- |
@@ -36,7 +30,7 @@ Verificar consiste en bajar a la capa donde ese hecho realmente ocurre.
 | **Protocolos o mecanismos** | IPv4; interfaz de bucle local; red puente de Docker con NAT del puerto publicado; red de la VM sobre el hipervisor del host. Nmap con `-Pn -n`: sin descubrimiento de hosts y sin resolución DNS. |
 | **Amenazas y mitigaciones** | **Exposición accidental de servicios vulnerables**: S40 corre un Apache 2.4.49 real, una versión con una vulnerabilidad conocida de recorrido de rutas (CVE-2021-41773; NIST, 2021), y S28 y S30 aceptan escritura anónima → publicarlos solo en `127.0.0.1` dentro de una VM, de modo que no son alcanzables desde la red local del equipo. **Escaneo de sistemas de terceros** → los objetivos se fijan en los scripts y nunca se escanean rangos de red. |
 
-Las capas 1, 2 y 5 no intervienen de forma relevante: todo el tráfico es local a la VM, y las sesiones de HTTP no dependen de un mecanismo propio de la capa de sesión.
+La capa 2 da conectividad entre interfaces virtuales a través del puente de Docker. El estudio no mide amenazas de enlace ni de la capa física (capa 1); tampoco prueba un protocolo independiente de sesión (capa 5).
 
 ### Capas del sistema operativo
 
@@ -50,7 +44,7 @@ Las capas 1, 2 y 5 no intervienen de forma relevante: todo el tráfico es local 
 | --- | --- |
 | **Rol en el proyecto** | Es donde se define la verdad de la familia de identificación: qué programa atiende realmente el puerto, sin importar lo que diga el banner. |
 | **Protocolos o mecanismos** | Inventario de procesos en `/proc` (ejecutable y línea de comando de cada PID), versión del binario instalado (`httpd -v`, `mariadbd --version`), configuración efectiva cargada (`nginx -T`, `httpd -M`) y registros del proceso servidor. |
-| **Amenazas y mitigaciones** | **Banner falso** (S41, un servidor Python, y S46, un OpenResty, que se anuncian como Apache 2.4.49) → lleva a decisiones equivocadas, como parchear un Apache que no existe. Desde la red no se puede detectar si el banner coincide con lo esperado; la mitigación es un inventario interno de procesos y binarios. **Ocultamiento de versión** (S08, `server_tokens off`) → reduce la información que obtiene un atacante, pero no reemplaza la actualización. |
+| **Amenazas y mitigaciones** | **Banner falso** (S41 y S46) → puede llevar a recomendar una actualización de software que no está instalado. Los controles externos utilizados no contradijeron el banner; el inventario de procesos y binarios permitió refutar la identificación en la referencia. **Ocultamiento de versión** (S08, `server_tokens off`) → reduce la información expuesta, pero no reemplaza la actualización. |
 
 | Capa del SO | Aislamiento: contenedores y máquina virtual |
 | --- | --- |

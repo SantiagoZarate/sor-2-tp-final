@@ -45,8 +45,8 @@ B1_REGLA = (
 B1_RELACION = (
     "No comparte control con la referencia: la referencia usa `stat` dentro del contenedor, la "
     "configuración efectiva y el registro. Limitación de B1: un ETag coherente con `Content-Length` "
-    "y `Last-Modified` no prueba que el primer campo sea un inodo; el inodo no tiene contraparte "
-    "externa, así que B1 solo puede refutar formatos incoherentes."
+    "y `Last-Modified` no prueba que el primer campo sea un inodo; las cabeceras que usa B1 permiten "
+    "refutar inconsistencias, pero no observar directamente el inodo."
 )
 
 MENSAJE = re.compile(

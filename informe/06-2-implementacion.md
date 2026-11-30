@@ -241,7 +241,7 @@ Las otras tres familias siguen el mismo esquema, cada una con su propia evidenci
 - decisión de B1 (3: confirmar, refutar o revisar);
 - resultados de los controles de cada familia (22). Por ejemplo, `metodos_control_rechaza`, `etag_tamano_coherente`, `soft404_igual_a_aleatoria` o `ident_banner_contradice`.
 
-**Modelo y validación.** Es una regresión logística con pesos de clase balanceados (hay el doble de `SUSTENTADO` que de `DESCARTADO`) y regularización `C=1.0`. Los hiperparámetros se fijaron antes de ver resultados. La validación deja afuera un grupo por vez: se entrena con todos los demás y se predice el grupo excluido. Solo se prueban los 6 grupos que tienen las dos clases, en total 25 unidades.
+**Modelo y validación.** Es una regresión logística con pesos de clase balanceados (hay el doble de `SUSTENTADO` que de `DESCARTADO`) y regularización `C=1.0`. Los hiperparámetros se fijaron antes de ver resultados. La validación deja afuera un grupo por vez: se entrena con todos los demás y se predice el grupo excluido. Solo se prueban los 6 grupos que tienen las dos clases, en total 25 de las 30 unidades de desarrollo. Las otras 5, agrupadas en tres pliegues de una sola clase, participan en el entrenamiento pero no se evalúan fuera de muestra.
 
 *Fragmento 11. Modelo y validación dejando un grupo afuera (`ml/m1.py`, extracto).*
 

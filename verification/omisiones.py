@@ -138,8 +138,8 @@ def generar(filas=None):
     yield ("- **Verificación** (B0, B1, M1): sobre lo que se avisó, ¿se confirma o se refuta? Sus errores están en "
            "las matrices de las comparaciones.")
     yield ""
-    yield ("Un problema solo llega confirmado al final si las dos etapas aciertan: el recall del pipeline completo "
-           "es, como máximo, el recall de detección.")
+    yield ("Las métricas de ambas etapas tienen unidades distintas. Para medir el recall de punta a punta habría "
+           "que seguir las mismas condiciones sembradas hasta la decisión final de verificación.")
     yield ""
     yield "## Cómo se mide"
     yield ""
@@ -172,19 +172,19 @@ def generar(filas=None):
         vp, fn, fp, vn = c["si", True], c["si", False], c["no", True], c["no", False]
         yield renglon(tanda, len(grupo), vp, fn, fp, vn, fmt(vp, vp + fn), fmt(vp, vp + fp))
     yield ""
-    vp, fn, fp = total["si", True], total["si", False], total["no", True]
+    vp, fp = total["si", True], total["no", True]
     yield "## Lectura"
     yield ""
     if omisiones:
         yield (f"- **Omisiones:** {len(omisiones)} problema(s) presente(s) sin aviso: "
-               f"{', '.join(f['escenario'] for f in omisiones)}. Cada una es un FN del pipeline completo que no "
-               "aparece en las comparaciones B0/B1/M1.")
+               f"{', '.join(f['escenario'] for f in omisiones)}. No aparecen en las comparaciones B0/B1/M1 "
+               "porque no generaron un aviso.")
     else:
-        yield (f"- **Ninguna omisión.** El escáner avisó de los {vp} problemas presentes del universo. Por eso, en "
-               "este laboratorio, los FN del pipeline completo son exactamente los FN de la verificación, los que "
-               "muestran las matrices de errores de las comparaciones.")
-    yield (f"- **Todos los errores del escáner son avisos falsos:** {fp} escenarios sin el problema recibieron "
-           "aviso. Son exactamente los que la verificación tiene que refutar, y donde B0 se equivoca.")
+        yield (f"- **Ninguna omisión en el universo evaluado.** El escáner avisó de las {vp} condiciones presentes. "
+               "Los falsos negativos de verificación corresponden a hallazgos ya reportados y no equivalen a "
+               "omisiones de detección.")
+    yield (f"- **Falsos positivos de detección:** en {fp} unidades escenario × condición se reportó una condición "
+           "ausente. Los falsos positivos de B0 se cuentan por mecanismo × escenario y pueden tener otro total.")
     yield ("- **Es un resultado del diseño, no un mérito del escáner.** Cada condición se sembró donde Nikto mira: "
            "en `GET /`, en rutas de su base (`/docs/`, `/README.md`, `/data/readme.txt`) o en el `Allow` de "
            "`OPTIONS /`. El laboratorio se construyó para tener avisos refutables (FP de detección), no problemas "

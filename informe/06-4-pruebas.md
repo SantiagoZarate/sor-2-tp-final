@@ -77,6 +77,8 @@ def test_rasgos_no_leen_controles_internos(self):
 
 Cada familia tiene una prueba equivalente para B1.
 
+Estas pruebas verifican la restricción de acceso a la evidencia interna. B1 y la referencia siguen compartiendo parte de la evidencia externa, como se explica en 6.1.
+
 ### 6.4.4 Evaluación sobre escenarios reservados
 
 Para probar M1 sobre casos realmente nuevos, se siguió este orden, que queda registrado en el historial de Git:
@@ -97,12 +99,12 @@ Las métricas de desarrollo no cambiaron al integrar `r03`: una prueba verifica 
 
 ### 6.4.5 Métricas obtenidas
 
-Las métricas se calculan **por unidad** (mecanismo × escenario) y solo sobre afirmaciones T2, que son las que el escáner infiere. Se considera positiva la clase `SUSTENTADO`:
+El laboratorio contiene **48 escenarios**. Las comparaciones de verificación usan **30 unidades de desarrollo** (una unidad por mecanismo × escenario en el conjunto T2 de S28–S46); **25 de esas 30** reciben una predicción fuera de muestra en la validación cruzada. Las 5 restantes se usan solo para entrenar en esa validación. Las dos unidades reservadas de S47 y S48 se analizan por separado.
 
-- un **falso positivo (FP)** es confirmar un hallazgo que la referencia descarta;
-- un **falso negativo (FN)** es refutar, o dejar sin confirmar, un hallazgo sustentado.
+Se miden dos etapas con unidades distintas:
 
-La abstención de B1 (`REVISAR`) se cuenta como no confirmada.
+- **Detección inicial:** la unidad es escenario × condición sembrada. El *recall* es la proporción de condiciones presentes que el escáner reportó. Un falso negativo de detección es una condición presente sin aviso (omisión).
+- **Verificación posterior:** la unidad es mecanismo × escenario, a partir de hallazgos T2 ya reportados. El *recall* es la proporción de unidades `SUSTENTADO` que el método confirma. Un falso positivo es confirmar una unidad `DESCARTADO`; un falso negativo es refutar una unidad `SUSTENTADO` o dejarla en `REVISAR`. Esta métrica no contabiliza condiciones que nunca llegaron a reportarse.
 
 **Desarrollo: B0 y B1 sobre las 30 unidades (20 `SUSTENTADO`, 10 `DESCARTADO`).**
 
@@ -120,10 +122,22 @@ La abstención de B1 (`REVISAR`) se cuenta como no confirmada.
 | M1 | 0,81 | 0,81 | 0,81 | 3 | 3 | 0 % |
 | M1 sin B1 | 0,68 | 0,81 | 0,74 | 6 | 3 | 0 % |
 
-**Detección del escáner frente a las condiciones sembradas (32 escenarios × condición, seis tandas).**
+**Detección del escáner frente a las condiciones sembradas (32 unidades escenario × condición, seis tandas).**
 
 | Presente y reportado | Presente sin aviso (omisión) | Ausente y reportado | Ausente sin aviso | Recall de detección | Precisión de detección |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 14 | 0 | 6 | 12 | 1,00 | 0,70 |
 
-**Tiempos.** Todo el procesamiento es del orden de los milisegundos. B1 tarda entre 6 y 224 ms por familia; el máximo corresponde a soft-404, que procesa los controles de las 919 rutas informadas. Calcular los rasgos de las 30 unidades lleva 3,7 ms, y entrenar M1 en cada pliegue, alrededor de 1 ms. El tiempo dominante del proceso es la adquisición: cada escaneo de Nikto o de Nmap con `-sV` tarda entre unos segundos y algunas decenas de segundos.
+El *recall* de detección de 1,00 corresponde a las 14 condiciones presentes del inventario evaluable. Los tres falsos negativos de M1 corresponden, en cambio, a hallazgos sustentados que el escáner ya había reportado. Los denominadores difieren; estas cifras no se combinan para calcular un *recall* de punta a punta.
+
+### 6.4.6 Tiempos por etapa
+
+| Etapa | Alcance de la medición | Tiempo registrado |
+| --- | --- | --- |
+| Adquisición de evidencias | Ejecución de escáneres y controles. Como ejemplo, los reportes nativos de S28 en `2026-11-27-metodos-http-r02` registran por separado la duración de cada escáner. | Nmap: 11,15 s; Nikto: 10 s. No se midió un tiempo total comparable que incluya todos los controles de cada tanda. |
+| Verificación B1 | Aplicación de las reglas por familia sobre evidencia archivada, antes de cruzar con la referencia. | 6,0 a 224,3 ms por familia; el máximo corresponde a soft-404. |
+| Extracción de atributos | Cálculo de los rasgos sobre las 30 unidades archivadas, una vez antes de la validación cruzada. | 3,7 ms en total. |
+| Entrenamiento de M1 | Preparación de la matriz y ajuste por pliegue, a partir de los rasgos ya extraídos. | 0,8 a 7,1 ms por pliegue. |
+| Predicción de M1 | Preparación de la matriz de prueba y cálculo de probabilidades para el grupo excluido. | 0,04 a 0,09 ms por pliegue. |
+
+Son tiempos de la ejecución registrada, no estimaciones de latencia en producción. El costo de adquirir evidencia de red no está incluido en el tiempo de extracción, entrenamiento ni predicción. Las mediciones archivadas se detallan en `results/comparacion-familias.md` y `results/comparacion-m1.md`.

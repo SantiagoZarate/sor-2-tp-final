@@ -1,8 +1,8 @@
 """Gráficos de la comparación experimental (Actividad 7).
 
-Uso: `uv run python -B -m ml.graficos` escribe `results/graficos/*.svg` y `results/graficos.md`.
-Los SVG son deterministas (sin fecha ni identificadores aleatorios), así que regenerarlos sin cambios
-en los datos no produce diff.
+Uso: `uv run --locked python -B -m ml.graficos` escribe `results/graficos/*.svg`
+y `results/graficos.md`. Las leyendas tienen posición fija y los SVG se guardan sin fecha
+ni identificadores aleatorios.
 """
 
 from collections import defaultdict
@@ -137,10 +137,10 @@ def grafico_familias(por_familia, directorio):
                        fontsize=8)
         eje.set_ylim(0, 1.12)
         eje.set_title(titulo)
-    ejes[0].legend(frameon=False)
+    ejes[0].legend(loc="upper center", frameon=False)
     recall_total = all(valores[k]["recall"] == 1 for k in valores)
     figura.suptitle("B0 y B1 por familia (unidades T2 de desarrollo)"
-                    + (": recall = 1,00 en todas, ninguno pierde avisos reales" if recall_total else ""),
+                    + (": recall de verificación = 1,00 en todas" if recall_total else ""),
                     fontsize=10)
     return guardar(figura, "familias-b0-b1.svg", directorio), valores
 
@@ -192,7 +192,7 @@ def generar(directorio=DIRECTORIO):
 
     yield "# Gráficos de la comparación experimental"
     yield ""
-    yield ("Generado con `uv run python -B -m ml.graficos`. Los datos son los mismos de "
+    yield ("Generado con `uv run --locked python -B -m ml.graficos`. Los datos son los mismos de "
            "[`comparacion-m1.md`](comparacion-m1.md), [`comparacion-familias.md`](comparacion-familias.md) y "
            "[`omisiones.md`](omisiones.md); aquí solo se dibujan. Con tan pocas unidades, cada barra es un conteo "
            "chico: una unidad de diferencia mueve la precisión varios puntos.")
@@ -201,7 +201,7 @@ def generar(directorio=DIRECTORIO):
     yield ""
     yield f"![Métricas de B0, B1, M1 y M1-sin-B1]({ruta_metricas})"
     yield ""
-    yield (f"B1 tiene la mejor precisión ({b1['precision']:.2f}) sin perder recall, a cambio de abstenerse en "
+    yield (f"B1 tiene la mejor precisión ({b1['precision']:.2f}) sin perder recall de verificación; se abstiene en "
            f"{b1['abstencion']} unidades. M1 nunca se abstiene: gana VN donde B1 dudaba, pero pierde recall "
            f"({m1['recall']:.2f}). Sin B1 como rasgo, la precisión de M1 cae a {valores['M1-sin-B1']['precision']:.2f}.")
     yield ""
@@ -247,9 +247,9 @@ def generar(directorio=DIRECTORIO):
     yield ""
     yield f"![Detección frente a condiciones sembradas]({ruta_deteccion})"
     yield ""
-    yield (f"No hay barras negras: {deteccion['si', False]} omisiones. Todos los errores del escáner son avisos "
-           f"falsos ({deteccion['no', True]}), y se concentran en las familias diseñadas para tenerlos. Ver la "
-           "limitación en [`omisiones.md`](omisiones.md#lectura).")
+    yield (f"En el inventario evaluable hay {deteccion['si', False]} omisiones y {deteccion['no', True]} "
+           "condiciones ausentes que se reportaron. Los falsos negativos de verificación de la sección 2 "
+           "se miden sobre unidades de hallazgos ya reportados. Ver [`omisiones.md`](omisiones.md#lectura).")
     yield ""
 
 

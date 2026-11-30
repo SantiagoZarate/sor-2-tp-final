@@ -3,14 +3,21 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from matplotlib import rc_context
+
 from ml.graficos import RAIZ, generar
 
 
 class Graficos(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.dirs = [Path(tempfile.mkdtemp()) / "graficos" for _ in range(2)]
-        cls.textos = ["\n".join(generar(d)) for d in cls.dirs]
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.dirs = [Path(tmp.name) / variante / "graficos" for variante in ("predeterminada", "alternativa")]
+        cls.textos = []
+        for directorio, posicion in zip(cls.dirs, ("best", "upper left")):
+            with rc_context({"legend.loc": posicion}):
+                cls.textos.append("\n".join(generar(directorio)))
 
     def test_deterministas(self):
         self.assertEqual(self.textos[0], self.textos[1])

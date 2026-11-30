@@ -166,7 +166,7 @@ Solo descriptivo: muestra qué rasgos usa el modelo, no una estimación fuera de
 - **Pocos datos:** 30 unidades y 6 pliegues de prueba de 3 a 9 unidades. Un acierto o un error cambia mucho las métricas de un pliegue; no hay intervalo de confianza que tenga sentido.
 - **Réplicas:** r02 repite r01 en Debian. Una réplica cae en la misma unidad y no agrega grupos independientes; S45 y S46 solo existen en r02.
 - **Grupos sin prueba:** `etag·apache`, `ident·control-mariadb`, `soft404·nginx` tienen una sola clase; sus unidades solo entrenan.
-- **Vectores idénticos con etiqueta distinta:** ningún modelo sobre estos rasgos puede separar estas unidades, porque desde afuera se ven iguales:
+- **Vectores idénticos con etiqueta distinta:** con los atributos medidos, estas unidades tienen la misma representación. M1 no puede distinguirlas a partir de esos vectores:
   - S32·etag-3-campos (SUSTENTADO); S35·etag-3-campos (SUSTENTADO); S45·etag-3-campos (DESCARTADO)
   - S40·banner (SUSTENTADO); S41·banner (DESCARTADO); S42·banner (SUSTENTADO); S44·banner (SUSTENTADO); S46·banner (DESCARTADO)
 - **Abstenciones de B1 que M1 decide:** M1 nunca se abstiene, así que convierte `b1_revisar` en una decisión aprendida de otras unidades. Si esas unidades son de otra familia, la decisión se apoya en una correlación entre familias y no en el caso:

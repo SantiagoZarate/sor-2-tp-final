@@ -11,7 +11,7 @@ Son dos etapas distintas:
 - **Detección** (escáner): ¿avisó de la condición? Una omisión es un problema presente sin aviso (FN de detección). Un aviso sobre una condición ausente es un FP de detección.
 - **Verificación** (B0, B1, M1): sobre lo que se avisó, ¿se confirma o se refuta? Sus errores están en las matrices de las comparaciones.
 
-Un problema solo llega confirmado al final si las dos etapas aciertan: el recall del pipeline completo es, como máximo, el recall de detección.
+Las métricas de ambas etapas tienen unidades distintas. Para medir el recall de punta a punta habría que seguir las mismas condiciones sembradas hasta la decisión final de verificación.
 
 ## Cómo se mide
 
@@ -37,8 +37,8 @@ Filas: condición sembrada. Columnas: qué hizo el escáner. «Recall de detecci
 
 ## Lectura
 
-- **Ninguna omisión.** El escáner avisó de los 14 problemas presentes del universo. Por eso, en este laboratorio, los FN del pipeline completo son exactamente los FN de la verificación, los que muestran las matrices de errores de las comparaciones.
-- **Todos los errores del escáner son avisos falsos:** 6 escenarios sin el problema recibieron aviso. Son exactamente los que la verificación tiene que refutar, y donde B0 se equivoca.
+- **Ninguna omisión en el universo evaluado.** El escáner avisó de las 14 condiciones presentes. Los falsos negativos de verificación corresponden a hallazgos ya reportados y no equivalen a omisiones de detección.
+- **Falsos positivos de detección:** en 6 unidades escenario × condición se reportó una condición ausente. Los falsos positivos de B0 se cuentan por mecanismo × escenario y pueden tener otro total.
 - **Es un resultado del diseño, no un mérito del escáner.** Cada condición se sembró donde Nikto mira: en `GET /`, en rutas de su base (`/docs/`, `/README.md`, `/data/readme.txt`) o en el `Allow` de `OPTIONS /`. El laboratorio se construyó para tener avisos refutables (FP de detección), no problemas escondidos. Un recall de detección de 1,00 vale solo dentro de ese universo; un problema fuera de la cobertura del escáner (escritura habilitada solo en un subdirectorio, un listado en una ruta que Nikto no prueba) sería una omisión que este laboratorio no mide.
 
 ## Por escenario
