@@ -1,0 +1,4 @@
+total 8
+drwxr-xr-x    2 nginx    nginx           60 Nov 29 23:42 .
+drwxr-xr-x    3 root     root          4096 Nov 18 16:34 ..
+-rw-r--r--    1 nginx    nginx          171 Nov 29 23:42 index.html

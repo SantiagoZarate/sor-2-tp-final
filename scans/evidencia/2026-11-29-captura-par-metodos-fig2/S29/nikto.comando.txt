@@ -1,0 +1,3 @@
+utc=2026-11-29T23:42:31Z
+cwd=/home/santiago/sor2-captura-fig2
+comando: perl /home/santiago/.local/share/nikto-2.6.1/program/nikto.pl -config /home/santiago/evidencia-fig2-20261129-234226/nikto.conf.txt -host http://127.0.0.1:18129/ -nocheck -nointeractive -nolookup -nossl -Plugins httpoptions -timeout 5
